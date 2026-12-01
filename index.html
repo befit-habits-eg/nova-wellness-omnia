@@ -11,73 +11,19 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./icon.svg" />
-    <link rel="stylesheet" href="./3-index-BI6B8SaS.css" />
-    <style>
-      #nw-boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-                 background: #eaf6ff; color: #10496b; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-      #nw-boot span { font-size: 16px; }
-      #nw-install { position: fixed; inset-inline: 12px; bottom: 12px; z-index: 9999; display: flex; gap: 10px;
-                    align-items: center; background: #fff; border: 2px solid #bfe6fb; border-radius: 18px;
-                    padding: 10px 14px; box-shadow: 0 12px 30px rgba(27, 77, 125, .18);
-                    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; color: #10496b; }
-      #nw-install span { flex: 1; font-size: 14px; font-weight: 600; }
-      #nw-install button { border: 0; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 700;
-                           background: #5cb3e0; color: #fff; font-family: inherit; }
-      #nw-install .x { background: transparent; color: #7fa9c4; font-size: 20px; padding: 0 6px; line-height: 1; }
-    </style>
+    <link rel="stylesheet" href="./s2.css" />
   </head>
   <body>
     <div id="root"></div>
-    <div id="nw-boot"><span>جارٍ التحميل...</span></div>
-    <div id="nw-install" hidden>
-      <span>ثبّتي Nova Wellness على شاشتك</span>
-      <button id="nw-install-go">تثبيت</button>
-      <button id="nw-install-x" class="x" aria-label="إغلاق">×</button>
-    </div>
-    <script>
-      (function () {
-        var boot = document.getElementById('nw-boot');
-        var started = false;
-        function start() {
-          if (started) return;
-          started = true;
-          var s = document.createElement('script');
-          s.type = 'module';
-          s.src = './2-index-BhfxFJA1.js';
-          s.onload = function () {
-            if (boot && boot.parentNode) { boot.parentNode.removeChild(boot); }
-          };
-          document.body.appendChild(s);
-        }
-        if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('./sw.js').then(function () {
-            if (navigator.serviceWorker.controller) { start(); return; }
-            navigator.serviceWorker.addEventListener('controllerchange', start);
-            navigator.serviceWorker.ready.then(function () { setTimeout(start, 400); });
-          }).catch(function () { start(); });
-          setTimeout(start, 2500);
-        } else {
-          start();
-        }
-
-        var deferred = null;
-        var bar = document.getElementById('nw-install');
-        window.addEventListener('beforeinstallprompt', function (e) {
-          e.preventDefault();
-          deferred = e;
-          try { localStorage.setItem('nw_bip', String(Date.now())); } catch (_) {}
-          if (bar) { bar.hidden = false; }
-        });
-        document.getElementById('nw-install-go').addEventListener('click', function () {
-          if (!deferred) return;
-          deferred.prompt();
-          deferred = null;
-          if (bar) { bar.hidden = true; }
-        });
-        document.getElementById('nw-install-x').addEventListener('click', function () {
-          if (bar) { bar.hidden = true; }
-        });
-      })();
-    </script>
+    <script defer src="./a01.js"></script>
+    <script defer src="./a02.js"></script>
+    <script defer src="./a03.js"></script>
+    <script defer src="./a04.js"></script>
+    <script defer src="./a05.js"></script>
+    <script defer src="./a06.js"></script>
+    <script defer src="./a07.js"></script>
+    <script defer src="./a08.js"></script>
+    <script defer src="./a09.js"></script>
+    <script defer src="./a10.js"></script>
   </body>
 </html>
