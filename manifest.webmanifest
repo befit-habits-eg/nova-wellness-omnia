@@ -1,0 +1,16 @@
+{
+  "name": "Nova Wellness Omnia",
+  "short_name": "Nova Wellness",
+  "description": "Nova Wellness Omnia - wellness courses, diet systems, awareness, recipes and training by Dr. Omnia",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eaf6ff",
+  "theme_color": "#5cb3e0",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
