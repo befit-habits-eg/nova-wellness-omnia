@@ -9,18 +9,30 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Nova Wellness" />
     <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./icon.svg" />
-    <link rel="stylesheet" href="./3-index-BI6B8SaS.css" />
+    <style>
+      html, body { margin: 0; height: 100%; }
+      body { display: flex; align-items: center; justify-content: center; background: #eaf6ff; color: #10496b;
+             font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+      .box { text-align: center; padding: 28px; }
+      .box p { margin: 0 0 16px; font-size: 17px; }
+      .box a { display: inline-block; padding: 12px 24px; border-radius: 999px; background: #5cb3e0; color: #fff;
+               text-decoration: none; font-weight: 600; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="./2-index-BhfxFJA1.js"></script>
+    <div class="box">
+      <p>جارٍ فتح Nova Wellness Omnia...</p>
+      <a href="https://files.instinct.com/iwnqnqobths9-nova-wellness-omnia">فتح التطبيق</a>
+    </div>
     <script>
+      var target = 'https://files.instinct.com/iwnqnqobths9-nova-wellness-omnia';
+      var go = function () { window.location.replace(target); };
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').catch(function () {});
-        });
+        navigator.serviceWorker.register('./sw.js').then(function () { setTimeout(go, 200); }, function () { go(); });
       }
+      setTimeout(go, 1200);
     </script>
   </body>
 </html>
