@@ -1,5 +1,5 @@
 // Nova Wellness Omnia - offline cache (network first for pages, cache first for assets)
-var CACHE = 'nova-shell-v3';
+var CACHE = 'nova-shell-v4';
 self.addEventListener('install', function (e) { e.waitUntil(self.skipWaiting()); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
