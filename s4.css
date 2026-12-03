@@ -1,0 +1,57 @@
+/* ===== Adhkar + tasbeeh + home layout (s4) ===== */
+
+/* smaller, neater home tiles */
+.nw-tiles{gap:8px}
+.nw-tile{min-height:88px;padding:10px 6px;border-radius:18px;gap:2px}
+.nw-tile-ico{font-size:24px}
+.nw-tile b{font-size:14px}
+.nw-tile small{font-size:11px}
+
+/* Adhkar tile: featured first option, gold */
+.nw-tile-adhkar{background:linear-gradient(135deg,#b8860b,#e6c25a 55%,#f3dfa0);color:#fff;border:2px solid #fff3cf;box-shadow:0 8px 20px #b8860b45}
+.nw-tile-adhkar,.nw-tile-adhkar b,.nw-tile-adhkar small{color:#fff}
+.nw-tile-adhkar.is-on{border-color:#8a6d1f;box-shadow:0 0 0 3px #e6c25a66,0 8px 18px #b8860b55}
+
+/* ===== Adhkar section ===== */
+.nw-sec-adhkar{background:linear-gradient(180deg,#fdf8ea,#fff)}
+.nw-adk{max-width:640px;margin:0 auto}
+.nw-adk-head{text-align:center;padding:16px 8px 8px}
+.nw-adk-bism{font-size:30px;color:#8a6d1f;line-height:1.6}
+.nw-adk-h{margin:6px 0 2px;font-size:24px;color:#0d3a63}
+.nw-adk-sub{margin:0;font-size:13px;color:#5b7893}
+.nw-adk-list{display:flex;flex-direction:column;gap:10px}
+.nw-adk-card{background:#fff;border:1px solid #eadfc0;border-radius:18px;overflow:hidden;box-shadow:0 5px 14px #8a6d1f14}
+.nw-adk-card.open{border-color:#d4af37;box-shadow:0 8px 20px #b8860b30}
+.nw-adk-t{display:flex;align-items:center;gap:10px;width:100%;padding:13px 12px;background:none;border:0;cursor:pointer;font:inherit;text-align:start;color:#0d3a63}
+.nw-adk-n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#b8860b);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.nw-adk-title{flex:1;font-weight:700;font-size:15px;line-height:1.5}
+.nw-adk-chev{color:#b8860b;font-size:11px}
+.nw-adk-body{padding:2px 16px 16px;border-top:1px dashed #e8d9a8;animation:nwfade .25s ease}
+.nw-adk-p{font-size:18px;line-height:2.1;color:#243b53;margin:12px 0 0}
+.nw-adk-en{font-size:13px;color:#5b7893;line-height:1.8;margin:10px 0 0}
+.nw-adk-f{background:#fbf6e4;border-radius:12px;padding:10px 12px;font-size:13px;color:#7a6420;line-height:1.9;margin-top:12px}
+.nw-adk-f b{color:#8a6d1f}
+.nw-adk-copy{margin-top:10px;border:1px solid #d4af37;background:#fff;color:#8a6d1f;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.nw-adk-copy:active{background:#fbf6e4}
+
+/* ===== Tasbeeh ===== */
+.nw-tsb{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0 2px}
+.nw-tsb-themes{display:flex;gap:10px;justify-content:center}
+.nw-tsb-dot{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px #0002;cursor:pointer;transition:transform .15s}
+.nw-tsb-dot.on{outline:3px solid #0d3a63;transform:scale(1.18)}
+.nw-tsb-card{width:100%;max-width:380px;background:linear-gradient(160deg,var(--t1),var(--t2));border-radius:28px;padding:24px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff;box-shadow:0 14px 34px #12507a40}
+.nw-tsb-round{font-size:13px;background:#ffffff26;padding:4px 14px;border-radius:999px}
+.nw-tsb-ringwrap{position:relative;width:230px;height:230px}
+.nw-tsb-ring{width:100%;height:100%;display:block}
+.nw-tsb-btn{position:absolute;inset:26px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 30% 25%,#ffffffe8,#ffffffb8);display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;color:var(--t2);box-shadow:inset 0 -6px 14px #00000014,0 6px 16px #00000022;transition:transform .08s ease;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.nw-tsb-btn.press{transform:scale(.92)}
+.nw-tsb-num{font-size:52px;font-weight:800;line-height:1.05}
+.nw-tsb-btn small{font-size:14px;font-weight:700;opacity:.75}
+.nw-tsb-done{background:#fff;color:#1f7a46;border-radius:999px;padding:8px 18px;font-weight:800;font-size:14px;box-shadow:0 4px 12px #0002;animation:nwpop .3s ease}
+.nw-tsb-targets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nw-tsb-t{border:2px solid #ffffff66;background:#ffffff1f;color:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}
+.nw-tsb-t.on{background:#fff;color:var(--t2)}
+.nw-tsb-row{display:flex;gap:10px}
+.nw-tsb-s{border:0;background:#ffffff2b;color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+@keyframes nwpop{from{transform:scale(.6);opacity:0}}
+@keyframes nwfade{from{opacity:0}}
