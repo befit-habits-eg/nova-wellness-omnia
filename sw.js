@@ -1,5 +1,5 @@
 // Nova Wellness Omnia - offline cache (network first for pages, cache first for assets)
-var CACHE = 'nova-shell-v7';
+var CACHE = 'nova-shell-v8';
 self.addEventListener('install', function (e) { e.waitUntil(self.skipWaiting()); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
@@ -13,6 +13,8 @@ self.addEventListener('fetch', function (e) {
   if (u.origin !== self.location.origin) return;
   var name = u.pathname.split('/').pop();
   var fresh = req.mode === 'navigate' || name === '' || name === 'index.html' || name === 'sw.js' || name === 'manifest.webmanifest';
+  // scripts and styles change with each deploy: always try the network first so updates reach returning visitors
+  if (!fresh && /\.(js|css|json)$/i.test(name)) fresh = true;
   if (fresh) {
     e.respondWith(fetch(req).then(function (res) {
       if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
