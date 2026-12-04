@@ -76,6 +76,49 @@ const NW_FIB_SRC=[
 {tAr:"NICE NG193 — توصيات الألم المزمن",tEn:"NICE NG193 — chronic pain recommendations",u:"https://www.nice.org.uk/guidance/ng193/chapter/recommendations"},
 {tAr:"NHS — نوبات الهلع",tEn:"NHS — panic disorder",u:"https://www.nhs.uk/mental-health/conditions/panic-disorder/"}
 ];
+
+const NW_FIB_MOOD={
+ why:[
+  {i:"🧠",tAr:"حساسية الجهاز العصبي",tEn:"A more sensitive nervous system",
+   bAr:"زي ما الجهاز العصبي ممكن يبالغ في إحساسه بالألم، بعض الناس بيلاقوا رد فعلهم العاطفي للمواقف اليومية أكبر من المتوقع.",
+   bEn:"Just as the nervous system can amplify pain, some people find their emotional reaction to everyday situations is bigger than expected."},
+  {i:"💤",tAr:"نوم مش مستريح",tEn:"Unrefreshing sleep",
+   bAr:"النوم المتقطع أو غير العميق بيأثر على تنظيم المشاعر والتركيز والتحمل.",
+   bEn:"Broken or unrefreshing sleep affects mood regulation, focus and patience."},
+  {i:"🔋",tAr:"إرهاق متراكم",tEn:"Cumulative fatigue",
+   bAr:"الألم والإرهاق بياكلوا طاقة اليوم، ولما الطاقة تقل المساحة اللي بتتحملي بيها الضغط بتقل.",
+   bEn:"Pain and fatigue use up the day's energy, and with less energy there is less room to hold pressure back."},
+  {i:"🌡️",tAr:"استجابة الجسم للتوتر",tEn:"The body's stress response",
+   bAr:"لما الجسم يفضل في حالة تأهب، الضيق بييجي أسرع والتهدئة بتاخد وقت أطول.",
+   bEn:"When the body stays on alert, distress arrives faster and calming down takes longer."},
+  {i:"💭",tAr:"القلق والاكتئاب المصاحبين",tEn:"Anxiety and depression alongside it",
+   bAr:"القلق والاكتئاب أكتر شيوعًا مع الألم المزمن وبيرفعوا التقلبات، بس وجود الفايبروماليجيا لوحده مش معناه اضطراب نفسي.",
+   bEn:"Anxiety and depression are more common with chronic pain and can increase mood swings, but fibromyalgia on its own does not mean a mental health disorder."}
+ ],
+ symAr:["تغير المزاج بسرعة في اليوم","عصبية من مواقف بسيطة","حساسية للكلام والنقد","بكاء مفاجئ","توتر من غير سبب واضح","إرهاق نفسي بعد التعامل مع الناس","هدوء وبعدين ضيق شديد"],
+ symEn:["Mood changing quickly through the day","Irritation at small things","Sensitivity to words and criticism","Sudden crying","Tension with no clear cause","Emotional exhaustion after being around people","Calm, then intense distress"],
+ help:[
+  {i:"🌙",tAr:"نوم بمواعيد ثابتة",tEn:"Steady sleep times",
+   bAr:"نوم منتظم وعلاج أي اضطراب نوم مع الطبيب — النوم أول حاجة بتظبط المزاج.",
+   bEn:"Regular sleep and treating any sleep problem with your doctor — sleep is the first thing that steadies mood."},
+  {i:"⏳",tAr:"تقسيم المجهود",tEn:"Pacing your effort",
+   bAr:"أنشطة أقل ومتفرقة بدل ما تعملي كل حاجة على بعضها.",
+   bEn:"Fewer activities spread out, instead of doing everything in one go."},
+  {i:"🚶",tAr:"حركة تدريجية",tEn:"Graded movement",
+   bAr:"مشي وحركة مناسبة لمستواك — بتساعد النوم والمزاج والألم على المدى الطويل.",
+   bEn:"Walking and movement suited to your level — it helps sleep, mood and pain in the long run."},
+  {i:"🧩",tAr:"العلاج المعرفي السلوكي",tEn:"Cognitive behavioural therapy",
+   bAr:"CBT من الحاجات اللي NHS وNICE بيذكروها للفايبروماليجيا، وبيعلم مهارات للتعامل مع الضيق والألم.",
+   bEn:"CBT is one of the approaches NHS and NICE mention for fibromyalgia, and it teaches skills for handling distress and pain."},
+  {i:"🫁",tAr:"مهارات تهدئة",tEn:"Calming skills",
+   bAr:"تنفس بطيء، ووقفة صغيرة قبل الرد، وتعرّف على أول علامات التوتر قبل ما تكبر.",
+   bEn:"Slow breathing, a short pause before reacting, and noticing the first signs of tension before they grow."},
+  {i:"🤝",tAr:"تفهّم اللي حواليكي",tEn:"Understanding from people around you",
+   bAr:"اللي حواليكي محتاجين يعرفوا إن سرعة الانفعال مش عدم احترام ولا سوء نية.",
+   bEn:"People around you need to know that a quick reaction is not disrespect or bad intent."}
+ ]
+};
+
 function NwFibro({isAr:e}){
  const t=(ar,en)=>e?ar:en;
  const card=(cls,inner,key)=>o.jsx("div",{className:"nw-fib-card "+cls,children:inner},key);
@@ -94,6 +137,20 @@ function NwFibro({isAr:e}){
      o.jsx("p",{className:"nw-fib-p",children:t(h.bAr,h.bEn)})
    ]})
  ]},"h"+i));
+ const moodWhy=NW_FIB_MOOD.why.map((h,i)=>o.jsxs("div",{className:"nw-fib-row",children:[
+   o.jsx("span",{className:"nw-fib-dot",children:h.i}),
+   o.jsxs("div",{className:"nw-fib-row-b",children:[
+     o.jsx("p",{className:"nw-fib-row-t",children:t(h.tAr,h.tEn)}),
+     o.jsx("p",{className:"nw-fib-p",children:t(h.bAr,h.bEn)})
+   ]})
+ ]},"mw"+i));
+ const moodHelp=NW_FIB_MOOD.help.map((h,i)=>o.jsxs("div",{className:"nw-fib-row",children:[
+   o.jsx("span",{className:"nw-fib-dot",children:"✓"}),
+   o.jsxs("div",{className:"nw-fib-row-b",children:[
+     o.jsx("p",{className:"nw-fib-row-t",children:[h.i," ",t(h.tAr,h.tEn)]}),
+     o.jsx("p",{className:"nw-fib-p",children:t(h.bAr,h.bEn)})
+   ]})
+ ]},"mh"+i));
  return o.jsxs("div",{className:"nw-fib",dir:e?"rtl":"ltr",children:[
   o.jsxs("div",{className:"nw-fib-head",children:[
     o.jsx("div",{className:"nw-fib-hero",children:"🎗️"}),
@@ -110,6 +167,20 @@ function NwFibro({isAr:e}){
     o.jsx("p",{className:"nw-fib-two-t",children:t("🫧 والنوبة مش خطيرة","🫧 And the attack is not dangerous")}),
     o.jsx("p",{className:"nw-fib-p",children:t("نوبة الهلع مرعبة بس مش بتسبب ضرر للجسم، وبتخلص عادة في 5–20 دقيقة. لو تقدري، خليكي في مكانك وما تجريش — الهروب بيعلّم المخ إن الموقف كان خطر، فبيزيد الخوف المرة الجاية.","A panic attack is frightening but does no harm to your body, and it usually passes in 5–20 minutes. If you can, stay where you are instead of rushing away — escaping teaches the brain the situation was dangerous, which feeds the next attack.")})
   ]}),"calm"),
+  o.jsx("h3",{className:"nw-fib-h3",children:t("💜 الحالة النفسية: ليه المزاج بيتقلب فجأة","💜 The emotional side: why mood can swing suddenly")}),
+  card("nw-fib-intro",o.jsxs("div",{children:[
+    o.jsx("p",{className:"nw-fib-intro-t",children:t("مش ضعف شخصية… ومش معناه اكتئاب","Not a character flaw… and not automatically depression")}),
+    o.jsx("p",{className:"nw-fib-p",children:t("كتير من اللي عندهم فايبروماليجيا بيحسوا إنهم مش زي الأول: مزاج بيتقلب في دقائق، عصبية من كلمة، وبكاء من غير سبب واضح. ألم مستمر ونوم مش مستريح وإرهاق وتوتر كلهم بيقللوا مساحة التحمل، فده مش اختيار ولا دلع — ده جزء من الحالة بيتحسن لما الجسم والنوم والضغط يتهدوا.","Many people with fibromyalgia feel unlike themselves: mood that shifts within minutes, irritation at a single word, crying with no clear reason. Constant pain, unrefreshing sleep, fatigue and stress all shrink the room you have to cope. This is not a choice or weakness — it is part of the condition, and it eases when the body, sleep and stress settle.")})
+  ]}),"moodintro"),
+  o.jsx("h3",{className:"nw-fib-h3",children:t("🧠 ليه بيحصل","🧠 Why it happens")}),
+  card("",o.jsx("div",{children:moodWhy}),"moodwhy"),
+  chips(e?NW_FIB_MOOD.symAr:NW_FIB_MOOD.symEn,"m"),
+  o.jsx("h3",{className:"nw-fib-h3",children:t("🌿 اللي بيساعد — مش دواء بس","🌿 What helps — not only medication")}),
+  card("",o.jsx("div",{children:moodHelp}),"moodhelp"),
+  card("nw-fib-warn",o.jsxs("div",{children:[
+    o.jsx("p",{className:"nw-fib-two-t",children:t("🩺 امتى تحتاج تقييم طبي","🩺 When to get medical advice")}),
+    o.jsx("p",{className:"nw-fib-p",children:t("لو التقلبات شديدة أو جديدة، أو معاها قلة حاجة للنوم، أو نشاط واندفاع غير معتادين، أو تغير واضح في الشخصية — دي حاجات محتاجة تقييم من طبيب، لأن السبب ممكن يكون دوائي أو عصبي أو نفسي.","If the swings are severe or new, or come with a much smaller need for sleep, unusual energy and impulsiveness, or a clear change in personality, they need a doctor's assessment: the cause may be a medication, a neurological or a psychological one.")})
+  ]}),"moodwarn"),
   o.jsx("h3",{className:"nw-fib-h3",children:t("🌊 الفلير: لما الأعراض تشتد","🌊 A flare: when symptoms get worse")}),
   card("",o.jsx("ul",{className:"nw-fib-list",children:(e?NW_FIB_FLARE.ar:NW_FIB_FLARE.en).map((x,j)=>o.jsx("li",{children:x},j))}),"flare"),
   o.jsx("h3",{className:"nw-fib-h3",children:t("✅ اللي بيساعد فعلاً — بحسب NHS و NICE","✅ What actually helps — per NHS and NICE")}),
