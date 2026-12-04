@@ -1,0 +1,71 @@
+/* ===== Fibromyalgia section (s5) ===== */
+.nw-tile-fibro{background:linear-gradient(135deg,#f6e6ff,#e4f1ff)}
+.nw-sec-fibro{background:linear-gradient(180deg,#fdf2fa,#fff);border-top:5px solid #b98ad6}
+.nw-fib{max-width:640px;margin:0 auto}
+.nw-fib-head{text-align:center;padding:16px 8px 8px}
+.nw-fib-hero{font-size:34px;line-height:1.4}
+.nw-fib-h{margin:4px 0 2px;font-size:24px;color:#0d3a63}
+.nw-fib-sub{margin:0;font-size:13px;color:#5b7893}
+.nw-fib-card{background:#fff;border:1px solid #f0d9ef;border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:0 6px 16px #a06bd414}
+.nw-fib-intro{background:linear-gradient(135deg,#fde9f4,#eef3ff);border-color:#f3d3e6}
+.nw-fib-intro-t{font-weight:800;font-size:15px;color:#b0376b;margin:0 0 6px;line-height:1.7}
+.nw-fib-p{margin:0;font-size:14px;line-height:1.95;color:#33475b}
+.nw-fib-h3{display:flex;align-items:center;gap:8px;font-size:17px;color:#0d3a63;margin:22px 4px 10px;line-height:1.6}
+.nw-fib-step{display:flex;gap:12px;align-items:flex-start}
+.nw-fib-num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#e0588f,#b0376b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 4px 10px #e0588f45}
+.nw-fib-step-b{flex:1;min-width:0}
+.nw-fib-step-t{margin:0 0 6px;font-weight:800;font-size:15px;color:#b0376b;line-height:1.7}
+.nw-fib-list{margin:0;padding-inline-start:18px;font-size:14px;line-height:1.95;color:#33475b}
+.nw-fib-list li{margin-bottom:2px}
+.nw-fib-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.nw-fib-chip{background:#f5f9fd;border:1px solid #dbe9f6;border-radius:999px;padding:8px 14px;font-size:13px;color:#12507a;line-height:1.6}
+.nw-fib-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.nw-fib-two .nw-fib-card{margin-bottom:12px}
+.nw-fib-two-t{margin:0 0 8px;font-weight:800;font-size:14.5px;color:#0d3a63;line-height:1.7}
+.nw-fib-good{background:#f4fbf6;border-color:#d5eede}
+.nw-fib-good .nw-fib-two-t{color:#1f7a46}
+.nw-fib-bad{background:#fff5f7;border-color:#fbdde4}
+.nw-fib-bad .nw-fib-two-t{color:#b0376b}
+.nw-fib-vit{background:linear-gradient(135deg,#fff8e8,#fff)}
+.nw-fib-vit .nw-fib-two-t{color:#8a6d1f}
+.nw-fib-meal{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #f0d9ef}
+.nw-fib-meal:last-child{border-bottom:0}
+.nw-fib-tag{flex:0 0 auto;background:#ffe4f0;color:#c2437e;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800}
+.nw-fib-meal-v{font-size:14px;line-height:1.9;color:#33475b}
+.nw-fib-warn{background:linear-gradient(135deg,#fff3e6,#ffeef6);border-color:#f6d9b8}
+.nw-fib-warn .nw-fib-two-t{color:#a8501f}
+
+/* extra cards: reassurance, what helps, not recommended, sources */
+.nw-fib-calm{background:linear-gradient(135deg,#eef7ff,#f6ecff);border-color:#d8e8f8}
+.nw-fib-calm .nw-fib-two-t{color:#1f5f8b}
+.nw-fib-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #f0d9ef}
+.nw-fib-row:last-child{border-bottom:0;padding-bottom:2px}
+.nw-fib-row:first-child{padding-top:2px}
+.nw-fib-ico{flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:#f7eefc;display:flex;align-items:center;justify-content:center;font-size:17px}
+.nw-fib-row-b{flex:1;min-width:0}
+.nw-fib-row-t{margin:0 0 3px;font-weight:800;font-size:14.5px;color:#0d3a63;line-height:1.7}
+.nw-fib-no{background:#fffaf2;border-color:#f3e3c8}
+.nw-fib-src{background:#f8fbff;border-color:#dbe9f6}
+.nw-fib-src-list{margin:0;padding-inline-start:18px;font-size:13px;line-height:2}
+.nw-fib-src-list a{color:#1f6f9e;text-decoration:none;border-bottom:1px dotted #9fc6dd}
+.nw-fib-dot{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#eef7ec;color:#2f8a52;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:2px}
+
+/* ===== app polish + health topic accents (s5) ===== */
+.nova-topbar{gap:8px;padding:6px 0 12px;flex-wrap:nowrap}
+.nova-brand{min-width:0;flex:1 1 auto;gap:8px}
+.nova-lotus{width:30px;height:30px;flex:0 0 auto}
+.nova-brand-name{font-size:14px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.nw-topbar-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.nova-langswitch{padding:5px 12px;font-size:12.5px;min-height:34px;white-space:nowrap}
+body{padding-bottom:84px}
+.nw-tile-pcos{background:linear-gradient(135deg,#ffe6f2,#f3e8ff)}
+.nw-tile-insulin{background:linear-gradient(135deg,#e6f0ff,#fdeaf1)}
+.nw-tile-sleep{background:linear-gradient(135deg,#e9e7ff,#e6f4ff)}
+.nw-tile-anemia{background:linear-gradient(135deg,#ffe9ea,#fff2e3)}
+.nw-tile-calm{background:linear-gradient(135deg,#e7f7f3,#eaf1ff)}
+.nw-sec-pcos{border-top-color:#e58bc0}
+.nw-sec-insulin{border-top-color:#7ba7e0}
+.nw-sec-sleep{border-top-color:#8f8ce0}
+.nw-sec-anemia{border-top-color:#e08a8a}
+.nw-sec-calm{border-top-color:#6fc0ae}
+@media (max-width:420px){.nova-h1{font-size:27px;line-height:1.42}}
