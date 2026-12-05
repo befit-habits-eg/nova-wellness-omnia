@@ -79,3 +79,10 @@ body{padding-bottom:84px}
 .nw-pcard-b small{font-size:11px;color:#7b6a80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nw-pcard-go{font:inherit;font-size:12px;border:0;border-radius:999px;padding:7px 12px;background:#e46aa9;color:#fff;cursor:pointer}
 .nw-pcard-x{border:0;background:transparent;color:#9a86a2;font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
+
+/* ===== cart: delivery area + shipping (prices update) ===== */
+.nw-cart-ship{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#5b7f96;padding:8px 2px;border-top:1px dashed #d8e8f2;margin-top:4px}
+.nw-cart-ship b{color:#2f6f96;font-weight:700}
+select.nova-input{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b7f96' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat left 14px center;padding-left:34px}
+
+.nw-cart-panel .nova-field{margin-top:16px}
