@@ -153,7 +153,8 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
       <div class="card" style="box-shadow:none;border:1.5px solid var(--line);padding:16px;margin-top:16px">
         <div style="text-align:center;font-weight:700">متابعة أونلاين</div>
         <div class="price"><b>٣٥٠</b><span>جنيه</span></div>
-        <div style="text-align:center;font-size:12px;color:var(--mut)">الدفع تحويل فودافون كاش</div>
+        <div style="text-align:center;font-size:13px;color:var(--ink);font-weight:700">مقابل شهر متابعة</div>
+        <div style="text-align:center;font-size:12px;color:var(--mut);margin-top:4px">الدفع تحويل فودافون كاش</div>
       </div>
 
       <ol class="steps">
@@ -228,9 +229,20 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     {t:"هدفك", items:[
       {k:"choice", id:"goal", label:"هدفك من المتابعة", req:true,
         opts:["تخسيس","تثبيت الوزن وتحسين الأكل","زيادة وزن","تحسين العادات والطاقة"]},
-      {k:"area", id:"note", label:"أي ملاحظات تحبي تضيفيها؟ (اختياري)", ph:"أي حاجة مهمة عن يومك أو أكلك", req:false}
+      {k:"number", id:"losekg", label:"عايزة تخسي كام كيلو؟ (تقريبي)", ph:"مثال: 10", req:false, min:1, max:60},
+      {k:"multi", id:"areas", label:"عايزة تخسي في أنهي مكان؟", hint:"تقدري تختاري أكتر من مكان", req:true,
+        opts:["البطن","الأرداف والأجناب","الفخذين","الذراعين","الوجه والرقبة","الجسم كله"]}
     ]},
-    {t:"الخصوصية والموافقة", hint:"قبل ما تبعتيلنا استمارتك، محتاجين موافقتك.", items:[
+    {t:"الجوع والهرمونات", hint:"الكلام ده بيساعد الدكتورة تفهم سبب الزيادة.", items:[
+      {k:"choice", id:"cause", label:"الزيادة عندك نتيجة إيه؟", req:true,
+        opts:["مقاومة أنسولين","غدة درقية","مش متأكدة","مفيش سبب معروف"]},
+      {k:"choice", id:"hunger", label:"الجوع عندك قد إيه؟", req:true, opts:["خفيف","متوسط","شديد"]},
+      {k:"multi", id:"hungertime", label:"الجوع بييجي إمتى؟", hint:"تقدري تختاري أكتر من وقت", req:false,
+        opts:["الصبح","بعد الغدا","بالليل","طول اليوم"]},
+      {k:"choice", id:"pcos", label:"في تكيسات على المبايض؟", req:true, opts:["أيوه","لأ","مش متأكدة"]}
+    ]},
+    {t:"ملاحظاتك والموافقة", hint:"قبل ما تبعتيلنا استمارتك، محتاجين موافقتك.", items:[
+      {k:"area", id:"note", label:"أي ملاحظات تحبي تضيفيها؟ (اختياري)", ph:"أي حاجة مهمة عن يومك أو أكلك", req:false},
       {k:"consent", id:"consent", req:true,
         label:"أوافق إن إجاباتي تتبعت للدكتورة أمنية على واتساب عشان تستخدمها في متابعتي، وإنها مش هتتشارك مع أي حد تاني."}
     ]}
@@ -267,10 +279,18 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
       }
       html += '<div class="field" id="fw_'+it.id+'">';
       if(it.label) html += '<label>'+esc(it.label)+'</label>';
+      if(it.hint) html += '<p class="hint" style="margin:0 0 8px">'+esc(it.hint)+'</p>';
       if(it.k==="choice"){
         html += '<div class="opts" data-id="'+it.id+'">';
         it.opts.forEach(function(o){
           html += '<button type="button" class="opt'+(g(it.id)===o?" sel":"")+'" data-v="'+esc(o)+'"><span class="tick"></span><span>'+esc(o)+'</span></button>';
+        });
+        html += '</div>';
+      } else if(it.k==="multi"){
+        var cur = Array.isArray(A[it.id]) ? A[it.id] : [];
+        html += '<div class="opts multi" data-id="'+it.id+'">';
+        it.opts.forEach(function(o){
+          html += '<button type="button" class="opt'+(cur.indexOf(o)>=0?" sel":"")+'" data-v="'+esc(o)+'"><span class="tick"></span><span>'+esc(o)+'</span></button>';
         });
         html += '</div>';
       } else if(it.k==="area"){
@@ -285,12 +305,23 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     qbody.innerHTML = html;
 
     Array.prototype.forEach.call(qbody.querySelectorAll(".opts"), function(box){
+      var isMulti = box.classList.contains("multi");
       box.addEventListener("click", function(ev){
         var b = ev.target.closest(".opt"); if(!b) return;
-        Array.prototype.forEach.call(box.children, function(c){ c.classList.remove("sel"); });
-        b.classList.add("sel");
-        A[box.getAttribute("data-id")] = b.getAttribute("data-v");
+        var id = box.getAttribute("data-id"), val = b.getAttribute("data-v");
+        if(isMulti){
+          var arr = Array.isArray(A[id]) ? A[id].slice() : [];
+          var k = arr.indexOf(val);
+          if(k>=0){ arr.splice(k,1); b.classList.remove("sel"); }
+          else { arr.push(val); b.classList.add("sel"); }
+          A[id] = arr;
+        } else {
+          Array.prototype.forEach.call(box.children, function(c){ c.classList.remove("sel"); });
+          b.classList.add("sel");
+          A[id] = val;
+        }
         save(); err.style.display="none";
+        var fe0 = $("fe_"+id); if(fe0){ fe0.style.display="none"; fe0.textContent=""; }
         var step2 = STEPS[i];
         var hasCond = step2.items.some(function(x){ return x.showIf; });
         if(hasCond) render();
@@ -351,6 +382,11 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
       }
       if(it.k==="consent"){
         if(it.req && !A.consent) problems.push({id:it.id, msg:"محتاجين موافقتك على الخصوصية قبل ما نكمل."});
+        return;
+      }
+      if(it.k==="multi"){
+        var arrv = Array.isArray(A[it.id]) ? A[it.id] : [];
+        if(it.req && !arrv.length) problems.push({id:it.id, msg:"اختاري " + (it.label||"على الأقل اختيار واحد")});
         return;
       }
       var v = g(it.id);
@@ -422,9 +458,14 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     L.push("أدوية: " + md);
     L.push("نشاط: " + (g("activity")||"—") + " | مية: " + (g("water")||"—"));
     L.push("هدف: " + (g("goal")||"—"));
+    if(g("losekg")) L.push("عايزة تخسي: " + g("losekg") + " كجم");
+    if(Array.isArray(A.areas) && A.areas.length) L.push("مكان التخسيس: " + A.areas.join("، "));
+    L.push("سبب الزيادة: " + (g("cause")||"—"));
+    L.push("الجوع: " + (g("hunger")||"—") + ((Array.isArray(A.hungertime) && A.hungertime.length) ? (" | وقت الجوع: " + A.hungertime.join("، ")) : ""));
+    L.push("تكيسات: " + (g("pcos")||"—"));
     if(g("note")) L.push("ملاحظات: " + g("note").slice(0,250));
     L.push("الموافقة على الخصوصية: أيوه");
-    L.push(mode==="course" ? "— عايزة أعرف أنسب كورس ليكي" : "— المتابعة ٣٥٠ج تحويل فودافون كاش " + CASH);
+    L.push(mode==="course" ? "— عايزة أعرف أنسب كورس ليكي" : "— متابعة أونلاين ٣٥٠ج مقابل شهر متابعة، تحويل فودافون كاش " + CASH);
     return L.join("\n");
   }
 
