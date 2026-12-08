@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#58b6e6" />
+<title>حجز متابعة أونلاين — Nova Wellness</title>
+<meta name="description" content="استمارة قصيرة لمتابعة التغذية أونلاين مع الدكتورة أمنية — نوفة ويلنس." />
+<link rel="icon" href="./icon.svg" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<style>
+:root{
+  --sky:#58b6e6; --deep:#2f8fc4; --soft:#cdeeff; --pale:#eaf7ff;
+  --ink:#0d3a63; --mut:#5b7893; --line:rgba(88,182,230,.38);
+  --gold:#b8860b; --green:#2e9e5b;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+  background:linear-gradient(180deg,#e6f5ff,#eaf7ff 40%,#fff);
+  color:var(--ink); min-height:100vh; padding:14px 12px 40px;
+  display:flex; justify-content:center;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{width:100%;max-width:520px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 12px}
+.brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:700;letter-spacing:.04em}
+.brand img{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--sky)}
+.brand span{color:var(--deep)}
+.back{border:1px solid var(--line);background:#ffffffb3;color:var(--ink);border-radius:999px;
+  padding:7px 14px;font-size:13px;text-decoration:none;font-weight:700}
+.card{background:#fff;border-radius:22px;box-shadow:0 12px 30px #1c5f8a22;padding:20px 18px}
+.bar{height:8px;border-radius:99px;background:var(--pale);overflow:hidden;margin:0 0 6px}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--soft),var(--sky));transition:width .25s ease}
+.count{font-size:12px;color:var(--mut);margin:0 0 16px;text-align:center}
+h1{font-size:20px;margin:0 0 6px;line-height:1.5}
+h2{font-size:17px;margin:0 0 4px;line-height:1.6}
+.sub{color:var(--mut);font-size:13px;line-height:1.9;margin:6px 0 0}
+.q{margin:14px 0 0;font-size:16px;font-weight:700;line-height:1.7}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0;line-height:1.8}
+input[type=text],input[type=tel],input[type=number],textarea{
+  width:100%;margin-top:12px;padding:14px;border-radius:14px;border:1.5px solid var(--line);
+  background:#fbfeff;color:var(--ink);font-size:16px;font-family:inherit;outline:none;min-height:52px;
+}
+input:focus,textarea:focus{border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px #58b6e622}
+textarea{min-height:100px;resize:vertical;line-height:1.8}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:10px;text-align:right;padding:14px 16px;border-radius:14px;
+  border:1.5px solid var(--line);background:#fbfeff;color:var(--ink);font-size:15px;font-family:inherit;
+  cursor:pointer;min-height:54px;line-height:1.5;transition:background .15s,border-color .15s}
+.opt .tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto}
+.opt.sel{background:linear-gradient(135deg,var(--soft),var(--sky));border-color:var(--sky);font-weight:700}
+.opt.sel .tick{background:#fff;border-color:var(--deep);box-shadow:inset 0 0 0 4px var(--sky)}
+.nav{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;min-height:52px;border-radius:14px;border:none;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.btn-main{background:linear-gradient(135deg,var(--soft),var(--sky));color:#08233d;box-shadow:0 8px 22px #58b6e64d}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);flex:0 0 40%}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;
+  border-radius:16px;background:linear-gradient(135deg,#3ec463,#25a34c);color:#fff;font-size:17px;
+  font-weight:700;text-decoration:none;box-shadow:0 10px 24px #25a34c3d;margin-top:14px}
+.btn-wa:active{transform:translateY(1px)}
+.price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0 2px}
+.price b{font-size:34px;color:var(--gold);letter-spacing:.02em}
+.price span{font-size:14px;color:var(--mut)}
+.steps{margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 40px 0 0;margin:0 0 14px;font-size:14px;line-height:1.9;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;right:0;top:0;width:26px;height:26px;border-radius:50%;
+  background:var(--pale);border:1.5px solid var(--line);color:var(--deep);font-weight:700;font-size:13px;
+  display:flex;align-items:center;justify-content:center}
+.paynum{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 0;
+  background:linear-gradient(160deg,#fff9e8,#fff3d4);border:1.5px dashed #e0b64a;border-radius:14px;padding:12px 14px}
+.paynum code{font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:19px;font-weight:700;color:#7a5a05;letter-spacing:.06em;direction:ltr}
+.copy{border:1px solid #e0b64a;background:#fff;color:#7a5a05;border-radius:10px;padding:8px 12px;font-size:12px;
+  font-weight:700;font-family:inherit;cursor:pointer;min-height:40px}
+.note{font-size:12px;color:var(--mut);line-height:1.9;margin:16px 0 0;background:#f6fbff;border-radius:14px;padding:12px}
+.mini{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.mini button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+  color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ok{text-align:center;padding:8px 0 0}
+.ok .big{font-size:44px;line-height:1}
+.err{color:#c0392b;font-size:13px;margin:10px 0 0;display:none}
+.foot{text-align:center;font-size:11px;color:#8aa5b8;line-height:1.9;margin-top:18px}
+.foot a{color:var(--deep);text-decoration:none}
+@media (max-width:360px){ .price b{font-size:29px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img src="./icon.svg" alt="Nova Wellness" /> Nova <span>Wellness</span></div>
+    <a class="back" href="./">← الموقع</a>
+  </div>
+
+  <div class="card" id="card">
+    <!-- intro -->
+    <div id="intro">
+      <h1>حجز متابعة أونلاين 🌿</h1>
+      <p class="sub">شوية أسئلة بسيطة (حوالي دقيقتين) عشان الدكتورة أمنية تعرف حالتك قبل ما تبدأ معاكي. الإجابات بتوصلها على واتساب في الآخر، ومش بتتخزن على أي سيرفر.</p>
+      <ul class="steps" style="margin-top:18px">
+        <li>جاوبي على الأسئلة، تقدري ترجعي لأي سؤال ورا.</li>
+        <li>في الآخر هتلاقي صفحة الحجز: التحويل على فودافون كاش وإرسال صورة التحويل.</li>
+        <li>كل حاجة اختيارات بسيطة، مفيش دفع على الموقع نفسه.</li>
+      </ul>
+      <div class="nav"><button class="btn btn-main" id="startBtn" type="button">يلا نبدأ</button></div>
+    </div>
+
+    <!-- questions -->
+    <div id="quiz" style="display:none">
+      <div class="bar"><i id="bar"></i></div>
+      <p class="count" id="count"></p>
+      <div id="qbody"></div>
+      <p class="err" id="err">اختاري أو اكتبي إجابة الأول 🙂</p>
+      <div class="nav">
+        <button class="btn btn-ghost" id="prevBtn" type="button">السابق</button>
+        <button class="btn btn-main" id="nextBtn" type="button">التالي</button>
+      </div>
+    </div>
+
+    <!-- booking -->
+    <div id="book" style="display:none">
+      <div class="ok"><div class="big">✅</div></div>
+      <h2 style="text-align:center;margin-top:10px">آخر خطوة: تأكيد الحجز</h2>
+      <p class="sub" style="text-align:center">شكرًا <span id="who">يا قمر</span> — إجاباتك جاهزة. باقي التحويل وتبعتيلنا صورته على واتساب.</p>
+
+      <div class="card" style="box-shadow:none;border:1.5px solid var(--line);padding:16px;margin-top:16px">
+        <div style="text-align:center;font-weight:700">متابعة أونلاين</div>
+        <div class="price"><b>٣٥٠</b><span>جنيه</span></div>
+        <div style="text-align:center;font-size:12px;color:var(--mut)">الدفع تحويل فودافون كاش</div>
+      </div>
+
+      <ol class="steps">
+        <li>حوّلي <b>٣٥٠ جنيه</b> فودافون كاش على الرقم:
+          <div class="paynum"><code id="cashNum">01008615980</code><button class="copy" id="copyNum" type="button">نسخ الرقم</button></div>
+        </li>
+        <li>خدي <b>سكرين شوت</b> للتحويل بعد ما يتم.</li>
+        <li>اضغطي زرار واتساب تحت، والرسالة فيها ملخص إجاباتك جاهزة — ابعتيها ومعاها صورة التحويل.</li>
+      </ol>
+
+      <a class="btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 ابعتيلنا على واتساب</a>
+
+      <div class="mini">
+        <button id="copyAll" type="button">نسخ الإجابات</button>
+        <button id="dlAll" type="button">تحميل الإجابات</button>
+      </div>
+
+      <p class="note">بعد ما تبعتيلنا صورة التحويل والإجابات، هنرد عليكي على واتساب لتأكيد الحجز وموعد البداية.<br>
+      مفيش أي دفع على الموقع، والرقم اللي فوق هو رقم فودافون كاش بس.</p>
+      <p class="foot">المحتوى توعوي ومش بديل عن تشخيص أو علاج طبي.<br><a href="./">← رجوع لموقع Nova Wellness</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "201008615980";        // رقم استلام التحويل / واتساب
+  var CASH = "01008615980";
+  var STORE = "nw-intake-v1";
+
+  var QS = [
+    {id:"name", type:"text", q:"اسمك إيه؟", hint:"الاسم اللي تحبي الدكتورة تنادي بيه", ph:"مثال: سارة أحمد", req:true},
+    {id:"phone", type:"tel", q:"رقم الواتساب بتاعك", hint:"عشان نتواصل معاكي عليه", ph:"01xxxxxxxxx", req:true, tel:true},
+    {id:"age", type:"number", q:"سنك كام سنة؟", ph:"مثال: 29", req:true, min:12, max:85},
+    {id:"height", type:"number", q:"طولك كام سم؟", ph:"مثال: 165", req:true, min:120, max:215},
+    {id:"weight", type:"number", q:"وزنك الحالي كام كجم؟", hint:"الرقم اللي على الميزان، من غير حكم 🙂", ph:"مثال: 78", req:true, min:35, max:220},
+    {id:"place", type:"text", q:"انتي فين؟", hint:"البلد أو المحافظة — عشان نوصلح وقت التواصل", ph:"مثال: القاهرة / السعودية", req:true},
+    {id:"health", type:"choice", q:"في حاجة صحية تحبي الدكتورة تعرفها؟", hint:"ده بيتسأل قبل أي متابعة تغذية، وبيتراجع بشكل خاص",
+      opts:["مفيش حاجة، الحمد لله","عندي حالة مزمنة (سكر / ضغط / غدة...)","بأخد أدوية بانتظام","عندي حساسية من أكل معين"],
+      follow:{ph:"لو تحبي تكتبي تفاصيل أكتر (اختياري)"}},
+    {id:"smoke", type:"choice", q:"بتدخني؟", opts:["مبدخنش","أحيانًا","يوميًا"]},
+    {id:"activity", type:"choice", q:"حركتك اليومية عاملة إيه؟", opts:["قليلة (شغل قاعدي)","متوسطة (بتحركي كتير)","عالية (رياضة منتظمة)"]},
+    {id:"meals", type:"choice", q:"بتاكلي كام وجبة في اليوم؟", opts:["١–٢","٣","أكتر من ٣"]},
+    {id:"breakfast", type:"choice", q:"بتفطري عادة؟", opts:["أيوه كل يوم","أحيانًا","مش بفطر"]},
+    {id:"outside", type:"choice", q:"أكل بره البيت في الأسبوع؟", opts:["٠–١ مرة","٢–٣ مرات","أكتر من ٣ مرات"]},
+    {id:"water", type:"choice", q:"بتشربي مية قد إيه في اليوم؟", opts:["أقل من لتر","١–٢ لتر","أكتر من ٢ لتر"]},
+    {id:"goal", type:"choice", q:"هدفك من المتابعة؟", opts:["تخسيس","تثبيت الوزن وتحسين الأكل","زيادة وزن","تحسين العادات والطاقة"]},
+    {id:"start", type:"choice", q:"تحبي نبدأ إمتى؟", opts:["الأسبوع ده","الأسبوع الجاي","مش متأكدة لسه"]},
+    {id:"note", type:"area", q:"حاجة تانية تحبي الدكتورة تعرفها؟", hint:"اختياري — أي حاجة مهمة عن يومك أو أكلك", ph:"اكتبي هنا لو حابة"}
+  ];
+
+  var A = {};
+  try{ var saved = JSON.parse(localStorage.getItem(STORE)||"{}"); if(saved && typeof saved==="object") A = saved; }catch(e){ A={}; }
+  var i = 0;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var intro=$("intro"), quiz=$("quiz"), book=$("book"), qbody=$("qbody"), bar=$("bar"), count=$("count"), err=$("err");
+
+  function save(){ try{ localStorage.setItem(STORE, JSON.stringify(A)); }catch(e){} }
+
+  function val(q){ return A[q.id]===undefined ? "" : A[q.id]; }
+
+  function render(){
+    var q = QS[i], v = val(q);
+    err.style.display="none";
+    bar.style.width = Math.round(((i)/QS.length)*100) + "%";
+    count.textContent = "سؤال " + (i+1) + " من " + QS.length;
+    var html = '<h2>'+q.q+'</h2>';
+    if(q.hint) html += '<p class="hint">'+q.hint+'</p>';
+
+    if(q.type==="choice"){
+      html += '<div class="opts" id="opts">';
+      q.opts.forEach(function(o,k){
+        html += '<button type="button" class="opt'+(v===o?" sel":"")+'" data-o="'+k+'"><span class="tick"></span><span>'+o+'</span></button>';
+      });
+      html += '</div>';
+      if(q.follow){
+        var f = A[q.id+"_detail"] || "";
+        html += '<input type="text" id="follow" placeholder="'+q.follow.ph+'" value="'+esc(f)+'" />';
+      }
+    } else if(q.type==="area"){
+      html += '<textarea id="field" placeholder="'+(q.ph||"")+'">'+esc(v)+'</textarea>';
+    } else {
+      var t = q.type==="number" ? "number" : (q.type==="tel" ? "tel" : "text");
+      html += '<input type="'+t+'" id="field" inputmode="'+(q.type==="number"?"numeric":(q.type==="tel"?"tel":"text"))+'" placeholder="'+(q.ph||"")+'" value="'+esc(v)+'" />';
+    }
+    qbody.innerHTML = html;
+
+    var opts = $("opts");
+    if(opts){
+      opts.addEventListener("click", function(ev){
+        var b = ev.target.closest(".opt"); if(!b) return;
+        Array.prototype.forEach.call(opts.children, function(c){ c.classList.remove("sel"); });
+        b.classList.add("sel");
+        A[q.id] = q.opts[+b.dataset.o];
+        save(); err.style.display="none";
+      });
+    }
+    var f = $("field");
+    if(f){ f.addEventListener("input", function(){ A[q.id]=f.value; save(); err.style.display="none"; }); }
+    var fd = $("follow");
+    if(fd){ fd.addEventListener("input", function(){ A[q.id+"_detail"]=fd.value; save(); }); }
+  }
+
+  function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  function valid(q){
+    var v = (A[q.id]||"").trim ? (A[q.id]||"").trim() : (A[q.id]||"");
+    if(!q.req && !v) return true;
+    if(q.req && !v) return false;
+    if(q.tel){ if(!/^[0-9+\s\-]{8,20}$/.test(v)) return false; }
+    if(q.type==="number"){
+      var n = Number(v);
+      if(!isFinite(n)) return false;
+      if(q.min && n < q.min) return false;
+      if(q.max && n > q.max) return false;
+    }
+    return true;
+  }
+
+  function next(){
+    var q = QS[i];
+    if(!valid(q)){ err.style.display="block"; return; }
+    if(i < QS.length-1){ i++; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+    else { finish(); }
+  }
+
+  function buildMsg(){
+    function g(k){ return (A[k]||"").toString().trim(); }
+    var lines = [];
+    lines.push("حجز متابعة أونلاين — نوفة ويلنس");
+    lines.push("الاسم: " + g("name"));
+    lines.push("واتساب: " + g("phone"));
+    lines.push("سن: " + g("age") + " | طول: " + g("height") + " | وزن: " + g("weight"));
+    lines.push("مكان: " + g("place"));
+    var h = g("health") || "—";
+    if(g("health_detail")) h += " (" + g("health_detail").slice(0,140) + ")";
+    lines.push("صحة: " + h);
+    lines.push("تدخين: " + (g("smoke")||"—") + " | حركة: " + (g("activity")||"—"));
+    lines.push("وجبات/يوم: " + (g("meals")||"—") + " | فطار: " + (g("breakfast")||"—") + " | أكل بره/أسبوع: " + (g("outside")||"—"));
+    lines.push("مية/يوم: " + (g("water")||"—"));
+    lines.push("هدف: " + (g("goal")||"—"));
+    lines.push("تبدأ: " + (g("start")||"—"));
+    if(g("note")) lines.push("ملاحظة: " + g("note").slice(0,300));
+    lines.push("— المتابعة ٣٥٠ج تحويل فودافون كاش " + CASH);
+    return lines.join("\n");
+  }
+
+  function finish(){
+    var msg = buildMsg();
+    $("who").textContent = (A.name||"").toString().trim() || "يا قمر";
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    $("waBtn").setAttribute("href", url);
+    quiz.style.display="none"; book.style.display="block";
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  $("startBtn").addEventListener("click", function(){
+    intro.style.display="none"; quiz.style.display="block"; render();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  $("nextBtn").addEventListener("click", next);
+  $("prevBtn").addEventListener("click", function(){
+    if(i===0){ quiz.style.display="none"; intro.style.display="block"; return; }
+    i--; render(); window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  $("copyNum").addEventListener("click", function(){
+    copy(CASH, this);
+  });
+  $("copyAll").addEventListener("click", function(){
+    copy(buildMsg(), this);
+  });
+  $("dlAll").addEventListener("click", function(){
+    var blob = new Blob([buildMsg()], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "اجابات-المتابعة-" + ((A.name||"نوفة").toString().trim()||"نوفة") + ".txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+
+  function copy(text, btn){
+    var done = function(){ var t = btn.textContent; btn.textContent="تم النسخ ✓"; setTimeout(function(){ btn.textContent=t; }, 1600); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+    } else { fallback(text, done); }
+  }
+  function fallback(text, done){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>
