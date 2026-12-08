@@ -1,41 +1,396 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Nova Wellness Omnia</title>
-    <meta name="theme-color" content="#5cb3e0" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Nova Wellness" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" href="./icon.svg" />
-    <link rel="apple-touch-icon" href="./icon.svg" />
-    <link rel="stylesheet" href="./s2.css" />
-    <link rel="stylesheet" href="./s3.css" />
-    <link rel="stylesheet" href="./s4.css" />
-    <link rel="stylesheet" href="./s5.css" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script defer src="./a01.js"></script>
-    <script defer src="./a02.js"></script>
-    <script defer src="./a03.js"></script>
-    <script defer src="./a04.js"></script>
-    <script defer src="./a05.js"></script>
-    <script defer src="./a06n.js"></script>
-    <script defer src="./a07.js"></script>
-    <script defer src="./a08.js"></script>
-    <script defer src="./a09.js"></script>
-    <script defer src="./a10.js"></script>
-    <script defer src="./a11.js"></script>
-    <script defer src="./a12.js"></script>
-    <script defer src="./a14n.js"></script>
-    <script defer src="./a15.js"></script>
-    <script defer src="./a16.js"></script>
-    <script defer src="./a17.js"></script>
-    <script defer src="./a18.js"></script>
-    <script defer src="./a19.js"></script>
-    <script defer src="./a13p.js"></script>
-  </body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#58b6e6" />
+<title>استمارة المتابعة أونلاين — Nova Wellness</title>
+<meta name="description" content="استمارة متابعة التغذية أونلاين مع الدكتورة أمنية — نوفة ويلنس." />
+<link rel="icon" href="./icon.svg" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<style>
+:root{
+  --sky:#58b6e6; --deep:#2f8fc4; --soft:#cdeeff; --pale:#eaf7ff;
+  --ink:#0d3a63; --mut:#5b7893; --line:rgba(88,182,230,.38);
+  --gold:#b8860b; --green:#2e9e5b;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+  background:linear-gradient(180deg,#e6f5ff,#eaf7ff 40%,#fff);
+  color:var(--ink); min-height:100vh; padding:14px 12px 40px;
+  display:flex; justify-content:center;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{width:100%;max-width:520px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 12px}
+.brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:700;letter-spacing:.04em}
+.brand img{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--sky)}
+.brand .bname{color:var(--ink)}
+.brand .bname span{color:var(--deep)}
+.back{border:1px solid var(--line);background:#ffffffb3;color:var(--ink);border-radius:999px;
+  padding:7px 14px;font-size:13px;text-decoration:none;font-weight:700}
+.card{background:#fff;border-radius:22px;box-shadow:0 12px 30px #1c5f8a22;padding:20px 18px}
+.bar{height:8px;border-radius:99px;background:var(--pale);overflow:hidden;margin:0 0 6px}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--soft),var(--sky));transition:width .25s ease}
+.count{font-size:12px;color:var(--mut);margin:0 0 14px;text-align:center}
+h1{font-size:20px;margin:0 0 6px;line-height:1.5}
+h2{font-size:18px;margin:0 0 4px;line-height:1.6}
+.sub{color:var(--mut);font-size:13px;line-height:1.9;margin:6px 0 0}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0;line-height:1.8}
+.field{margin-top:16px}
+.field>label{display:block;font-size:14px;font-weight:700;line-height:1.7;margin:0 0 8px}
+input[type=text],input[type=tel],input[type=number],textarea{
+  width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);
+  background:#fbfeff;color:var(--ink);font-size:16px;font-family:inherit;outline:none;min-height:52px;
+}
+input:focus,textarea:focus{border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px #58b6e622}
+textarea{min-height:90px;resize:vertical;line-height:1.8}
+.opts{display:grid;gap:10px;margin-top:2px}
+.opt{display:flex;align-items:center;gap:10px;text-align:right;padding:14px 16px;border-radius:14px;
+  border:1.5px solid var(--line);background:#fbfeff;color:var(--ink);font-size:15px;font-family:inherit;
+  cursor:pointer;min-height:54px;line-height:1.5;transition:background .15s,border-color .15s}
+.opt .tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto}
+.opt.sel{background:linear-gradient(135deg,var(--soft),var(--sky));border-color:var(--sky);font-weight:700}
+.opt.sel .tick{background:#fff;border-color:var(--deep);box-shadow:inset 0 0 0 4px var(--sky)}
+.consent{display:flex;gap:12px;align-items:flex-start;background:#f6fbff;border:1.5px solid var(--line);
+  border-radius:16px;padding:14px;cursor:pointer;line-height:1.9;font-size:14px}
+.consent .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:0 0 auto;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;background:#fff}
+.consent.on{border-color:var(--sky);background:#eef9ff}
+.consent.on .box{background:var(--sky);border-color:var(--sky)}
+.nav{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;min-height:52px;border-radius:14px;border:none;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.btn-main{background:linear-gradient(135deg,var(--soft),var(--sky));color:#08233d;box-shadow:0 8px 22px #58b6e64d}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);flex:0 0 38%}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;
+  border-radius:16px;background:linear-gradient(135deg,#3ec463,#25a34c);color:#fff;font-size:17px;
+  font-weight:700;text-decoration:none;box-shadow:0 10px 24px #25a34c3d;margin-top:16px}
+.price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0 2px}
+.price b{font-size:34px;color:var(--gold);letter-spacing:.02em}
+.price span{font-size:14px;color:var(--mut)}
+.steps{margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 40px 0 0;margin:0 0 14px;font-size:14px;line-height:1.9;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;right:0;top:0;width:26px;height:26px;border-radius:50%;
+  background:var(--pale);border:1.5px solid var(--line);color:var(--deep);font-weight:700;font-size:13px;
+  display:flex;align-items:center;justify-content:center}
+.paynum{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;
+  background:linear-gradient(160deg,#fff9e8,#fff3d4);border:1.5px dashed #e0b64a;border-radius:14px;padding:12px 14px}
+.paynum code{font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:19px;font-weight:700;color:#7a5a05;letter-spacing:.06em;direction:ltr}
+.copy{border:1px solid #e0b64a;background:#fff;color:#7a5a05;border-radius:10px;padding:8px 12px;font-size:12px;
+  font-weight:700;font-family:inherit;cursor:pointer;min-height:40px}
+.note{font-size:12px;color:var(--mut);line-height:1.9;margin:16px 0 0;background:#f6fbff;border-radius:14px;padding:12px}
+.mini{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.mini button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+  color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ok{text-align:center;padding:4px 0 0}
+.ok .big{font-size:44px;line-height:1}
+.err{color:#c0392b;font-size:13px;margin:12px 0 0;display:none}
+.foot{text-align:center;font-size:11px;color:#8aa5b8;line-height:1.9;margin-top:18px}
+.foot a{color:var(--deep);text-decoration:none}
+@media (max-width:360px){ .price b{font-size:29px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img src="./icon.svg" alt="Nova Wellness" /><span class="bname" dir="ltr">Nova <span>Wellness</span></span></div>
+    <a class="back" href="./app.html">← الموقع</a>
+  </div>
+
+  <div class="card">
+    <div id="intro">
+      <h1>استمارة المتابعة أونلاين 🌿</h1>
+      <p class="sub">استمارة قصيرة (حوالي دقيقتين) عن نمط حياتك وأكلك، عشان الدكتورة أمنية تعرف حالتك قبل ما تبدأ معاكي. في الآخر تلاقي صفحة الحجز.</p>
+      <ul class="steps" style="margin-top:18px">
+        <li>الأسئلة مقسّمة على خطوات صغيرة، وتقدري ترجعي لأي خطوة ورا.</li>
+        <li>في الآخر هنبعت إجاباتك للدكتورة على واتساب، وهي هتعرفك أنسب كورس ليكي.</li>
+        <li>وبعدها صفحة الحجز: ٣٥٠ جنيه تحويل فودافون كاش.</li>
+        <li>إجاباتك بتتبعت للدكتورة على واتساب بس، مش بتتخزن على أي سيرفر.</li>
+      </ul>
+      <div class="nav"><button class="btn btn-main" id="startBtn" type="button">يلا نبدأ</button></div>
+      <p class="hint" style="text-align:center;margin-top:16px"><a href="./app.html" style="color:var(--deep);text-decoration:none;font-weight:700">شوفي الكورسات والأدوات ←</a></p>
+    </div>
+
+    <div id="quiz" style="display:none">
+      <div class="bar"><i id="bar"></i></div>
+      <p class="count" id="count"></p>
+      <div id="qbody"></div>
+      <p class="err" id="err">كمّلي المطلوب الأول 🙂</p>
+      <div class="nav">
+        <button class="btn btn-ghost" id="prevBtn" type="button">السابق</button>
+        <button class="btn btn-main" id="nextBtn" type="button">التالي</button>
+      </div>
+    </div>
+
+    <div id="course" style="display:none">
+      <div class="ok"><div class="big">🎯</div></div>
+      <h2 style="text-align:center;margin-top:10px">أنسب كورس ليكي</h2>
+      <p class="sub" style="text-align:center">شكرًا <span id="who2">يا قمر</span> — استمارتك خلصت. هنبعت إجاباتك للدكتورة أمنية على الواتساب، وهي هتعرفك أنسب كورس ليكي.</p>
+      <div class="card" style="box-shadow:none;border:1.5px solid var(--line);padding:14px;margin-top:16px">
+        <p class="note" style="margin:0;background:none;padding:0">إجاباتك بتوصل للدكتورة على واتساب بس، ومش بتتخزن على أي سيرفر ولا بتتشارك مع أي حد تاني.</p>
+      </div>
+      <div class="nav"><button class="btn btn-main" id="toBook" type="button">تمام، كمّلي الحجز</button></div>
+    </div>
+
+    <div id="book" style="display:none">
+      <div class="ok"><div class="big">✅</div></div>
+      <h2 style="text-align:center;margin-top:10px">آخر خطوة: تأكيد الحجز</h2>
+      <p class="sub" style="text-align:center">شكرًا <span id="who">يا قمر</span> — استمارتك جاهزة. باقي التحويل وتبعتيلنا صورته على واتساب.</p>
+
+      <div class="card" style="box-shadow:none;border:1.5px solid var(--line);padding:16px;margin-top:16px">
+        <div style="text-align:center;font-weight:700">متابعة أونلاين</div>
+        <div class="price"><b>٣٥٠</b><span>جنيه</span></div>
+        <div style="text-align:center;font-size:12px;color:var(--mut)">الدفع تحويل فودافون كاش</div>
+      </div>
+
+      <ol class="steps">
+        <li>حوّلي <b>٣٥٠ جنيه</b> فودافون كاش على الرقم:
+          <div class="paynum"><code id="cashNum">01008615980</code><button class="copy" id="copyNum" type="button">نسخ الرقم</button></div>
+        </li>
+        <li>خدي <b>سكرين شوت</b> للتحويل بعد ما يتم.</li>
+        <li>اضغطي زرار واتساب تحت — الرسالة فيها ملخص استمارتك جاهزة. ابعتيها ومعاها صورة التحويل.</li>
+      </ol>
+
+      <a class="btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 ابعتيلنا على واتساب</a>
+
+      <div class="mini">
+        <button id="copyAll" type="button">نسخ الاستمارة</button>
+        <button id="dlAll" type="button">تحميل الاستمارة</button>
+      </div>
+
+      <p class="note">بعد ما تبعتيلنا صورة التحويل والاستمارة، هنرد عليكي على واتساب لتأكيد الحجز.<br>
+      مفيش أي دفع على الموقع، والرقم اللي فوق رقم فودافون كاش بس.</p>
+      <p class="foot">المحتوى توعوي ومش بديل عن تشخيص أو علاج طبي.<br><a href="./app.html">← شوفي الكورسات والأدوات</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "201008615980";
+  var CASH = "01008615980";
+  var STORE = "nw-intake-v2";
+
+  var STEPS = [
+    {t:"بياناتك", items:[
+      {k:"text", id:"name", label:"الاسم", ph:"اسمك زي ما تحبي ننادي بيه", req:true},
+      {k:"tel", id:"phone", label:"رقم التواصل (واتساب)", ph:"01xxxxxxxxx", req:true}
+    ]},
+    {t:"قياساتك", hint:"الأرقام دي بتساعد في تحديد البداية، من غير أي وعود.", items:[
+      {k:"number", id:"age", label:"السن (سنة)", ph:"مثال: 29", req:true, min:10, max:90},
+      {k:"number", id:"height", label:"الطول (سم)", ph:"مثال: 165", req:true, min:120, max:215},
+      {k:"number", id:"weight", label:"الوزن الحالي (كجم)", ph:"مثال: 78", req:true, min:30, max:220}
+    ]},
+    {t:"نومك", items:[
+      {k:"choice", id:"sleep", label:"بتنامي كام ساعة في اليوم؟", req:true,
+        opts:["٤–٥ ساعات","٥–٦ ساعات","٦–٨ ساعات","أكتر من ٨ ساعات"]}
+    ]},
+    {t:"أكلك", items:[
+      {k:"text", id:"mealtimes", label:"مواعيد أكلك عادة", ph:"مثال: فطار ٩ص، غدا ٣م، عشا ٨م", req:false},
+      {k:"choice", id:"meals", label:"عدد الوجبات في اليوم", req:true, opts:["١–٢","٣","أكتر من ٣"]},
+      {k:"choice", id:"breakfast", label:"بتفطري؟", req:true, opts:["أيوه كل يوم","أحيانًا","مش بفطر"]}
+    ]},
+    {t:"شغلك", items:[
+      {k:"choice", id:"work", label:"طبيعة شغلك", req:true,
+        opts:["مكتبي / قاعدي","واقفة أو حركة كتير","شيفتات ومواعيد متغيرة","مش بشتغل / في البيت"]},
+      {k:"text", id:"workdetail", label:"تفاصيل أكتر عن شغلك (اختياري)", ph:"مثال: مكتبي ٩ ساعات في اليوم", req:false}
+    ]},
+    {t:"صحّتك", hint:"الكلام ده بيتبعت للدكتورة بس، وبيتراجع قبل بداية المتابعة.", items:[
+      {k:"choice", id:"disease", label:"في أمراض أو حالات صحية عندك؟", req:true,
+        opts:["مفيش","عندي — هكتبها تحت"]},
+      {k:"area", id:"diseases", label:"اكتبي الأمراض أو الحالات", ph:"مثال: ضغط، غدة، سكر...",
+        req:false, showIf:{id:"disease", not:"مفيش"}},
+      {k:"choice", id:"meds_yn", label:"بتاخدي أدوية بانتظام؟", req:true, opts:["لأ","أيوه — هكتبها تحت"]},
+      {k:"area", id:"meds", label:"الأدوية اللي بتاخديها", ph:"اسم الدواء والجرعة لو تعرفيها",
+        req:false, showIf:{id:"meds_yn", not:"لأ"}}
+    ]},
+    {t:"نشاطك وميتك", items:[
+      {k:"choice", id:"activity", label:"نشاطك اليومي", req:true,
+        opts:["قليلة (شغل قاعدي)","متوسطة","عالية (رياضة منتظمة)"]},
+      {k:"choice", id:"water", label:"بتشربي مية قد إيه في اليوم؟", req:true,
+        opts:["أقل من لتر","١–٢ لتر","أكتر من ٢ لتر"]}
+    ]},
+    {t:"هدفك", items:[
+      {k:"choice", id:"goal", label:"هدفك من المتابعة", req:true,
+        opts:["تخسيس","تثبيت الوزن وتحسين الأكل","زيادة وزن","تحسين العادات والطاقة"]},
+      {k:"area", id:"note", label:"أي ملاحظات تحبي تضيفيها؟ (اختياري)", ph:"أي حاجة مهمة عن يومك أو أكلك", req:false}
+    ]},
+    {t:"الخصوصية والموافقة", hint:"قبل ما تبعتيلنا استمارتك، محتاجين موافقتك.", items:[
+      {k:"consent", id:"consent", req:true,
+        label:"أوافق إن إجاباتي تتبعت للدكتورة أمنية على واتساب عشان تستخدمها في متابعتي، وإنها مش هتتشارك مع أي حد تاني."}
+    ]}
+  ];
+
+  var A = {};
+  try{ var saved = JSON.parse(localStorage.getItem(STORE)||"{}"); if(saved && typeof saved==="object") A = saved; }catch(e){ A={}; }
+  var i = 0;
+  var $ = function(id){ return document.getElementById(id); };
+  var intro=$("intro"), quiz=$("quiz"), course=$("course"), book=$("book"), qbody=$("qbody"), bar=$("bar"), count=$("count"), err=$("err");
+
+  function save(){ try{ localStorage.setItem(STORE, JSON.stringify(A)); }catch(e){} }
+  function g(k){ return (A[k]===undefined||A[k]===null) ? "" : String(A[k]).trim(); }
+  function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function visible(it){ if(!it.showIf) return true; var v = g(it.showIf.id);
+    if(it.showIf.not !== undefined) return v !== "" && v !== it.showIf.not;
+    if(it.showIf.eq !== undefined) return v === it.showIf.eq;
+    return true; }
+
+  function render(){
+    var step = STEPS[i];
+    err.style.display="none";
+    bar.style.width = Math.round((i/STEPS.length)*100) + "%";
+    count.textContent = "خطوة " + (i+1) + " من " + STEPS.length + " — " + step.t;
+    var html = '<h2>'+esc(step.t)+'</h2>';
+    if(step.hint) html += '<p class="hint">'+esc(step.hint)+'</p>';
+
+    step.items.forEach(function(it){
+      if(!visible(it)) return;
+      if(it.k==="consent"){
+        html += '<div class="field"><div class="consent'+(A[it.id]?" on":"")+'" id="consentBox"><span class="box">'+(A[it.id]?"✓":"")+'</span><span>'+esc(it.label)+'</span></div></div>';
+        return;
+      }
+      html += '<div class="field">';
+      if(it.label) html += '<label>'+esc(it.label)+'</label>';
+      if(it.k==="choice"){
+        html += '<div class="opts" data-id="'+it.id+'">';
+        it.opts.forEach(function(o){
+          html += '<button type="button" class="opt'+(g(it.id)===o?" sel":"")+'" data-v="'+esc(o)+'"><span class="tick"></span><span>'+esc(o)+'</span></button>';
+        });
+        html += '</div>';
+      } else if(it.k==="area"){
+        html += '<textarea data-id="'+it.id+'" placeholder="'+esc(it.ph||"")+'">'+esc(A[it.id]||"")+'</textarea>';
+      } else {
+        var type = it.k==="number" ? "number" : (it.k==="tel" ? "tel" : "text");
+        var im = it.k==="number" ? "numeric" : (it.k==="tel" ? "tel" : "text");
+        html += '<input type="'+type+'" inputmode="'+im+'" data-id="'+it.id+'" placeholder="'+esc(it.ph||"")+'" value="'+esc(A[it.id]||"")+'" />';
+      }
+      html += '</div>';
+    });
+    qbody.innerHTML = html;
+
+    Array.prototype.forEach.call(qbody.querySelectorAll(".opts"), function(box){
+      box.addEventListener("click", function(ev){
+        var b = ev.target.closest(".opt"); if(!b) return;
+        Array.prototype.forEach.call(box.children, function(c){ c.classList.remove("sel"); });
+        b.classList.add("sel");
+        A[box.getAttribute("data-id")] = b.getAttribute("data-v");
+        save(); err.style.display="none";
+        var step2 = STEPS[i];
+        var hasCond = step2.items.some(function(x){ return x.showIf; });
+        if(hasCond) render();
+      });
+    });
+    Array.prototype.forEach.call(qbody.querySelectorAll("input[data-id],textarea[data-id]"), function(f){
+      f.addEventListener("input", function(){ A[f.getAttribute("data-id")] = f.value; save(); err.style.display="none"; });
+    });
+    var cb = $("consentBox");
+    if(cb) cb.addEventListener("click", function(){
+      A.consent = !A.consent;
+      cb.classList.toggle("on", !!A.consent);
+      cb.querySelector(".box").textContent = A.consent ? "✓" : "";
+      save(); err.style.display="none";
+    });
+  }
+
+  function validStep(){
+    var step = STEPS[i];
+    for(var n=0;n<step.items.length;n++){
+      var it = step.items[n];
+      if(!visible(it) || !it.req) continue;
+      var v = g(it.id);
+      if(it.k==="consent"){ if(!A.consent) return false; continue; }
+      if(!v) return false;
+      if(it.k==="tel" && !/^[0-9+\s\-]{8,20}$/.test(v)) return false;
+      if(it.k==="number"){
+        var num = Number(v);
+        if(!isFinite(num)) return false;
+        if(it.min && num < it.min) return false;
+        if(it.max && num > it.max) return false;
+      }
+    }
+    return true;
+  }
+
+  function next(){
+    if(!validStep()){ err.style.display="block"; return; }
+    if(i < STEPS.length-1){ i++; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+    else showCourse();
+  }
+
+  function showCourse(){
+    $("who2").textContent = g("name") || "يا قمر";
+    quiz.style.display="none"; course.style.display="block";
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function buildMsg(){
+    var L = [];
+    L.push("استمارة متابعة أونلاين — نوفة ويلنس");
+    L.push("الاسم: " + g("name"));
+    L.push("واتساب: " + g("phone"));
+    L.push("سن: " + g("age") + " | طول: " + g("height") + " | وزن: " + g("weight"));
+    L.push("نوم: " + (g("sleep")||"—"));
+    if(g("mealtimes")) L.push("مواعيد الأكل: " + g("mealtimes").slice(0,120));
+    L.push("وجبات: " + (g("meals")||"—") + " | فطار: " + (g("breakfast")||"—"));
+    var w = g("work")||"—";
+    if(g("workdetail")) w += " (" + g("workdetail").slice(0,100) + ")";
+    L.push("شغل: " + w);
+    var dz = g("diseases") ? g("diseases").slice(0,200) : (g("disease")||"—");
+    L.push("أمراض: " + dz);
+    var md = g("meds") ? g("meds").slice(0,200) : (g("meds_yn")||"—");
+    L.push("أدوية: " + md);
+    L.push("نشاط: " + (g("activity")||"—") + " | مية: " + (g("water")||"—"));
+    L.push("هدف: " + (g("goal")||"—"));
+    if(g("note")) L.push("ملاحظات: " + g("note").slice(0,250));
+    L.push("الموافقة على الخصوصية: أيوه");
+    L.push("— المتابعة ٣٥٠ج تحويل فودافون كاش " + CASH);
+    return L.join("\n");
+  }
+
+  function finish(){
+    var msg = buildMsg();
+    $("who").textContent = g("name") || "يا قمر";
+    $("waBtn").setAttribute("href", "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg));
+    quiz.style.display="none"; book.style.display="block";    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  $("startBtn").addEventListener("click", function(){
+    intro.style.display="none"; quiz.style.display="block"; render();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  $("nextBtn").addEventListener("click", next);
+  $("toBook").addEventListener("click", finish);
+  $("prevBtn").addEventListener("click", function(){
+    if(i===0){ quiz.style.display="none"; intro.style.display="block"; return; }
+    i--; render(); window.scrollTo({top:0,behavior:"smooth"});
+  });
+  $("copyNum").addEventListener("click", function(){ copy(CASH, this); });
+  $("copyAll").addEventListener("click", function(){ copy(buildMsg(), this); });
+  $("dlAll").addEventListener("click", function(){
+    var blob = new Blob([buildMsg()], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "استمارة-المتابعة-" + (g("name")||"نوفة") + ".txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+
+  function copy(text, btn){
+    var done = function(){ var t = btn.textContent; btn.textContent="تم النسخ ✓"; setTimeout(function(){ btn.textContent=t; }, 1600); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+    } else { fallback(text, done); }
+  }
+  function fallback(text, done){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
 </html>
