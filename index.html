@@ -93,6 +93,11 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
 .opts.bad{border:1.5px solid #e05a5a;border-radius:16px;padding:6px}
 .consent.bad{border-color:#e05a5a!important;background:#fff8f8!important}
 .ferr{color:#c0392b;font-size:12.5px;line-height:1.7;margin:8px 0 0;display:none;font-weight:700}
+.reccard{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;background:linear-gradient(160deg,#ffffff,#f4fbff)}
+.recname{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:700;font-size:15px}
+.recprice{color:var(--gold);font-weight:700;font-size:15px;white-space:nowrap}
+.reccont{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.8}
+.recwhy{font-size:13px;margin-top:8px;line-height:1.8;color:var(--ink);background:#eef9ff;border-radius:10px;padding:8px 10px}
 .fnote{color:#7a5a05;font-size:12.5px;line-height:1.7;margin:8px 0 0;background:#fff9e8;border:1px dashed #e0b64a;border-radius:10px;padding:8px 10px;display:none}
 @media (max-width:360px){ .price b{font-size:29px} }
 </style>
@@ -133,10 +138,8 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     <div id="course" style="display:none">
       <div class="ok"><div class="big">🎯</div></div>
       <h2 style="text-align:center;margin-top:10px">أنسب كورس ليكي</h2>
-      <p class="sub" style="text-align:center">شكرًا <span id="who2">يا قمر</span> — استمارتك خلصت. هنبعت إجاباتك للدكتورة أمنية على الواتساب، وهي هتعرفك أنسب كورس ليكي.</p>
-      <div class="card" style="box-shadow:none;border:1.5px solid var(--line);padding:14px;margin-top:16px">
-        <p class="note" style="margin:0;background:none;padding:0">إجاباتك بتوصل للدكتورة على واتساب بس، ومش بتتخزن على أي سيرفر ولا بتتشارك مع أي حد تاني.</p>
-      </div>
+      <p class="sub" style="text-align:center">شكرًا <span id="who2">يا قمر</span> — استمارتك خلصت، ودي الترشيحات المناسبة لإجاباتك.</p>
+      <div id="recs"></div>
       <a class="btn-wa" id="waBtn2" href="#" target="_blank" rel="noopener">💬 ابعتيلنا على واتساب</a>
       <div class="mini">
         <button id="copyAll2" type="button">نسخ الاستمارة</button>
@@ -454,6 +457,64 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     window.scrollTo({top:0,behavior:"smooth"});
   }
 
+  var COURSES = {
+    "sadd":      {n:"كورس السد",    p:350,  c:"شريطين + نقط حرق أو أعشاب"},
+    "sadd-mini": {n:"السد الميني",  p:500,  c:"شريطين + نقط حرق + أعشاب"},
+    "sadd-mid":  {n:"السد الوسط",   p:1000, c:"علبة سد + علبة حرق + نقط حرق + أعشاب"},
+    "sadd-full": {n:"السد الكامل",  p:1700, c:"علبتين سد + علبتين حرق + علبة نقط + علبة أعشاب"},
+    "shark":     {n:"كورس القرش",   p:600,  c:"علبة القرش + علبة نقط + علبة أعشاب"},
+    "lion":      {n:"كورس الأسد",   p:750,  c:"علبة الأسد + نقط حرق"},
+    "big-lion":  {n:"الأسد الكبير", p:1500, c:"علبة الأسد + نقط حرق + حبوب حرق + أعشاب"}
+  };
+
+  // الترشيح: الوزن الأول، وبعده الهدف والكيلوهات المطلوبة
+  function recommend(){
+    var w = numOf(g("weight")) || 0;
+    var kg = numOf(g("losekg")) || 0;
+    var goal = g("goal");
+    if(goal && goal !== "تخسيس"){
+      return [
+        {id:"sadd", why:"بداية خفيفة تناسب هدفك الحالي (" + goal + ")"},
+        {id:"sadd-mini", why:"لو حبيتي محتوى ومتابعة أطول شوية"}
+      ];
+    }
+    if(w >= 110 || kg >= 20){
+      return [
+        {id:"sadd-full", why:(w >= 110 ? ("وزنك " + w + " كجم، فالأكبر بيغطي مدة ومحتوى أطول") : ("هدفك نزول " + kg + " كجم، ومحتاج باقة أكبر"))},
+        {id:"sadd-mid", why:"بديل أقل سعرًا، وبرضه فيه علبة سد وحرق ومتابعة أوسع من الميني"}
+      ];
+    }
+    if(w >= 90 || kg >= 12){
+      return [
+        {id:"sadd-mid", why:(w >= 90 ? ("وزنك " + w + " كجم ومحتاج متابعة أوسع من الميني") : ("هدفك نزول " + kg + " كجم ومحتاج متابعة أوسع"))},
+        {id:"sadd-full", why:"لو الوزن أعلى من كده، الأكبر بيدّي مدة أطول"}
+      ];
+    }
+    if(w >= 75 || kg >= 6){
+      return [
+        {id:"sadd-mini", why:"بداية متوسطة مناسبة لوزنك وهدفك"},
+        {id:"shark", why:"لو عايزة تركيز أكبر على الحرق"}
+      ];
+    }
+    return [
+      {id:"sadd", why:"بداية خفيفة مناسبة لوزنك وهدفك"},
+      {id:"sadd-mini", why:"لو حبيتي محتوى ومتابعة أطول شوية"}
+    ];
+  }
+
+  function renderRecs(){
+    var list = recommend();
+    var html = '<p class="q" style="margin-top:18px">الترشيح ليكي</p>';
+    list.forEach(function(r){
+      var c = COURSES[r.id];
+      html += '<div class="reccard"><div class="recname"><span>'+esc(c.n)+'</span><span class="recprice">'+c.p+' جنيه</span></div>'
+        + '<div class="reccont">'+esc(c.c)+'</div>'
+        + '<div class="recwhy">'+esc(r.why)+'</div></div>';
+    });
+    html += '<p class="hint" style="margin-top:10px">الترشيح ده مبدئي من إجاباتك — الدكتورة أمنية بتأكده بعد ما تشوف الاستمارة، وبتقولك التفاصيل النهائية على واتساب.</p>';
+    $("recs").innerHTML = html;
+  }
+
   function buildMsg(mode){
     var L = [];
     L.push(mode==="course" ? "استمارة — عايزة أنسب كورس ليكي (نوفة ويلنس)" : "استمارة متابعة أونلاين — نوفة ويلنس");
@@ -479,6 +540,9 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     L.push("تكيسات: " + (g("pcos")||"—"));
     if(g("note")) L.push("ملاحظات: " + g("note").slice(0,250));
     L.push("الموافقة على الخصوصية: أيوه");
+    if(mode==="course"){
+      L.push("الترشيح المبدئي: " + recommend().map(function(r){ return COURSES[r.id].n + " " + COURSES[r.id].p + "ج"; }).join(" + "));
+    }
     L.push(mode==="course" ? "— عايزة أعرف أنسب كورس ليكي" : "— متابعة أونلاين ٣٥٠ج مقابل شهر متابعة، تحويل فودافون كاش " + CASH);
     return L.join("\n");
   }
@@ -490,6 +554,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     quiz.style.display="none";
     if(mode() === "course"){
       $("who2").textContent = g("name") || "يا قمر";
+      renderRecs();
       $("waBtn2").setAttribute("href", waLink("course"));
       course.style.display="block"; book.style.display="none";
     } else {
