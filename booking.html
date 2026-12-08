@@ -105,6 +105,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
   </div>
 
   <div class="card">
+    <div class="fnote" id="flashBar"></div>
     <div id="intro">
       <h1>استمارة نوفة ويلنس 🌿</h1>
       <p class="sub">استمارة قصيرة (حوالي دقيقتين) عن نمط حياتك وأكلك، عشان الدكتورة أمنية تعرف حالتك قبل ما ترد عليكي.</p>
@@ -378,7 +379,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
       if(!visible(it)) return;
       if(it.fix){
         var f = autofix(it);
-        if(f!==null) notes.push({id:it.id, val:f, unit:(it.unit||"")});
+        if(f!==null) notes.push({id:it.id, val:f, unit:(it.unit||""), name:(it.fix==="height" ? "الطول" : "الوزن")});
       }
       if(it.k==="consent"){
         if(it.req && !A.consent) problems.push({id:it.id, msg:"محتاجين موافقتك على الخصوصية قبل ما نكمل."});
@@ -426,10 +427,23 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     if(first && first.scrollIntoView) first.scrollIntoView({behavior:"smooth", block:"center"});
   }
 
+  function showFlash(msgs){
+    var el = $("flashBar"); if(!el || !msgs || !msgs.length) return;
+    el.textContent = msgs.join(" ");
+    el.style.display = "block";
+    if(showFlash._t) clearTimeout(showFlash._t);
+    showFlash._t = setTimeout(function(){ el.style.display = "none"; }, 10000);
+  }
+
   function next(){
     var res = validate();
     showProblems(res);
     if(res.problems.length) return;
+    if(res.notes.length){
+      showFlash(res.notes.map(function(n){
+        return "ظبطنا " + n.name + " لـ " + n.val + " " + n.unit + " — تقدري ترجعي وتعدّليه.";
+      }));
+    }
     if(i < STEPS.length-1){ i++; render(); window.scrollTo({top:0,behavior:"smooth"}); }
     else finish();
   }
