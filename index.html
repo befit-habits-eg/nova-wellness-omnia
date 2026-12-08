@@ -89,6 +89,11 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
 .err{color:#c0392b;font-size:13px;margin:12px 0 0;display:none}
 .foot{text-align:center;font-size:11px;color:#8aa5b8;line-height:1.9;margin-top:18px}
 .foot a{color:var(--deep);text-decoration:none}
+.bad{border-color:#e05a5a!important;background:#fff8f8!important;box-shadow:0 0 0 4px #e05a5a22!important}
+.opts.bad{border:1.5px solid #e05a5a;border-radius:16px;padding:6px}
+.consent.bad{border-color:#e05a5a!important;background:#fff8f8!important}
+.ferr{color:#c0392b;font-size:12.5px;line-height:1.7;margin:8px 0 0;display:none;font-weight:700}
+.fnote{color:#7a5a05;font-size:12.5px;line-height:1.7;margin:8px 0 0;background:#fff9e8;border:1px dashed #e0b64a;border-radius:10px;padding:8px 10px;display:none}
 @media (max-width:360px){ .price b{font-size:29px} }
 </style>
 </head>
@@ -188,8 +193,8 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     ]},
     {t:"قياساتك", hint:"الأرقام دي بتساعد في تحديد البداية، من غير أي وعود.", items:[
       {k:"number", id:"age", label:"السن (سنة)", ph:"مثال: 29", req:true, min:10, max:90},
-      {k:"number", id:"height", label:"الطول (سم)", ph:"مثال: 165", req:true, min:120, max:215},
-      {k:"number", id:"weight", label:"الوزن الحالي (كجم)", ph:"مثال: 78", req:true, min:30, max:220}
+      {k:"number", id:"height", label:"الطول (سم)", ph:"مثال: 165", req:true, min:120, max:215, fix:"height", unit:"سم"},
+      {k:"number", id:"weight", label:"الوزن الحالي (كجم)", ph:"مثال: 78", req:true, min:30, max:220, fix:"weight", unit:"كجم"}
     ]},
     {t:"نومك", items:[
       {k:"choice", id:"sleep", label:"بتنامي كام ساعة في اليوم؟", req:true,
@@ -256,10 +261,11 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     step.items.forEach(function(it){
       if(!visible(it)) return;
       if(it.k==="consent"){
-        html += '<div class="field"><div class="consent'+(A[it.id]?" on":"")+'" id="consentBox"><span class="box">'+(A[it.id]?"✓":"")+'</span><span>'+esc(it.label)+'</span></div></div>';
+        html += '<div class="field" id="fw_'+it.id+'"><div class="consent'+(A[it.id]?" on":"")+'" id="consentBox"><span class="box">'+(A[it.id]?"✓":"")+'</span><span>'+esc(it.label)+'</span></div>'
+          + '<p class="ferr" id="fe_'+it.id+'"></p></div>';
         return;
       }
-      html += '<div class="field">';
+      html += '<div class="field" id="fw_'+it.id+'">';
       if(it.label) html += '<label>'+esc(it.label)+'</label>';
       if(it.k==="choice"){
         html += '<div class="opts" data-id="'+it.id+'">';
@@ -274,7 +280,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
         var im = it.k==="number" ? "numeric" : (it.k==="tel" ? "tel" : "text");
         html += '<input type="'+type+'" inputmode="'+im+'" data-id="'+it.id+'" placeholder="'+esc(it.ph||"")+'" value="'+esc(A[it.id]||"")+'" />';
       }
-      html += '</div>';
+      html += '<p class="fnote" id="fn_'+it.id+'"></p><p class="ferr" id="fe_'+it.id+'"></p></div>';
     });
     qbody.innerHTML = html;
 
@@ -291,7 +297,13 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
       });
     });
     Array.prototype.forEach.call(qbody.querySelectorAll("input[data-id],textarea[data-id]"), function(f){
-      f.addEventListener("input", function(){ A[f.getAttribute("data-id")] = f.value; save(); err.style.display="none"; });
+      f.addEventListener("input", function(){
+        var id = f.getAttribute("data-id");
+        A[id] = f.value; save(); err.style.display="none";
+        f.classList.remove("bad");
+        var fe = $("fe_"+id); if(fe){ fe.style.display="none"; fe.textContent=""; }
+        var fn = $("fn_"+id); if(fn){ fn.style.display="none"; }
+      });
     });
     var cb = $("consentBox");
     if(cb) cb.addEventListener("click", function(){
@@ -302,27 +314,86 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     });
   }
 
-  function validStep(){
-    var step = STEPS[i];
-    for(var n=0;n<step.items.length;n++){
-      var it = step.items[n];
-      if(!visible(it) || !it.req) continue;
-      var v = g(it.id);
-      if(it.k==="consent"){ if(!A.consent) return false; continue; }
-      if(!v) return false;
-      if(it.k==="tel" && !/^[0-9+\s\-]{8,20}$/.test(v)) return false;
-      if(it.k==="number"){
-        var num = Number(v);
-        if(!isFinite(num)) return false;
-        if(it.min && num < it.min) return false;
-        if(it.max && num > it.max) return false;
-      }
+  function numOf(v){ var s = String(v==null?"":v).replace(/[^0-9.]/g,""); if(s==="") return NaN; return Number(s); }
+
+  // بيصلّح غلطات الوحدات الشائعة (1555 أو 1.55 للطول، جرام للوزن)
+  function autofix(it){
+    var raw = g(it.id); if(!raw) return null;
+    var n = numOf(raw); if(!isFinite(n) || n<=0) return null;
+    var fixed = null;
+    if(it.fix==="height"){
+      if(n<=3) fixed = Math.round(n*100);
+      else if(n>=1000) fixed = Math.round(n)/10;
     }
-    return true;
+    if(it.fix==="weight"){
+      if(n>=1000) fixed = Math.round(n)/1000;
+    }
+    if(fixed===null) return null;
+    fixed = Math.round(fixed*10)/10;
+    if(String(fixed)===String(raw)) return null;
+    A[it.id] = String(fixed); save();
+    return fixed;
+  }
+
+  function rangeMsg(it){
+    if(it.fix==="height") return "الطول لازم يكون بالسنتيمتر، مثلاً 155 (المسموح من 120 لـ 215).";
+    if(it.fix==="weight") return "الوزن لازم يكون بالكيلوجرام، مثلاً 55 (المسموح من 30 لـ 220).";
+    return "الرقم لازم يكون بين " + it.min + " و" + it.max + ".";
+  }
+
+  function validate(){
+    var problems = [], notes = [];
+    STEPS[i].items.forEach(function(it){
+      if(!visible(it)) return;
+      if(it.fix){
+        var f = autofix(it);
+        if(f!==null) notes.push({id:it.id, val:f, unit:(it.unit||"")});
+      }
+      if(it.k==="consent"){
+        if(it.req && !A.consent) problems.push({id:it.id, msg:"محتاجين موافقتك على الخصوصية قبل ما نكمل."});
+        return;
+      }
+      var v = g(it.id);
+      if(it.req && !v){ problems.push({id:it.id, msg:"محتاجين " + (it.label||"الإجابة") + "."}); return; }
+      if(!v) return;
+      if(it.k==="tel" && !/^[0-9+\s\-]{8,20}$/.test(v)) problems.push({id:it.id, msg:"رقم التواصل يكون أرقام بس (٨ أرقام على الأقل)."});
+      if(it.k==="number"){
+        var num = numOf(v);
+        if(!isFinite(num)) problems.push({id:it.id, msg:"اكتبي رقم صحيح."});
+        else if((it.min && num<it.min) || (it.max && num>it.max)) problems.push({id:it.id, msg:rangeMsg(it)});
+      }
+    });
+    return {problems:problems, notes:notes};
+  }
+
+  function showProblems(res){
+    Array.prototype.forEach.call(qbody.querySelectorAll(".ferr"), function(el){ el.style.display="none"; el.textContent=""; });
+    Array.prototype.forEach.call(qbody.querySelectorAll(".bad"), function(el){ el.classList.remove("bad"); });
+    Array.prototype.forEach.call(qbody.querySelectorAll(".fnote"), function(el){ el.style.display="none"; el.textContent=""; });
+
+    res.notes.forEach(function(n){
+      var el = $("fn_"+n.id);
+      if(el){ el.textContent = "ظبطنا القيمة لـ " + n.val + " " + n.unit + " — عدّليها لو مش صح."; el.style.display="block"; }
+    });
+
+    if(!res.problems.length){ err.style.display="none"; return; }
+
+    res.problems.forEach(function(p){
+      var fe = $("fe_"+p.id);
+      if(fe){ fe.textContent = p.msg; fe.style.display="block"; }
+      var fw = $("fw_"+p.id);
+      if(fw){ var ctl = fw.querySelector("input,textarea,.opts,.consent"); if(ctl) ctl.classList.add("bad"); }
+    });
+    err.textContent = res.problems.length>1 ? ("في " + res.problems.length + " خانات محتاجة تعديل — شوفي تحت كل خانة.") : "في خانة محتاجة تعديل — شوفي تحت الخانة.";
+    err.style.display="block";
+    var first = $("fw_"+res.problems[0].id);
+    if(first && first.scrollIntoView) first.scrollIntoView({behavior:"smooth", block:"center"});
   }
 
   function next(){
-    if(!validStep()){ err.style.display="block"; return; }
+    var res = validate();
+    showProblems(res);
+    if(res.problems.length) return;
     if(i < STEPS.length-1){ i++; render(); window.scrollTo({top:0,behavior:"smooth"}); }
     else finish();
   }
