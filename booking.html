@@ -96,7 +96,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
 <div class="wrap">
   <div class="top">
     <div class="brand"><img src="./icon.svg" alt="Nova Wellness" /><span class="bname" dir="ltr">Nova <span>Wellness</span></span></div>
-    <a class="back" href="./">← الموقع</a>
+    <a class="back" href="./app.html">← الموقع</a>
   </div>
 
   <div class="card">
@@ -105,10 +105,12 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
       <p class="sub">استمارة قصيرة (حوالي دقيقتين) عن نمط حياتك وأكلك، عشان الدكتورة أمنية تعرف حالتك قبل ما تبدأ معاكي. في الآخر تلاقي صفحة الحجز.</p>
       <ul class="steps" style="margin-top:18px">
         <li>الأسئلة مقسّمة على خطوات صغيرة، وتقدري ترجعي لأي خطوة ورا.</li>
-        <li>في الآخر صفحة الحجز: ٣٥٠ جنيه تحويل فودافون كاش.</li>
+        <li>في الآخر هنبعت إجاباتك للدكتورة على واتساب، وهي هتعرفك أنسب كورس ليكي.</li>
+        <li>وبعدها صفحة الحجز: ٣٥٠ جنيه تحويل فودافون كاش.</li>
         <li>إجاباتك بتتبعت للدكتورة على واتساب بس، مش بتتخزن على أي سيرفر.</li>
       </ul>
       <div class="nav"><button class="btn btn-main" id="startBtn" type="button">يلا نبدأ</button></div>
+      <p class="hint" style="text-align:center;margin-top:16px"><a href="./app.html" style="color:var(--deep);text-decoration:none;font-weight:700">شوفي الكورسات والأدوات ←</a></p>
     </div>
 
     <div id="quiz" style="display:none">
@@ -120,6 +122,16 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
         <button class="btn btn-ghost" id="prevBtn" type="button">السابق</button>
         <button class="btn btn-main" id="nextBtn" type="button">التالي</button>
       </div>
+    </div>
+
+    <div id="course" style="display:none">
+      <div class="ok"><div class="big">🎯</div></div>
+      <h2 style="text-align:center;margin-top:10px">أنسب كورس ليكي</h2>
+      <p class="sub" style="text-align:center">شكرًا <span id="who2">يا قمر</span> — استمارتك خلصت. هنبعت إجاباتك للدكتورة أمنية على الواتساب، وهي هتعرفك أنسب كورس ليكي.</p>
+      <div class="card" style="box-shadow:none;border:1.5px solid var(--line);padding:14px;margin-top:16px">
+        <p class="note" style="margin:0;background:none;padding:0">إجاباتك بتوصل للدكتورة على واتساب بس، ومش بتتخزن على أي سيرفر ولا بتتشارك مع أي حد تاني.</p>
+      </div>
+      <div class="nav"><button class="btn btn-main" id="toBook" type="button">تمام، كمّلي الحجز</button></div>
     </div>
 
     <div id="book" style="display:none">
@@ -150,7 +162,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
 
       <p class="note">بعد ما تبعتيلنا صورة التحويل والاستمارة، هنرد عليكي على واتساب لتأكيد الحجز.<br>
       مفيش أي دفع على الموقع، والرقم اللي فوق رقم فودافون كاش بس.</p>
-      <p class="foot">المحتوى توعوي ومش بديل عن تشخيص أو علاج طبي.<br><a href="./">← رجوع لموقع Nova Wellness</a></p>
+      <p class="foot">المحتوى توعوي ومش بديل عن تشخيص أو علاج طبي.<br><a href="./app.html">← شوفي الكورسات والأدوات</a></p>
     </div>
   </div>
 </div>
@@ -216,7 +228,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
   try{ var saved = JSON.parse(localStorage.getItem(STORE)||"{}"); if(saved && typeof saved==="object") A = saved; }catch(e){ A={}; }
   var i = 0;
   var $ = function(id){ return document.getElementById(id); };
-  var intro=$("intro"), quiz=$("quiz"), book=$("book"), qbody=$("qbody"), bar=$("bar"), count=$("count"), err=$("err");
+  var intro=$("intro"), quiz=$("quiz"), course=$("course"), book=$("book"), qbody=$("qbody"), bar=$("bar"), count=$("count"), err=$("err");
 
   function save(){ try{ localStorage.setItem(STORE, JSON.stringify(A)); }catch(e){} }
   function g(k){ return (A[k]===undefined||A[k]===null) ? "" : String(A[k]).trim(); }
@@ -305,7 +317,13 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
   function next(){
     if(!validStep()){ err.style.display="block"; return; }
     if(i < STEPS.length-1){ i++; render(); window.scrollTo({top:0,behavior:"smooth"}); }
-    else finish();
+    else showCourse();
+  }
+
+  function showCourse(){
+    $("who2").textContent = g("name") || "يا قمر";
+    quiz.style.display="none"; course.style.display="block";
+    window.scrollTo({top:0,behavior:"smooth"});
   }
 
   function buildMsg(){
@@ -336,8 +354,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     var msg = buildMsg();
     $("who").textContent = g("name") || "يا قمر";
     $("waBtn").setAttribute("href", "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg));
-    quiz.style.display="none"; book.style.display="block";
-    window.scrollTo({top:0,behavior:"smooth"});
+    quiz.style.display="none"; book.style.display="block";    window.scrollTo({top:0,behavior:"smooth"});
   }
 
   $("startBtn").addEventListener("click", function(){
@@ -345,6 +362,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     window.scrollTo({top:0,behavior:"smooth"});
   });
   $("nextBtn").addEventListener("click", next);
+  $("toBook").addEventListener("click", finish);
   $("prevBtn").addEventListener("click", function(){
     if(i===0){ quiz.style.display="none"; intro.style.display="block"; return; }
     i--; render(); window.scrollTo({top:0,behavior:"smooth"});
