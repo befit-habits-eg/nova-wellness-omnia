@@ -93,6 +93,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
 .opts.bad{border:1.5px solid #e05a5a;border-radius:16px;padding:6px}
 .consent.bad{border-color:#e05a5a!important;background:#fff8f8!important}
 .ferr{color:#c0392b;font-size:12.5px;line-height:1.7;margin:8px 0 0;display:none;font-weight:700}
+.btn-card{min-height:46px;font-size:14px;border-radius:12px;margin-top:10px;text-decoration:none}
 .reccard{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;background:linear-gradient(160deg,#ffffff,#f4fbff)}
 .recname{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:700;font-size:15px}
 .recprice{color:var(--gold);font-weight:700;font-size:15px;white-space:nowrap}
@@ -189,6 +190,9 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
   var WA_FOLLOW = "201008615980";   // متابعة أونلاين
   var WA_COURSE = "201060713242";   // أنسب كورس
   var CASH = "01008615980";
+  // حجز الكورس من الكارت: البيانات بتروح للدكتورة على واتساب.
+  // لما يتحدد إن الحجز بتحويل فودافون كاش، غيّري pay لـ "vodafone" واكتبي الرقم في cash — مفيش تغيير تاني في الكود.
+  var COURSE_BOOKING = { pay: "none", cash: "" };
   var STORE = "nw-intake-v2";
 
   var STEPS = [
@@ -467,10 +471,9 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     "big-lion":  {n:"الأسد الكبير", p:1500, c:"علبة الأسد + نقط حرق + حبوب حرق + أعشاب"}
   };
 
-  // الترشيح: الوزن الأول، وبعده الهدف والكيلوهات المطلوبة
+  // الترشيح: الوزن أولًا — لحد ١١٠ كجم الكورسات الصغيرة، وفوق كده الكورسين الكبار
   function recommend(){
     var w = numOf(g("weight")) || 0;
-    var kg = numOf(g("losekg")) || 0;
     var goal = g("goal");
     if(goal && goal !== "تخسيس"){
       return [
@@ -478,27 +481,16 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
         {id:"sadd-mini", why:"لو حبيتي محتوى ومتابعة أطول شوية"}
       ];
     }
-    if(w >= 110 || kg >= 20){
+    if(w > 110){
       return [
-        {id:"sadd-full", why:(w >= 110 ? ("وزنك " + w + " كجم، فالأكبر بيغطي مدة ومحتوى أطول") : ("هدفك نزول " + kg + " كجم، ومحتاج باقة أكبر"))},
-        {id:"sadd-mid", why:"بديل أقل سعرًا، وبرضه فيه علبة سد وحرق ومتابعة أوسع من الميني"}
-      ];
-    }
-    if(w >= 90 || kg >= 12){
-      return [
-        {id:"sadd-mid", why:(w >= 90 ? ("وزنك " + w + " كجم ومحتاج متابعة أوسع من الميني") : ("هدفك نزول " + kg + " كجم ومحتاج متابعة أوسع"))},
-        {id:"sadd-full", why:"لو الوزن أعلى من كده، الأكبر بيدّي مدة أطول"}
-      ];
-    }
-    if(w >= 75 || kg >= 6){
-      return [
-        {id:"sadd-mini", why:"بداية متوسطة مناسبة لوزنك وهدفك"},
-        {id:"shark", why:"لو عايزة تركيز أكبر على الحرق"}
+        {id:"sadd-mid", why:"وزنك " + w + " كجم فوق ١١٠، فالسد الوسط أكبر من الكورسات الصغيرة"},
+        {id:"sadd-full", why:"الأكبر في السلسلة، بيغطي مدة ومحتوى أطول لحالتك"}
       ];
     }
     return [
-      {id:"sadd", why:"بداية خفيفة مناسبة لوزنك وهدفك"},
-      {id:"sadd-mini", why:"لو حبيتي محتوى ومتابعة أطول شوية"}
+      {id:"sadd", why:"بداية خفيفة مناسبة لوزنك (" + w + " كجم)"},
+      {id:"sadd-mini", why:"لو حبيتي محتوى ومتابعة أطول شوية"},
+      {id:"lion", why:"لو عايزة تركيز أكبر على الحرق"}
     ];
   }
 
@@ -509,13 +501,14 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
       var c = COURSES[r.id];
       html += '<div class="reccard"><div class="recname"><span>'+esc(c.n)+'</span><span class="recprice">'+c.p+' جنيه</span></div>'
         + '<div class="reccont">'+esc(c.c)+'</div>'
-        + '<div class="recwhy">'+esc(r.why)+'</div></div>';
+        + '<div class="recwhy">'+esc(r.why)+'</div>'
+        + '<a class="btn-wa btn-card" href="'+esc(waLink("course", r.id))+'" target="_blank" rel="noopener">💬 احجزي '+esc(c.n)+' على واتساب</a></div>';
     });
     html += '<p class="hint" style="margin-top:10px">الترشيح ده مبدئي من إجاباتك — الدكتورة أمنية بتأكده بعد ما تشوف الاستمارة، وبتقولك التفاصيل النهائية على واتساب.</p>';
     $("recs").innerHTML = html;
   }
 
-  function buildMsg(mode){
+  function buildMsg(mode, cid){
     var L = [];
     L.push(mode==="course" ? "استمارة — عايزة أنسب كورس ليكي (نوفة ويلنس)" : "استمارة متابعة أونلاين — نوفة ويلنس");
     L.push("الاسم: " + g("name"));
@@ -540,15 +533,24 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     L.push("تكيسات: " + (g("pcos")||"—"));
     if(g("note")) L.push("ملاحظات: " + g("note").slice(0,250));
     L.push("الموافقة على الخصوصية: أيوه");
+    var picked = (cid && COURSES[cid]) ? COURSES[cid] : null;
     if(mode==="course"){
-      L.push("الترشيح المبدئي: " + recommend().map(function(r){ return COURSES[r.id].n + " " + COURSES[r.id].p + "ج"; }).join(" + "));
+      if(picked){
+        L.push("الكورس المطلوب: " + picked.n + " — " + picked.p + " جنيه");
+        if(COURSE_BOOKING.pay === "vodafone" && COURSE_BOOKING.cash) L.push("الدفع: تحويل فودافون كاش على " + COURSE_BOOKING.cash);
+        L.push("— عايزة أحجز الكورس ده");
+      } else {
+        L.push("الترشيح المبدئي: " + recommend().map(function(r){ return COURSES[r.id].n + " " + COURSES[r.id].p + "ج"; }).join(" + "));
+        L.push("— عايزة أعرف أنسب كورس ليكي");
+      }
+    } else {
+      L.push("— متابعة أونلاين ٣٥٠ج مقابل شهر متابعة، تحويل فودافون كاش " + CASH);
     }
-    L.push(mode==="course" ? "— عايزة أعرف أنسب كورس ليكي" : "— متابعة أونلاين ٣٥٠ج مقابل شهر متابعة، تحويل فودافون كاش " + CASH);
     return L.join("\n");
   }
 
   function mode(){ return A.path === "course" ? "course" : "follow"; }
-  function waLink(m){ return "https://wa.me/" + (m==="course" ? WA_COURSE : WA_FOLLOW) + "?text=" + encodeURIComponent(buildMsg(m)); }
+  function waLink(m, cid){ return "https://wa.me/" + (m==="course" ? WA_COURSE : WA_FOLLOW) + "?text=" + encodeURIComponent(buildMsg(m, cid)); }
 
   function finish(){
     quiz.style.display="none";
