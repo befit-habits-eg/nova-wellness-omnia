@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#58b6e6" />
-<title>استمارة المتابعة أونلاين — Nova Wellness</title>
+<title>استمارة نوفة ويلنس — Nova Wellness</title>
 <meta name="description" content="استمارة متابعة التغذية أونلاين مع الدكتورة أمنية — نوفة ويلنس." />
 <link rel="icon" href="./icon.svg" />
 <link rel="apple-touch-icon" href="./icon.svg" />
@@ -101,15 +101,15 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
 
   <div class="card">
     <div id="intro">
-      <h1>استمارة المتابعة أونلاين 🌿</h1>
-      <p class="sub">استمارة قصيرة (حوالي دقيقتين) عن نمط حياتك وأكلك، عشان الدكتورة أمنية تعرف حالتك قبل ما تبدأ معاكي. في الآخر تلاقي صفحة الحجز.</p>
+      <h1>استمارة نوفة ويلنس 🌿</h1>
+      <p class="sub">استمارة قصيرة (حوالي دقيقتين) عن نمط حياتك وأكلك، عشان الدكتورة أمنية تعرف حالتك قبل ما ترد عليكي.</p>
       <ul class="steps" style="margin-top:18px">
         <li>الأسئلة مقسّمة على خطوات صغيرة، وتقدري ترجعي لأي خطوة ورا.</li>
-        <li>في الآخر هنبعت إجاباتك للدكتورة على واتساب، وهي هتعرفك أنسب كورس ليكي.</li>
-        <li>وبعدها صفحة الحجز: ٣٥٠ جنيه تحويل فودافون كاش.</li>
-        <li>إجاباتك بتتبعت للدكتورة على واتساب بس، مش بتتخزن على أي سيرفر.</li>
+        <li>إجاباتك بتوصل للدكتورة على واتساب بس، مش بتتخزن على أي سيرفر.</li>
       </ul>
-      <div class="nav"><button class="btn btn-main" id="startBtn" type="button">يلا نبدأ</button></div>
+      <p class="q" style="text-align:center;margin-top:20px">تحبي إيه؟</p>
+      <div class="nav"><button class="btn btn-main" id="startCourse" type="button">عايزة أنسب كورس ليكي</button></div>
+      <div class="nav" style="margin-top:10px"><button class="btn btn-ghost" id="startFollow" type="button" style="flex:1">عايزة أتابع أونلاين — ٣٥٠ جنيه</button></div>
       <p class="hint" style="text-align:center;margin-top:16px"><a href="./app.html" style="color:var(--deep);text-decoration:none;font-weight:700">شوفي الكورسات والأدوات ←</a></p>
     </div>
 
@@ -131,7 +131,13 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
       <div class="card" style="box-shadow:none;border:1.5px solid var(--line);padding:14px;margin-top:16px">
         <p class="note" style="margin:0;background:none;padding:0">إجاباتك بتوصل للدكتورة على واتساب بس، ومش بتتخزن على أي سيرفر ولا بتتشارك مع أي حد تاني.</p>
       </div>
-      <div class="nav"><button class="btn btn-main" id="toBook" type="button">تمام، كمّلي الحجز</button></div>
+      <a class="btn-wa" id="waBtn2" href="#" target="_blank" rel="noopener">💬 ابعتيلنا على واتساب</a>
+      <div class="mini">
+        <button id="copyAll2" type="button">نسخ الاستمارة</button>
+        <button id="dlAll2" type="button">تحميل الاستمارة</button>
+      </div>
+      <p class="note">بعد ما تبعتيلنا استمارتك، الدكتورة أمنية بتراجعها وترد عليكي على واتساب بأنسب كورس ليكي وسعره.</p>
+      <p class="foot">المحتوى توعوي ومش بديل عن تشخيص أو علاج طبي.<br><a href="./app.html">← شوفي الكورسات والأدوات</a></p>
     </div>
 
     <div id="book" style="display:none">
@@ -170,7 +176,8 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
 <script>
 (function(){
   "use strict";
-  var WA = "201008615980";
+  var WA_FOLLOW = "201008615980";   // متابعة أونلاين
+  var WA_COURSE = "201060713242";   // أنسب كورس
   var CASH = "01008615980";
   var STORE = "nw-intake-v2";
 
@@ -317,18 +324,18 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
   function next(){
     if(!validStep()){ err.style.display="block"; return; }
     if(i < STEPS.length-1){ i++; render(); window.scrollTo({top:0,behavior:"smooth"}); }
-    else showCourse();
+    else finish();
   }
 
-  function showCourse(){
-    $("who2").textContent = g("name") || "يا قمر";
-    quiz.style.display="none"; course.style.display="block";
+  function start(path){
+    A.path = path; save();
+    intro.style.display="none"; quiz.style.display="block"; render();
     window.scrollTo({top:0,behavior:"smooth"});
   }
 
-  function buildMsg(){
+  function buildMsg(mode){
     var L = [];
-    L.push("استمارة متابعة أونلاين — نوفة ويلنس");
+    L.push(mode==="course" ? "استمارة — عايزة أنسب كورس ليكي (نوفة ويلنس)" : "استمارة متابعة أونلاين — نوفة ويلنس");
     L.push("الاسم: " + g("name"));
     L.push("واتساب: " + g("phone"));
     L.push("سن: " + g("age") + " | طول: " + g("height") + " | وزن: " + g("weight"));
@@ -346,36 +353,46 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     L.push("هدف: " + (g("goal")||"—"));
     if(g("note")) L.push("ملاحظات: " + g("note").slice(0,250));
     L.push("الموافقة على الخصوصية: أيوه");
-    L.push("— المتابعة ٣٥٠ج تحويل فودافون كاش " + CASH);
+    L.push(mode==="course" ? "— عايزة أعرف أنسب كورس ليكي" : "— المتابعة ٣٥٠ج تحويل فودافون كاش " + CASH);
     return L.join("\n");
   }
 
+  function mode(){ return A.path === "course" ? "course" : "follow"; }
+  function waLink(m){ return "https://wa.me/" + (m==="course" ? WA_COURSE : WA_FOLLOW) + "?text=" + encodeURIComponent(buildMsg(m)); }
+
   function finish(){
-    var msg = buildMsg();
-    $("who").textContent = g("name") || "يا قمر";
-    $("waBtn").setAttribute("href", "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg));
-    quiz.style.display="none"; course.style.display="none"; book.style.display="block";    window.scrollTo({top:0,behavior:"smooth"});
+    quiz.style.display="none";
+    if(mode() === "course"){
+      $("who2").textContent = g("name") || "يا قمر";
+      $("waBtn2").setAttribute("href", waLink("course"));
+      course.style.display="block"; book.style.display="none";
+    } else {
+      $("who").textContent = g("name") || "يا قمر";
+      $("waBtn").setAttribute("href", waLink("follow"));
+      book.style.display="block"; course.style.display="none";
+    }
+    window.scrollTo({top:0,behavior:"smooth"});
   }
 
-  $("startBtn").addEventListener("click", function(){
-    intro.style.display="none"; quiz.style.display="block"; render();
-    window.scrollTo({top:0,behavior:"smooth"});
-  });
+  $("startCourse").addEventListener("click", function(){ start("course"); });
+  $("startFollow").addEventListener("click", function(){ start("follow"); });
   $("nextBtn").addEventListener("click", next);
-  $("toBook").addEventListener("click", finish);
   $("prevBtn").addEventListener("click", function(){
     if(i===0){ quiz.style.display="none"; intro.style.display="block"; return; }
     i--; render(); window.scrollTo({top:0,behavior:"smooth"});
   });
   $("copyNum").addEventListener("click", function(){ copy(CASH, this); });
-  $("copyAll").addEventListener("click", function(){ copy(buildMsg(), this); });
-  $("dlAll").addEventListener("click", function(){
-    var blob = new Blob([buildMsg()], {type:"text/plain;charset=utf-8"});
+  $("copyAll").addEventListener("click", function(){ copy(buildMsg("follow"), this); });
+  $("copyAll2").addEventListener("click", function(){ copy(buildMsg("course"), this); });
+  $("dlAll2").addEventListener("click", dl);
+  $("dlAll").addEventListener("click", dl);
+  function dl(){
+    var blob = new Blob([buildMsg(mode())], {type:"text/plain;charset=utf-8"});
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "استمارة-المتابعة-" + (g("name")||"نوفة") + ".txt";
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  });
+  }
 
   function copy(text, btn){
     var done = function(){ var t = btn.textContent; btn.textContent="تم النسخ ✓"; setTimeout(function(){ btn.textContent=t; }, 1600); };
