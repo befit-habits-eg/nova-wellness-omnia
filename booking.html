@@ -136,6 +136,13 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
       </div>
     </div>
 
+    <div id="minor" style="display:none">
+      <div class="ok"><div class="big">🛡️</div></div>
+      <h2 style="text-align:center;margin-top:10px">الخدمة دي لـ ١٨ سنة وطالع</h2>
+      <p class="sub" style="text-align:center">شكرًا لاهتمامك. الخدمة للبالغين ١٨ سنة أو أكتر، فمش هنقدر نكمل الاستمارة.</p>
+      <a class="btn-wa" id="minorWa" href="#" target="_blank" rel="noopener">💬 استفسار عام على واتساب</a>
+    </div>
+
     <div id="course" style="display:none">
       <div class="ok"><div class="big">🎯</div></div>
       <h2 style="text-align:center;margin-top:10px">أنسب كورس ليكي</h2>
@@ -249,20 +256,20 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
         opts:["الصبح","بعد الغدا","بالليل","طول اليوم"]},
       {k:"choice", id:"pcos", label:"في تكيسات على المبايض؟", req:true, opts:["أيوه","لأ","مش متأكدة"]}
     ]},
-    {t:"ملاحظاتك والموافقة", hint:"قبل ما تبعتيلنا استمارتك، محتاجين موافقتك.", items:[
+    {t:"ملاحظاتك والموافقة", hint:"اللي هتكتبيه بيتبعت للدكتورة أمنية على واتساب بس، ومش بيتحفظ على الموقع.", items:[
       {k:"area", id:"note", label:"أي ملاحظات تحبي تضيفيها؟ (اختياري)", ph:"أي حاجة مهمة عن يومك أو أكلك", req:false},
       {k:"consent", id:"consent", req:true,
-        label:"أوافق إن إجاباتي تتبعت للدكتورة أمنية على واتساب عشان تستخدمها في متابعتي، وإنها مش هتتشارك مع أي حد تاني."}
+        label:"أوافق إن اللي كتبته فوق، ومنه حالتي الصحية والأدوية، يتبعت للدكتورة أمنية على واتساب عشان تستخدمه في متابعتي أو في ترشيح الكورس. مش هيتحفظ على الموقع ولا هيتشارك مع أي حد تاني."}
     ]}
   ];
 
   var A = {};
-  try{ var saved = JSON.parse(localStorage.getItem(STORE)||"{}"); if(saved && typeof saved==="object") A = saved; }catch(e){ A={}; }
+  // مفيش أي حفظ لإجابات العميلة على الجهاز، كل حاجة في الذاكرة للجلسة بس
+  try{ localStorage.removeItem(STORE); }catch(e){}
   var i = 0;
   var $ = function(id){ return document.getElementById(id); };
-  var intro=$("intro"), quiz=$("quiz"), course=$("course"), book=$("book"), qbody=$("qbody"), bar=$("bar"), count=$("count"), err=$("err");
+  var intro=$("intro"), quiz=$("quiz"), course=$("course"), book=$("book"), minor=$("minor"), qbody=$("qbody"), bar=$("bar"), count=$("count"), err=$("err");
 
-  function save(){ try{ localStorage.setItem(STORE, JSON.stringify(A)); }catch(e){} }
   function g(k){ return (A[k]===undefined||A[k]===null) ? "" : String(A[k]).trim(); }
   function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function visible(it){ if(!it.showIf) return true; var v = g(it.showIf.id);
@@ -328,7 +335,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
           b.classList.add("sel");
           A[id] = val;
         }
-        save(); err.style.display="none";
+        err.style.display="none";
         var fe0 = $("fe_"+id); if(fe0){ fe0.style.display="none"; fe0.textContent=""; }
         var step2 = STEPS[i];
         var hasCond = step2.items.some(function(x){ return x.showIf; });
@@ -338,7 +345,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     Array.prototype.forEach.call(qbody.querySelectorAll("input[data-id],textarea[data-id]"), function(f){
       f.addEventListener("input", function(){
         var id = f.getAttribute("data-id");
-        A[id] = f.value; save(); err.style.display="none";
+        A[id] = f.value; err.style.display="none";
         f.classList.remove("bad");
         var fe = $("fe_"+id); if(fe){ fe.style.display="none"; fe.textContent=""; }
         var fn = $("fn_"+id); if(fn){ fn.style.display="none"; }
@@ -349,7 +356,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
       A.consent = !A.consent;
       cb.classList.toggle("on", !!A.consent);
       cb.querySelector(".box").textContent = A.consent ? "✓" : "";
-      save(); err.style.display="none";
+      err.style.display="none";
     });
   }
 
@@ -370,7 +377,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     if(fixed===null) return null;
     fixed = Math.round(fixed*10)/10;
     if(String(fixed)===String(raw)) return null;
-    A[it.id] = String(fixed); save();
+    A[it.id] = String(fixed);
     return fixed;
   }
 
@@ -443,6 +450,8 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
   }
 
   function next(){
+    var age = numOf(g("age"));
+    if(g("age") !== "" && isFinite(age) && age < 18){ showMinor(); return; }
     var res = validate();
     showProblems(res);
     if(res.problems.length) return;
@@ -456,7 +465,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
   }
 
   function start(path){
-    A.path = path; save();
+    A.path = path;
     intro.style.display="none"; quiz.style.display="block"; render();
     window.scrollTo({top:0,behavior:"smooth"});
   }
@@ -552,6 +561,13 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
   function mode(){ return A.path === "course" ? "course" : "follow"; }
   function waLink(m, cid){ return "https://wa.me/" + (m==="course" ? WA_COURSE : WA_FOLLOW) + "?text=" + encodeURIComponent(buildMsg(m, cid)); }
 
+  function showMinor(){
+    quiz.style.display="none"; intro.style.display="none";
+    course.style.display="none"; book.style.display="none";
+    minor.style.display="block";
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
   function finish(){
     quiz.style.display="none";
     if(mode() === "course"){
@@ -567,6 +583,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.8}
     window.scrollTo({top:0,behavior:"smooth"});
   }
 
+  $("minorWa").setAttribute("href", "https://wa.me/" + WA_COURSE + "?text=" + encodeURIComponent("استفسار عام - نوفة ويلنس"));
   $("startCourse").addEventListener("click", function(){ start("course"); });
   $("startFollow").addEventListener("click", function(){ start("follow"); });
   $("nextBtn").addEventListener("click", next);
