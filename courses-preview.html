@@ -38,7 +38,7 @@ html,body{margin:0}
 body{
   font-family:'Segoe UI',Tahoma,Arial,sans-serif;
   background:linear-gradient(180deg,var(--bg1),var(--bg2) 45%,var(--bg1));
-  color:var(--ink); min-height:100vh; padding:12px 12px 96px;
+  color:var(--ink); min-height:100vh; padding:12px 12px 34px;
   display:flex; justify-content:center; -webkit-text-size-adjust:100%;
   transition:background .3s,color .3s;
 }
@@ -179,7 +179,7 @@ body{
     <div class="offerbody">
       <span class="tag">عرض الشهر</span>
       <h2>خصم خاص على المتابعات الأونلاين بـ٢٥٠ جنيه فقط</h2>
-      <p>بدل ٣٥٠ جنيه<span class="old">٣٥٠</span>، والعرض ساري لحد آخر الشهر.</p>
+      <p>بدل <span class="old">٣٥٠ جنيه</span>، والعرض ساري لحد آخر الشهر.</p>
       <div class="timer" id="timer"></div>
       <button class="btn-main" data-book="follow" data-name="متابعة أونلاين (عرض الشهر)" data-price="٢٥٠">احجزي المتابعة بـ٢٥٠ جنيه</button>
     </div>
@@ -255,9 +255,6 @@ body{
   </div>
 </div>
 
-<div class="sticky">
-  <button class="btn-main" id="stickyBtn">احجزي دلوقتي</button>
-</div>
 
 <div class="sheet" id="sheet" hidden>
   <div class="scrim" data-close></div>
@@ -391,10 +388,7 @@ body{
     if(!w){ location.href = link; }
   });
 
-  document.getElementById("stickyBtn").addEventListener("click", function(){
-    document.getElementById("courses").scrollIntoView({behavior:"smooth", block:"start"});
-  });
 })();
 </script>
 </body>
-</html>
+  </html>
