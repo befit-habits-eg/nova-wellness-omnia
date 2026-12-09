@@ -232,6 +232,40 @@ html[data-theme="night"] .ihero .inst{background:#eaf7ff;color:#0b3550}
 .ihero .acc details{background:#ffffff26;border-color:#ffffff59}
 .ihero .acc details>summary{color:#fff}
 .ihero .acc details>p{color:#eaf6ff}
+
+/* ---- members-only section ---- */
+.members{margin-top:16px;border-radius:20px;padding:16px 15px;background:linear-gradient(160deg,#0f4f7d,#166a9e 55%,#1d80b8);color:#fff;box-shadow:0 16px 34px -18px #0f4f7dcc;position:relative;overflow:hidden}
+.members h2{margin:0 0 4px;font-size:20px}
+.members .msub{margin:0 0 12px;font-size:13.5px;color:#dceefb}
+.mlock{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;background:#ffffff26;margin-bottom:8px}
+.mpeek{background:#ffffff1f;border:1px solid #ffffff33;border-radius:16px;padding:10px 12px;margin-bottom:12px}
+.mpeek ul{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:2;color:#eaf6ff}
+.msub-btn{width:100%;height:48px;border:0;border-radius:14px;font-family:inherit;font-size:15px;font-weight:800;color:#0b3f63;background:linear-gradient(180deg,#ffe08a,#f6b73c);box-shadow:0 10px 22px -12px #00000066;cursor:pointer}
+.mcode{margin-top:12px;background:#ffffff1a;border:1px dashed #ffffff59;border-radius:14px;padding:11px 12px}
+.mcode label{display:block;font-size:12.5px;color:#dceefb;margin-bottom:7px}
+.mcoderow{display:flex;gap:8px}
+.mcoderow input{flex:1;height:42px;border-radius:11px;border:1.5px solid #ffffff66;background:#ffffff;color:#0b3f63;font-family:inherit;font-size:15px;padding:0 12px;text-align:center;letter-spacing:.5px}
+.mcoderow button{flex:0 0 auto;height:42px;padding:0 18px;border:0;border-radius:11px;background:#fff;color:#0b3f63;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.mmsg{margin:8px 0 0;font-size:12.5px;min-height:16px;color:#ffe08a}
+.mmsg.ok{color:#b7f5c9}
+.mbody{margin-top:6px}
+.mbody[hidden],.mpeek[hidden],.msub-btn[hidden],.mcode[hidden]{display:none}
+.mbar{display:flex;align-items:center;gap:10px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:12px;padding:8px 11px;margin-bottom:12px;font-size:12.5px;color:#eaf6ff}
+.mbar .mlockbtn{margin-inline-start:auto;background:#ffffff26;border:0;color:#fff;border-radius:9px;padding:6px 11px;font-family:inherit;font-size:12px;cursor:pointer}
+.mcard{background:#fff;border-radius:15px;padding:12px 13px;margin-bottom:10px;color:#12496f;box-shadow:0 8px 18px -14px #0b3f63}
+.mcard h4{margin:0 0 9px;font-size:15px}
+.wrow{display:flex;gap:8px}
+.wrow input{flex:1;height:40px;border-radius:10px;border:1.5px solid #d8ecfa;padding:0 11px;font-family:inherit;font-size:15px;color:#12496f;text-align:center}
+.wrow button{flex:0 0 auto;height:40px;padding:0 16px;border:0;border-radius:10px;background:linear-gradient(180deg,#2f93d1,#1a6da5);color:#fff;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.wlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:13px;color:#41627a}
+.wlist li{display:flex;justify-content:space-between;background:#f4faff;border-radius:9px;padding:7px 10px}
+.wdiff{margin:9px 0 0;font-size:13px;color:#1a7a4b;font-weight:700}
+.hab{display:grid;gap:8px}
+.hab label{display:flex;align-items:center;gap:9px;font-size:14px;background:#f4faff;border-radius:10px;padding:9px 11px;cursor:pointer}
+.hab input{width:18px;height:18px;accent-color:#2f93d1}
+.wplan{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:1.95;color:#41627a}
+.msend{width:100%;height:46px;border:0;border-radius:13px;margin-top:2px;font-family:inherit;font-size:14.5px;font-weight:800;color:#fff;background:linear-gradient(180deg,#25d366,#12a24d);box-shadow:0 10px 20px -12px #12a24dcc;cursor:pointer}
+.mnote{margin:10px 0 0;font-size:12px;color:#cfe6f7}
 </style>
 </head>
 <body>
@@ -321,6 +355,58 @@ html[data-theme="night"] .ihero .inst{background:#eaf7ff;color:#0b3550}
     <div class="tm" id="timer"></div>
     <button data-book="follow" data-name="متابعة أونلاين (عرض الشهر)" data-price="٢٥٠">احجزي المتابعة بـ٢٥٠ جنيه</button>
   </section>
+  <section class="members" id="members">
+    <span class="mlock" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
+    <h2>قسم الأعضاء: المتابعة الأونلاين</h2>
+    <p class="msub">القسم ده مقفول لحد ما تشتركي. اللي جواه هو المتابعة نفسها، مش كلام على ورق.</p>
+    <div class="mpeek" id="mpeek">
+      <ul>
+        <li>خطة أكل على مقاس حالتك، وبتتعدل كل أسبوع</li>
+        <li>تمارين خفيفة على قد يومك</li>
+        <li>سجل وزن ومتابعة يومية على جهازك</li>
+        <li>متابعة أسبوعية على واتساب مع د. أمنية</li>
+      </ul>
+    </div>
+    <button class="msub-btn" id="msubBtn" data-book="follow" data-name="متابعة أونلاين (عرض الشهر)" data-price="٢٥٠">اشتركي في المتابعة الأونلاين — ٢٥٠ جنيه/شهر</button>
+    <div class="mcode" id="mcode">
+      <label for="mcodeInput">اشتركي وبعدين اكتبي الكود اللي هيوصلك</label>
+      <div class="mcoderow">
+        <input id="mcodeInput" type="text" autocomplete="off" autocapitalize="characters" placeholder="NOVA-0000-XXXX" dir="ltr">
+        <button id="mcodeGo" type="button">افتحي</button>
+      </div>
+      <p class="mmsg" id="mcodeMsg" role="status"></p>
+    </div>
+    <div class="mbody" id="mbody" hidden>
+      <div class="mbar"><span id="mexp">مفتوح</span><button class="mlockbtn" id="mlockBtn" type="button">اقفلي</button></div>
+      <div class="mcard">
+        <h4>سجل الوزن</h4>
+        <div class="wrow"><input id="wVal" type="number" inputmode="decimal" step="0.1" placeholder="الوزن بالكيلو" dir="ltr"><button id="wAdd" type="button">أضيفي</button></div>
+        <ul class="wlist" id="wList"></ul>
+        <p class="wdiff" id="wDiff"></p>
+      </div>
+      <div class="mcard">
+        <h4>متابعة اليوم</h4>
+        <div class="hab" id="hab">
+          <label><input type="checkbox" data-h="water"> شربت ٨ كبايات مية</label>
+          <label><input type="checkbox" data-h="walk"> مشيت ٣٠ دقيقة</label>
+          <label><input type="checkbox" data-h="meal"> التزمت بوجباتي</label>
+          <label><input type="checkbox" data-h="sleep"> نمت كفاية</label>
+        </div>
+      </div>
+      <div class="mcard">
+        <h4>خطة الشهر</h4>
+        <ol class="wplan">
+          <li><b>الأسبوع ١:</b> بنبدأ من وزنك وحالتك، ونظبط الخطة على روتينك.</li>
+          <li><b>الأسبوع ٢:</b> تثبيت العادات: المية، المشي، ومواعيد الأكل.</li>
+          <li><b>الأسبوع ٣:</b> تعديل الخطة على النتايج اللي بتكتبيها هنا.</li>
+          <li><b>الأسبوع ٤:</b> مراجعة الشهر وتحديد خطة الشهر الجاي.</li>
+        </ol>
+      </div>
+      <button class="msend" id="msend" type="button">ابعتي متابعة الأسبوع على واتساب</button>
+      <p class="mnote">القسم بيفضل مفتوح على الجهاز ده ٣١ يوم من يوم ما تدخلي الكود.</p>
+    </div>
+  </section>
+
 
   <section class="slogan">
     مهما لفيت ومهما احترت، هنا مكانك، وهتخس يعني هتخس
@@ -643,5 +729,90 @@ document.addEventListener("click", function(e){
   setTimeout(function(){ card.style.display = "none"; }, 180);
 });
 </script>
+
+<script>
+(function(){
+  var HASHES=["c71036bcbf8adf41886e00ad9711d342e8dacde1c491cada06a39d493eca95b6",
+    "987e33837bd2f18f21c3cd8dfa4ba71e084eb08f6e5a002b6f0dd8d48fda4b6d",
+    "5b9d9417157052438ce4ab4280922b8d595cf67ee1cb6792a16e5138b6895f16",
+    "73e64874477d9efecfecfe09a05613eddc86e021accc9d55b3f0d9d366c34170",
+    "14f6aaf84ab63f543566e7aed1852950c704bea8bad51411f304ba3ed275c3ee",
+    "1638f03a80f0ca7bd099331b61cf0d2057ccde89a743c93c0010c30121b2e993",
+    "f49df8223c8140a6d8dc0b46abfbbaeb017cacd8ae9f843a0c34c755a00de50c",
+    "0d2f7129cd58e903b5dba44a40408c341be3fda3b3aa99791efb8a2e26699502",
+    "0577665b4398079041115f8050cf283e8b660012158b6800298535aafa1bcd9e",
+    "f4a084fee7b3a1cc789e60a5c21a701df8ee2c27af5f07a05b707be4888411ee",
+    "f08b2ed802932a7e72835a3d81d3f2a0cd09a0528eeb701b0d011f9ded385839",
+    "dc7c112efbbea4ea237c029fa06fb383f6feea728d797376a18b7db6bdc2447d"];
+  var KEY="nova_member_v1", WK="nova_weights_v1", HK="nova_habits_v1", WA="https://wa.me/201008615980?text=";
+  function $(i){return document.getElementById(i)}
+  var msg=$("mcodeMsg");
+  function hex(buf){return [].map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2)}).join("")}
+  function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(hex)}
+  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+  function days(ms){return Math.max(0,Math.ceil(ms/86400000))}
+  function paint(){
+    var st=load(), ok=st&&st.exp>Date.now();
+    $("mbody").hidden=!ok;
+    $("mpeek").hidden=!!ok; $("msubBtn").hidden=!!ok; $("mcode").hidden=!!ok;
+    if(ok){ $("mexp").textContent="مفتوح · فاضل "+days(st.exp-Date.now())+" يوم"; drawW(); drawH(); }
+  }
+  function open_(st){save(st);paint();}
+  $("mcodeGo").addEventListener("click",function(){
+    var v=($("mcodeInput").value||"").trim().toUpperCase();
+    if(!v){msg.className="mmsg";msg.textContent="اكتبي الكود الأول.";return}
+    if(!(window.crypto&&crypto.subtle)){msg.className="mmsg";msg.textContent="افتحي الصفحة من لينك الموقع نفسه.";return}
+    msg.className="mmsg";msg.textContent="بنتأكد من الكود…";
+    sha(v).then(function(d){
+      if(HASHES.indexOf(d)>-1){ open_({exp:Date.now()+31*86400000,at:Date.now()}); msg.className="mmsg ok"; msg.textContent="اتفتح. أهلاً بيكي في المتابعة."; }
+      else { msg.className="mmsg"; msg.textContent="الكود مش صح. راجعي الكود اللي وصلك على واتساب."; }
+    }).catch(function(){ msg.className="mmsg"; msg.textContent="حصلت مشكلة، جربي تاني."; });
+  });
+  $("mcodeInput").addEventListener("keydown",function(e){ if(e.key==="Enter"){e.preventDefault();$("mcodeGo").click();} });
+  $("mlockBtn").addEventListener("click",function(){ try{localStorage.removeItem(KEY)}catch(e){} paint(); window.scrollTo(0,$("members").getBoundingClientRect().top+window.scrollY-70); });
+  function weights(){try{return JSON.parse(localStorage.getItem(WK)||"[]")}catch(e){return[]}}
+  function drawW(){
+    var w=weights(), l=$("wList"); l.innerHTML="";
+    w.slice(-6).reverse().forEach(function(e){
+      var li=document.createElement("li");
+      var d=new Date(e.t); var ds=d.getDate()+"/"+(d.getMonth()+1);
+      li.innerHTML="<span>"+ds+"</span><b>"+e.kg+" كجم</b>"; l.appendChild(li);
+    });
+    var diff=$("wDiff");
+    if(w.length>1){ var d=w[w.length-1].kg-w[0].kg; diff.textContent=(d<0?"نزلتي ":"زدتي ")+Math.abs(Math.round(d*10)/10)+" كجم من أول تسجيل"; }
+    else diff.textContent="";
+  }
+  $("wAdd").addEventListener("click",function(){
+    var v=parseFloat(($("wVal").value||"").replace(",","."));
+    if(!v||v<20||v>400){$("wVal").value="";return}
+    var w=weights(); w.push({t:Date.now(),kg:Math.round(v*10)/10});
+    try{localStorage.setItem(WK,JSON.stringify(w))}catch(e){}
+    $("wVal").value=""; drawW();
+  });
+  function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+  function drawH(){ var all={}; try{all=JSON.parse(localStorage.getItem(HK)||"{}")}catch(e){}
+    var t=all[today()]||{};
+    [].forEach.call(document.querySelectorAll("#hab input"),function(c){ c.checked=!!t[c.getAttribute("data-h")]; });
+  }
+  document.addEventListener("change",function(e){
+    var c=e.target; if(!c||!c.getAttribute||!c.getAttribute("data-h"))return;
+    var all={}; try{all=JSON.parse(localStorage.getItem(HK)||"{}")}catch(e){}
+    var t=all[today()]||{}; t[c.getAttribute("data-h")]=c.checked; all[today()]=t;
+    try{localStorage.setItem(HK,JSON.stringify(all))}catch(e){}
+  });
+  $("msend").addEventListener("click",function(){
+    var w=weights(); var last=w.length?w[w.length-1].kg:"";
+    var all={}; try{all=JSON.parse(localStorage.getItem(HK)||"{}")}catch(e){}
+    var t=all[today()]||{};
+    var txt="متابعة الأسبوع\n";
+    if(last) txt+="وزني الحالي: "+last+" كجم\n";
+    if(w.length>1) txt+="عدد التسجيلات: "+w.length+"\n";
+    txt+="النهاردة: "+(t.water?"مية ✓ ":"مية ✗ ")+(t.walk?"مشي ✓ ":"مشي ✗ ")+(t.meal?"أكل ✓ ":"أكل ✗ ")+(t.sleep?"نوم ✓":"نوم ✗");
+    window.open(WA+encodeURIComponent(txt),"_blank");
+  });
+  paint();
+})();
+</script>
 </body>
-</html>
+  </html>
