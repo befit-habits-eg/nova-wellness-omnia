@@ -458,8 +458,8 @@ html[data-theme="night"] .hmeal{background:#2a3a4c}
   </section>
   <section class="members" id="members">
     <span class="mlock" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
-    <h2>قسم الأعضاء: المتابعة الأونلاين</h2>
-    <p class="msub">القسم ده مقفول لحد ما تشتركي. اللي جواه هو المتابعة نفسها، مش كلام على ورق.</p>
+    <h2>قسم الأعضاء — معاينة تجريبية</h2>
+    <p class="msub">دي معاينة لشكل قسم الأعضاء اللي جاي. الكود والاشتراك المدفوع لسه مش مفعّلين على الصفحة — المتابعة دلوقتي بتتم على واتساب.</p>
     <div class="mpeek" id="mpeek">
       <ul>
         <li>خطة أكل على مقاس حالتك، وبتتعدل كل أسبوع</li>
@@ -468,17 +468,10 @@ html[data-theme="night"] .hmeal{background:#2a3a4c}
         <li>متابعة أسبوعية على واتساب مع د. أمنية</li>
       </ul>
     </div>
-    <button class="msub-btn" id="msubBtn" data-book="follow" data-name="متابعة أونلاين (عرض الشهر)" data-price="٢٥٠">اشتركي في المتابعة الأونلاين — ٢٥٠ جنيه/شهر</button>
-    <div class="mcode" id="mcode">
-      <label for="mcodeInput">اشتركي وبعدين اكتبي الكود اللي هيوصلك</label>
-      <div class="mcoderow">
-        <input id="mcodeInput" type="text" autocomplete="off" autocapitalize="characters" placeholder="NOVA-0000-XXXX" dir="ltr">
-        <button id="mcodeGo" type="button">افتحي</button>
-      </div>
-      <p class="mmsg" id="mcodeMsg" role="status"></p>
-    </div>
+    <button class="msub-btn" id="mpeekBtn" type="button">شوفي المعاينة</button>
+    <p class="mnote mnote-top">معاينة بس — مفيش دفع ولا كود على الصفحة. اللي هتكتبيه بيتحفظ على جهازك لوحده.</p>
     <div class="mbody" id="mbody" hidden>
-      <div class="mbar"><span id="mexp">مفتوح</span><button class="mlockbtn" id="mlockBtn" type="button">اقفلي</button></div>
+      <div class="mbar"><span id="mexp">معاينة</span><button class="mlockbtn" id="mlockBtn" type="button">اقفلي المعاينة</button></div>
       <div class="mcard">
         <h4>سجل الوزن</h4>
         <div class="wrow"><input id="wVal" type="number" inputmode="decimal" step="0.1" placeholder="الوزن بالكيلو" dir="ltr"><button id="wAdd" type="button">أضيفي</button></div>
@@ -503,8 +496,8 @@ html[data-theme="night"] .hmeal{background:#2a3a4c}
           <li><b>الأسبوع ٤:</b> مراجعة الشهر وتحديد خطة الشهر الجاي.</li>
         </ol>
       </div>
-      <button class="msend" id="msend" type="button">ابعتي متابعة الأسبوع على واتساب</button>
-      <p class="mnote">القسم بيفضل مفتوح على الجهاز ده ٣١ يوم من يوم ما تدخلي الكود.</p>
+      <button class="msend" id="msend" type="button">معاينة: ابعتي متابعة الأسبوع على واتساب</button>
+      <p class="mnote">دي معاينة للشكل بس: التسجيلات بتتحفظ على جهازك، والاشتراك الحقيقي والكود لسه مش مفعّلين هنا.</p>
     </div>
   </section>
   <section class="adh" id="adhkar">
@@ -886,45 +879,17 @@ document.addEventListener("click", function(e){
 
 <script>
 (function(){
-  var HASHES=["c71036bcbf8adf41886e00ad9711d342e8dacde1c491cada06a39d493eca95b6",
-    "987e33837bd2f18f21c3cd8dfa4ba71e084eb08f6e5a002b6f0dd8d48fda4b6d",
-    "5b9d9417157052438ce4ab4280922b8d595cf67ee1cb6792a16e5138b6895f16",
-    "73e64874477d9efecfecfe09a05613eddc86e021accc9d55b3f0d9d366c34170",
-    "14f6aaf84ab63f543566e7aed1852950c704bea8bad51411f304ba3ed275c3ee",
-    "1638f03a80f0ca7bd099331b61cf0d2057ccde89a743c93c0010c30121b2e993",
-    "f49df8223c8140a6d8dc0b46abfbbaeb017cacd8ae9f843a0c34c755a00de50c",
-    "0d2f7129cd58e903b5dba44a40408c341be3fda3b3aa99791efb8a2e26699502",
-    "0577665b4398079041115f8050cf283e8b660012158b6800298535aafa1bcd9e",
-    "f4a084fee7b3a1cc789e60a5c21a701df8ee2c27af5f07a05b707be4888411ee",
-    "f08b2ed802932a7e72835a3d81d3f2a0cd09a0528eeb701b0d011f9ded385839",
-    "dc7c112efbbea4ea237c029fa06fb383f6feea728d797376a18b7db6bdc2447d"];
-  var KEY="nova_member_v1", WK="nova_weights_v1", HK="nova_habits_v1", WA="https://wa.me/201008615980?text=";
+  var WK="nova_weights_v1", HK="nova_habits_v1", WA="https://wa.me/201008615980?text=";
   function $(i){return document.getElementById(i)}
-  var msg=$("mcodeMsg");
-  function hex(buf){return [].map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2)}).join("")}
-  function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(hex)}
-  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
-  function days(ms){return Math.max(0,Math.ceil(ms/86400000))}
+  var shown=false;
   function paint(){
-    var st=load(), ok=st&&st.exp>Date.now();
-    $("mbody").hidden=!ok;
-    $("mpeek").hidden=!!ok; $("msubBtn").hidden=!!ok; $("mcode").hidden=!!ok;
-    if(ok){ $("mexp").textContent="مفتوح · فاضل "+days(st.exp-Date.now())+" يوم"; drawW(); drawH(); }
+    $("mbody").hidden=!shown;
+    $("mpeek").hidden=shown;
+    $("mpeekBtn").hidden=shown;
+    if(shown){ drawW(); drawH(); }
   }
-  function open_(st){save(st);paint();}
-  $("mcodeGo").addEventListener("click",function(){
-    var v=($("mcodeInput").value||"").trim().toUpperCase();
-    if(!v){msg.className="mmsg";msg.textContent="اكتبي الكود الأول.";return}
-    if(!(window.crypto&&crypto.subtle)){msg.className="mmsg";msg.textContent="افتحي الصفحة من لينك الموقع نفسه.";return}
-    msg.className="mmsg";msg.textContent="بنتأكد من الكود…";
-    sha(v).then(function(d){
-      if(HASHES.indexOf(d)>-1){ open_({exp:Date.now()+31*86400000,at:Date.now()}); msg.className="mmsg ok"; msg.textContent="اتفتح. أهلاً بيكي في المتابعة."; }
-      else { msg.className="mmsg"; msg.textContent="الكود مش صح. راجعي الكود اللي وصلك على واتساب."; }
-    }).catch(function(){ msg.className="mmsg"; msg.textContent="حصلت مشكلة، جربي تاني."; });
-  });
-  $("mcodeInput").addEventListener("keydown",function(e){ if(e.key==="Enter"){e.preventDefault();$("mcodeGo").click();} });
-  $("mlockBtn").addEventListener("click",function(){ try{localStorage.removeItem(KEY)}catch(e){} paint(); window.scrollTo(0,$("members").getBoundingClientRect().top+window.scrollY-70); });
+  $("mpeekBtn").addEventListener("click",function(){ shown=true; paint(); });
+  $("mlockBtn").addEventListener("click",function(){ shown=false; paint(); window.scrollTo(0,$("members").getBoundingClientRect().top+window.scrollY-70); });
   function weights(){try{return JSON.parse(localStorage.getItem(WK)||"[]")}catch(e){return[]}}
   function drawW(){
     var w=weights(), l=$("wList"); l.innerHTML="";
