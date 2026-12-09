@@ -1,7 +1,7 @@
 {
-  "name": "Nova Wellness Omnia",
-  "short_name": "Nova Wellness",
-  "description": "Nova Wellness Omnia - wellness courses, diet systems, adhkar, recipes and training by Dr. Omnia",
+  "name": "نوفا ويلنس — كورسات ومتابعة",
+  "short_name": "نوفا ويلنس",
+  "description": "كورسات نوفا ويلنس وأدوات صحية يومية مع د. أمنية: سعرات، تمارين، وصفات، وتوعية.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -11,6 +11,23 @@
   "background_color": "#eaf6ff",
   "theme_color": "#58b6e6",
   "icons": [
-    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
