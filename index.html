@@ -379,7 +379,7 @@ html[data-theme="night"] .hmeal{background:#2a3a4c}
   <a class="tile t-blue" href="#courses"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><b>الكورسات</b><span>باقات المتابعة والأسعار</span></a>
   <a class="tile t-gold" href="#adhkar"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg><b>الأذكار والأدعية</b><span>أدعية وأذكار ومسحة إلكترونية</span></a>
   <a class="tile t-pink" href="#features"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5A1.5 1.5 0 0 0 20 18.5z"/></svg><b>التوعية</b><span>معلومات عامة للتوعية</span></a>
-  <a class="tile t-yellow" href="#members"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><b>متابعة VIP</b><span>متابعة أونلاين أسبوعية</span></a>
+  <a class="tile t-yellow" href="#members"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><b>متابعتك مع د. أمنية</b><span>قسم الأعضاء · دخول بكودك</span></a>
   <a class="tile t-sky" href="#tasbeeh"><svg viewBox="0 0 24 24"><path d="M12 3.5s5 5.6 5 9a5 5 0 0 1-10 0c0-3.4 5-9 5-9z"/></svg><b>المسبحة الإلكترونية</b><span>٥ ألوان وعدّاد لمس</span></a>
   <a class="tile t-blue" href="#fibro"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg><b>الفايبروميالجيا</b><span>القلق والأعراض والأكل</span></a>
   <a class="tile t-pink" href="#pcos"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/></svg><b>تكيس المبايض</b><span>الأعراض واللي بيساعد</span></a>
@@ -458,47 +458,18 @@ html[data-theme="night"] .hmeal{background:#2a3a4c}
   </section>
   <section class="members" id="members">
     <span class="mlock" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
-    <h2>قسم الأعضاء — معاينة تجريبية</h2>
-    <p class="msub">دي معاينة لشكل قسم الأعضاء اللي جاي. الكود والاشتراك المدفوع لسه مش مفعّلين على الصفحة — المتابعة دلوقتي بتتم على واتساب.</p>
-    <div class="mpeek" id="mpeek">
+    <h2>قسم الأعضاء</h2>
+    <p class="msub">متابعتك مع د. أمنية بقت جوه التطبيق: حالك، خطتك اليومية، تمارينك، ونصايحك — كله في مكان واحد.</p>
+    <div class="mpeek">
       <ul>
-        <li>خطة أكل على مقاس حالتك، وبتتعدل كل أسبوع</li>
-        <li>تمارين خفيفة على قد يومك</li>
-        <li>سجل وزن ومتابعة يومية على جهازك</li>
-        <li>متابعة أسبوعية على واتساب مع د. أمنية</li>
+        <li>اختاري حالتك: السمنة أو النحافة</li>
+        <li>نماذج يوم كامل وقواعد الأكل لحالتك</li>
+        <li>خطة أكل يوم بيوم، وتمارين خفيفة</li>
+        <li>فراولة وستريك، ونصيحة اليوم</li>
       </ul>
     </div>
-    <button class="msub-btn" id="mpeekBtn" type="button">شوفي المعاينة</button>
-    <p class="mnote mnote-top">معاينة بس — مفيش دفع ولا كود على الصفحة. اللي هتكتبيه بيتحفظ على جهازك لوحده.</p>
-    <div class="mbody" id="mbody" hidden>
-      <div class="mbar"><span id="mexp">معاينة</span><button class="mlockbtn" id="mlockBtn" type="button">اقفلي المعاينة</button></div>
-      <div class="mcard">
-        <h4>سجل الوزن</h4>
-        <div class="wrow"><input id="wVal" type="number" inputmode="decimal" step="0.1" placeholder="الوزن بالكيلو" dir="ltr"><button id="wAdd" type="button">أضيفي</button></div>
-        <ul class="wlist" id="wList"></ul>
-        <p class="wdiff" id="wDiff"></p>
-      </div>
-      <div class="mcard">
-        <h4>متابعة اليوم</h4>
-        <div class="hab" id="hab">
-          <label><input type="checkbox" data-h="water"> شربت ٨ كبايات مية</label>
-          <label><input type="checkbox" data-h="walk"> مشيت ٣٠ دقيقة</label>
-          <label><input type="checkbox" data-h="meal"> التزمت بوجباتي</label>
-          <label><input type="checkbox" data-h="sleep"> نمت كفاية</label>
-        </div>
-      </div>
-      <div class="mcard">
-        <h4>خطة الشهر</h4>
-        <ol class="wplan">
-          <li><b>الأسبوع ١:</b> بنبدأ من وزنك وحالتك، ونظبط الخطة على روتينك.</li>
-          <li><b>الأسبوع ٢:</b> تثبيت العادات: المية، المشي، ومواعيد الأكل.</li>
-          <li><b>الأسبوع ٣:</b> تعديل الخطة على النتايج اللي بتكتبيها هنا.</li>
-          <li><b>الأسبوع ٤:</b> مراجعة الشهر وتحديد خطة الشهر الجاي.</li>
-        </ol>
-      </div>
-      <button class="msend" id="msend" type="button">معاينة: ابعتي متابعة الأسبوع على واتساب</button>
-      <p class="mnote">دي معاينة للشكل بس: التسجيلات بتتحفظ على جهازك، والاشتراك الحقيقي والكود لسه مش مفعّلين هنا.</p>
-    </div>
+    <a class="msub-btn" href="./members.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none">ادخلي بكودك على متابعتك</a>
+    <p class="mnote mnote-top">الدخول بكود بيوصلك من د. أمنية على واتساب بعد الاشتراك. الكود ليك لوحدك، وبيتحسب على اسمك.</p>
   </section>
   <section class="adh" id="adhkar">
     <h2>الأذكار والأدعية</h2>
@@ -595,10 +566,10 @@ html[data-theme="night"] .hmeal{background:#2a3a4c}
     </section>
     <section class="hsec" id="diets"><button class="cardx cardx-in" data-dismiss aria-label="إخفاء">✕</button>
     <h2>الأنظمة الغذائية</h2>
-    <p class="hlead">نماذج يوم كامل من التطبيق — اختاري اللي يشبه حالتك</p>
-<div class="hintro"><b>نموذج يوم، مش حمية قاسية</b><p>كل نموذج تحت فيه فطار وغداء وعشا وسناك اختياري، وحاجات تركزي عليها وحاجات تقللي منها، ومصادره. الأرقام والكميات مش مطلوبة بالحرف — الهدف إنك تمشي على نمط تقدر تكمل عليه.</p></div><div class="hplan"><span class="hchip hplan-chip">نموذج يوم · نزول الوزن</span><h3>نزول وزن صحي ومستدام</h3><p class="hplan-sub">تدريجي وثابت أفضل من الحميات القاسية.</p><div class="hmeals"><div class="hmeal"><b>فطار</b><span>فول مدمس بزيت زيتون قليل مع سلطة، وبيضة مسلوقة</span></div><div class="hmeal"><b>غداء</b><span>فراخ أو سمك مشوي، خضار مطبوخ وسلطة، ورز أسمر</span></div><div class="hmeal"><b>عشا</b><span>زبادي سادة مع خيار، ونص رغيف بلدي</span></div><div class="hmeal"><b>سناك اختياري</b><span>ثمرة فاكهة، أو جزرة وخيار</span></div></div><div class="htwo"><div><b>اختاري</b><ul class="hlist"><li>خضار، فاكهة، بقوليات، سمك، فراخ، حبوب كاملة</li></ul></div><div><b>قللي</b><ul class="hlist"><li>مشروبات محلاة وحلويات ومقليات وأكل سريع</li></ul></div></div><div class="hnote hcalm"><b>مهم</b><p>الطبق: نص خضار وفاكهة، ربع حبوب كاملة، ربع بروتين صحي، مع زيوت نباتية صحية بكمية معتدلة (Harvard). لو عندك حالة صحية أو بتاخدي أدوية، استشيري طبيبك.</p></div><p class="hsrc">المصادر: CDC · Harvard Healthy Eating Plate (نزول الوزن)</p></div><div class="hplan"><span class="hchip hplan-chip">نموذج يوم · تكيس المبايض (لمن تحتاج نزول وزن)</span><h3>نزول الوزن مع تكيس المبايض</h3><p class="hplan-sub">لمن عندها زيادة وزن وطبيبها نصحها بنزوله. مش كل مريضة محتاجة ده.</p><div class="hmeals"><div class="hmeal"><b>فطار</b><span>عجة بيضتين بالخضار، ونص رغيف خبز أسمر</span></div><div class="hmeal"><b>غداء</b><span>سمك أو فراخ مشوي، سلطة كبيرة، وحمص أو عدس مطبوخ</span></div><div class="hmeal"><b>عشا</b><span>شوربة خضار وعدس، وزبادي سادة</span></div><div class="hmeal"><b>سناك اختياري</b><span>ثمرة فاكهة، أو لوز بكمية صغيرة</span></div></div><div class="htwo"><div><b>ركزي عليه</b><ul class="hlist"><li>خضار وفاكهة، بقوليات، حبوب كاملة، سمك، بروتين خفيف</li></ul></div><div><b>قللي منه</b><ul class="hlist"><li>سكريات مضافة ومشروبات محلاة ومصنّعات</li></ul></div></div><div class="hnote hvit"><b>مهم</b><p>الإرشاد الدولي بيقول إن أكتر أكل متوازن ممكن يناسب لتقليل السعرات ونزول الوزن، وإن نمط الحياة الصحي مطلوب لكل مريضات التكيس. نزول ٥٪ من الوزن ممكن يقلل مقاومة الأنسولين والتستوستيرون.</p></div><p class="hsrc">المصادر: NICE · الإرشاد الدولي لتكيس المبايض 2023 · CKS (تكيس المبايض)</p></div><div class="hplan"><span class="hchip hplan-chip">نموذج يوم · مقاومة الأنسولين</span><h3>نزول الوزن مع مقاومة الأنسولين</h3><p class="hplan-sub">أكل غني بالألياف بيقلل ارتفاع السكر، وفقدان ٥٪ من الوزن بيفيد.</p><div class="hmeals"><div class="hmeal"><b>فطار</b><span>شوفان مطبوخ مع زبادي سادة، وتوت أو تفاحة صغيرة</span></div><div class="hmeal"><b>غداء</b><span>سمك أو فراخ مشوي، سلطة وخضار غير نشوي (نص الطبق)، وعدس أو رز أسمر</span></div><div class="hmeal"><b>عشا</b><span>بيض أو فراخ مشوي مع خضار، ونص رغيف خبز أسمر</span></div><div class="hmeal"><b>سناك اختياري</b><span>تفاحة أو كمثرى، أو لوز وخيار</span></div></div><div class="htwo"><div><b>ركزي عليه</b><ul class="hlist"><li>حبوب كاملة، سمك، بروتين خفيف، خضار غير نشوي، فاكهة مناسبة</li></ul></div><div><b>قللي منه</b><ul class="hlist"><li>خبز أبيض ورز أبيض ومكرونة، مشروبات محلاة، حلويات، مصنّعات ودهون مشبعة</li></ul></div></div><div class="hnote hvit"><b>مهم</b><p>لو بتستخدمي الإنسولين أو أدوية ممكن تسبب هبوط في السكر، راجعي طبيبك قبل تغيير الكميات.</p></div><p class="hsrc">المصادر: CDC · Harvard Healthy Eating Plate · Cleveland Clinic (مقاومة الأنسولين)</p></div><div class="hplan"><span class="hchip hplan-chip">نموذج يوم · خمول الغدة الدرقية</span><h3>نزول الوزن مع خمول الغدة الدرقية</h3><p class="hplan-sub">مفيش حمية بتعالج الخمول. العلاج بالدوا، والأكل المتوازن بيساعد على نزول الوزن.</p><div class="hmeals"><div class="hmeal"><b>فطار</b><span>بيضتين مسلوقتين مع خيار وطماطم، ونص رغيف بلدي</span></div><div class="hmeal"><b>غداء</b><span>صدر فراخ مشوي أو سمك، سلطة وخضار مطبوخ، وعدس أو رز أسمر</span></div><div class="hmeal"><b>عشا</b><span>زبادي سادة مع خيار وجرجير، وثمرة فاكهة</span></div><div class="hmeal"><b>سناك اختياري</b><span>تفاحة أو كمثرى، أو لوز بكمية صغيرة</span></div></div><div class="htwo"><div><b>الأساس</b><ul class="hlist"><li>خضار، فاكهة، بقوليات، سمك وفراخ، حبوب كاملة</li></ul></div><div><b>خففي</b><ul class="hlist"><li>مكملات «تنشيط الغدة» من غير طبيب، والسكريات والمصنّعات</li></ul></div></div><div class="hnote hcalm"><b>مهم</b><p>الليفوثيروكسين غالبًا بيتاخد على معدة فاضية قبل الفطار بـ٣٠–٦٠ دقيقة. أقراص الكالسيوم والحديد باعدي بينها وبين الدوا ٤ ساعات على الأقل. الصويا والجوز والألياف ممكن تأثر على الدوا، فاسألي دكتورك عن توقيتها.</p></div><p class="hsrc">المصادر: MedlinePlus (الليفوثيروكسين) · Mayo Clinic (خمول الغدة) · CDC (نزول الوزن)</p></div><div class="hnote hwarn"><b>🩺 امتى تروحي لطبيب</b><p>لو عندك حالة صحية أو بتاخدي أدوية (خصوصًا الإنسولين أو أدوية السكر أو الغدة)، راجعي طبيبك قبل ما تغيري كميات الأكل.</p></div>
+    <p class="hlead">نماذج يوم كامل بقت جوه قسم الأعضاء</p>
+<div class="hintro"><b>المادة الكاملة انتقلت للمشتركات</b><p>نماذج الأكل لحالتك — السمنة أو النحافة — بقت جوه قسم الأعضاء، مع خطة د. أمنية اللي بتتظبط على وزنك وتحاليلك. الدخول بكودك بعد الاشتراك.</p></div>
+<a class="msub-btn" href="./members.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:12px">ادخلي بكودك على متابعتك</a>
     <p class="cav">الكلام هنا للتوعية والدعم بس، ومش تشخيص ولا بديل عن دكتورك أو خطتك العلاجية.</p>
-<div class="acc"><details><summary>أنهي نموذج أختار؟</summary><p>نموذج نزول الوزن لو هدفك نزول تدريجي، ونموذج التكيس لو عندك تكيس وطبيبك نصحك بالنزول، ونموذج مقاومة الأنسولين لو تحاليلك باينة كده، ونموذج الغدة لو عندك خمول. أي حالة تانية، ابدأي بالنموذج الأول.</p></details><details><summary>لازم أزن الأكل؟</summary><p>لأ. التطبيق بيقيس الطبق: نص خضار وفاكهة، ربع حبوب كاملة، ربع بروتين — من غير ميزان.</p></details><details><summary>ينفع مع الدوا؟</summary><p>الأكل جزء من العلاج ومش بديل عن الدوا. لو بتاخدي إنسولين أو أدوية سكر، متغيريش الكميات من غير طبيبك.</p></details></div>
     </section>
 
   <section class="hsec" id="track"><button class="cardx cardx-in" data-dismiss aria-label="إخفاء">✕</button>
@@ -877,62 +848,7 @@ document.addEventListener("click", function(e){
 });
 </script>
 
-<script>
-(function(){
-  var WK="nova_weights_v1", HK="nova_habits_v1", WA="https://wa.me/201008615980?text=";
-  function $(i){return document.getElementById(i)}
-  var shown=false;
-  function paint(){
-    $("mbody").hidden=!shown;
-    $("mpeek").hidden=shown;
-    $("mpeekBtn").hidden=shown;
-    if(shown){ drawW(); drawH(); }
-  }
-  $("mpeekBtn").addEventListener("click",function(){ shown=true; paint(); });
-  $("mlockBtn").addEventListener("click",function(){ shown=false; paint(); window.scrollTo(0,$("members").getBoundingClientRect().top+window.scrollY-70); });
-  function weights(){try{return JSON.parse(localStorage.getItem(WK)||"[]")}catch(e){return[]}}
-  function drawW(){
-    var w=weights(), l=$("wList"); l.innerHTML="";
-    w.slice(-6).reverse().forEach(function(e){
-      var li=document.createElement("li");
-      var d=new Date(e.t); var ds=d.getDate()+"/"+(d.getMonth()+1);
-      li.innerHTML="<span>"+ds+"</span><b>"+e.kg+" كجم</b>"; l.appendChild(li);
-    });
-    var diff=$("wDiff");
-    if(w.length>1){ var d=w[w.length-1].kg-w[0].kg; diff.textContent=(d<0?"نزلتي ":"زدتي ")+Math.abs(Math.round(d*10)/10)+" كجم من أول تسجيل"; }
-    else diff.textContent="";
-  }
-  $("wAdd").addEventListener("click",function(){
-    var v=parseFloat(($("wVal").value||"").replace(",","."));
-    if(!v||v<20||v>400){$("wVal").value="";return}
-    var w=weights(); w.push({t:Date.now(),kg:Math.round(v*10)/10});
-    try{localStorage.setItem(WK,JSON.stringify(w))}catch(e){}
-    $("wVal").value=""; drawW();
-  });
-  function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
-  function drawH(){ var all={}; try{all=JSON.parse(localStorage.getItem(HK)||"{}")}catch(e){}
-    var t=all[today()]||{};
-    [].forEach.call(document.querySelectorAll("#hab input"),function(c){ c.checked=!!t[c.getAttribute("data-h")]; });
-  }
-  document.addEventListener("change",function(e){
-    var c=e.target; if(!c||!c.getAttribute||!c.getAttribute("data-h"))return;
-    var all={}; try{all=JSON.parse(localStorage.getItem(HK)||"{}")}catch(e){}
-    var t=all[today()]||{}; t[c.getAttribute("data-h")]=c.checked; all[today()]=t;
-    try{localStorage.setItem(HK,JSON.stringify(all))}catch(e){}
-  });
-  $("msend").addEventListener("click",function(){
-    var w=weights(); var last=w.length?w[w.length-1].kg:"";
-    var all={}; try{all=JSON.parse(localStorage.getItem(HK)||"{}")}catch(e){}
-    var t=all[today()]||{};
-    var txt="متابعة الأسبوع\n";
-    if(last) txt+="وزني الحالي: "+last+" كجم\n";
-    if(w.length>1) txt+="عدد التسجيلات: "+w.length+"\n";
-    txt+="النهاردة: "+(t.water?"مية ✓ ":"مية ✗ ")+(t.walk?"مشي ✓ ":"مشي ✗ ")+(t.meal?"أكل ✓ ":"أكل ✗ ")+(t.sleep?"نوم ✓":"نوم ✗");
-    window.open(WA+encodeURIComponent(txt),"_blank");
-  });
-  paint();
-})();
-</script>
+<!-- members preview script removed: the real members area is members.html -->
 
 <script>
 (function(){
