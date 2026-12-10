@@ -547,6 +547,8 @@ html[data-theme="night"] .hnote.hwarn{background:#3a2f18;border-color:#6b5426}
           (p.joined_at ? '<span class="pill">بدأنا ' + esc(fmt(p.joined_at)) + '</span>' : '') + '</div></div>' +
         ringSVG(left > 0 ? left : 0) +
       '</div></section>';
+    out += '<div class="card" style="border-color:var(--gold,#d8a94b)"><h3>متابعة النهاردة</h3><p>علّمي على التزامك، وسجلي قياساتك وملاحظاتك، وابعتيها لد. أمنية.</p>' +
+      '<button class="cta" style="margin-top:9px" data-act="go:followup">افتحي متابعة النهاردة</button></div>';
     out += dayCard() + streakCard();
     if (S.err) out += '<div class="alert">' + esc(S.err) + '</div>';
     if (tip) out += '<div class="tip"><span class="tip-label">نصيحة النهاردة</span><p>' + esc(tip) + '</p></div>';
@@ -716,6 +718,103 @@ html[data-theme="night"] .hnote.hwarn{background:#3a2f18;border-color:#6b5426}
     return out + '<p class="foot">المحتوى ده إرشادي، والخطة النهائية بتتظبط على حالتك وتحاليلك مع د. أمنية.</p>';
   }
 
+  /* ---------- daily follow-up ---------- */
+  var FU_ITEMS = [
+    { k: 'b', t: 'الفطار', meal: 'فطار' }, { k: 'l', t: 'الغدا', meal: 'غدا' }, { k: 'd', t: 'العشا', meal: 'عشا' },
+    { k: 'ex', t: 'التمرين' }, { k: 'wk', t: 'المشي' }
+  ];
+  function fuUid() { return (S.session && (S.session.uid || S.session.un)) || 'x'; }
+  function fuAll() { try { return JSON.parse(localStorage.getItem('nova.member.fu.v1.' + fuUid()) || '{}') || {}; } catch (e) { return {}; } }
+  function fuWrite(o) { try { localStorage.setItem('nova.member.fu.v1.' + fuUid(), JSON.stringify(o)); return true; } catch (e) { return false; } }
+  function fuToday() { return (S.day && S.day.today) || new Date().toISOString().slice(0, 10); }
+  function fuMealIdx(it) {
+    var ms = (S.day && S.day.day && S.day.day.meals) || [];
+    for (var i = 0; i < ms.length; i++) if (String(ms[i].s).trim() === it.meal) return i;
+    return -1;
+  }
+  function fuOn(it) {
+    if (it.meal) { var i = fuMealIdx(it); if (i >= 0) return ((S.streak && S.streak.ticks) || []).indexOf(i) >= 0; }
+    return !!(S.fu && S.fu.t && S.fu.t[it.k]);
+  }
+  function fuInit() {
+    var saved = fuAll()[fuToday()] || {};
+    S.fu = { t: saved.t || {}, notes: saved.notes || '', waist: saved.waist || '', wt: saved.wt || '', msg: '' };
+  }
+  function fuPrev() {
+    var all = fuAll(), today = fuToday(), best = null;
+    Object.keys(all).sort().forEach(function (d) { if (d < today) best = all[d]; });
+    return best;
+  }
+  function fuDelta(cur, prev) {
+    var a = Number(western(cur || '').replace(',', '.')), b = Number(western(prev || '').replace(',', '.'));
+    if (!cur || !prev || isNaN(a) || isNaN(b)) return '';
+    var d = Math.round((a - b) * 10) / 10;
+    return d === 0 ? 'بدون تغيير' : (d > 0 ? '+' : '') + d;
+  }
+  function fuText() {
+    var f = S.fu, p = fuPrev() || {}, name = (S.plan && S.plan.name) || '';
+    var l = ['متابعة يومية — ' + name, 'التاريخ: ' + fuToday(), ''];
+    FU_ITEMS.forEach(function (it) { l.push(it.t + ': ' + (fuOn(it) ? 'التزمت ✅' : 'لا ❌')); });
+    if (f.waist) { var dw = fuDelta(f.waist, p.waist); l.push('', 'الخصر: ' + western(f.waist) + ' سم' + (dw ? ' (التغيير: ' + dw + ')' : '')); }
+    if (f.wt) { var dk = fuDelta(f.wt, p.wt); l.push((f.waist ? '' : '') + 'الوزن: ' + western(f.wt) + ' كجم' + (dk ? ' (التغيير: ' + dk + ')' : '')); }
+    if (f.notes) l.push('', 'ملاحظاتي: ' + f.notes);
+    return l.join('\n');
+  }
+  function fuReadInputs() {
+    if (!S.fu) return;
+    if ($('fu-notes')) S.fu.notes = $('fu-notes').value;
+    if ($('fu-waist')) S.fu.waist = $('fu-waist').value;
+    if ($('fu-wt')) S.fu.wt = $('fu-wt').value;
+  }
+  function fuSaveLocal() {
+    fuReadInputs();
+    var all = fuAll(), t = {};
+    FU_ITEMS.forEach(function (it) { t[it.k] = fuOn(it); });
+    all[fuToday()] = { t: t, notes: S.fu.notes, waist: S.fu.waist, wt: S.fu.wt, at: new Date().toISOString() };
+    var ok = fuWrite(all);
+    S.fu.msg = ok ? 'اتحفظت متابعة النهاردة، تقدري ترجعي لها في أي وقت.' : 'مقدرتش أحفظ على الموبايل ده. جرّبي ابعتي النتايج لد. أمنية.';
+    render();
+  }
+  function viewFollowup() {
+    if (!S.fu) fuInit();
+    var f = S.fu, p = fuPrev() || {};
+    var out = back('رجوع', 'go:home') +
+      '<section class="hero"><span class="badge">متابعة النهاردة</span><h1>' + esc((S.plan && S.plan.name) || '') + '، عاملة إيه النهاردة؟</h1>' +
+      '<div class="meta"><span class="pill">' + esc(weekdayAr(fuToday())) + ' ' + esc(fmt(fuToday())) + '</span></div></section>' +
+      '<div class="card"><h3>التزامك النهاردة</h3><p>علّمي على اللي عملتيه.</p><div class="meals" style="margin-top:8px">';
+    FU_ITEMS.forEach(function (it) {
+      var on = fuOn(it), lock = it.meal && fuMealIdx(it) >= 0 && S.streak && S.streak.today_done;
+      out += '<div class="mealrow' + (on ? ' on' : '') + '"><button class="tick' + (on ? ' on' : '') + '" data-act="futick" data-val="' + it.k + '"' + (lock ? ' disabled' : '') + ' aria-label="' + esc(it.t) + '">' +
+        (on ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
+        '</button><span class="meal-t"><b>' + esc(it.t) + '</b></span></div>';
+    });
+    out += '</div></div>' +
+      '<div class="card"><h3>قياساتك</h3><p>اكتبي اللي اتغير عن آخر مرة سجلتي فيها.</p>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">' +
+        '<label class="field"><span class="lbl">الخصر (سم)</span><input id="fu-waist" class="input" dir="ltr" inputmode="decimal" placeholder="90" value="' + esc(f.waist) + '"></label>' +
+        '<label class="field"><span class="lbl">الوزن (كجم)</span><input id="fu-wt" class="input" dir="ltr" inputmode="decimal" placeholder="75" value="' + esc(f.wt) + '"></label></div>';
+    var dw = fuDelta(f.waist, p.waist), dk = fuDelta(f.wt, p.wt);
+    if (dw || dk) out += '<p>عن آخر متابعة: ' + (dw ? 'الخصر ' + esc(dw) + ' سم' : '') + (dw && dk ? ' · ' : '') + (dk ? 'الوزن ' + esc(dk) + ' كجم' : '') + '</p>';
+    else if (p.waist || p.wt) out += '<p>آخر متابعة: ' + (p.waist ? 'خصر ' + esc(p.waist) + ' سم ' : '') + (p.wt ? 'وزن ' + esc(p.wt) + ' كجم' : '') + '</p>';
+    out += '</div>' +
+      '<div class="card"><h3>ملاحظاتك</h3><label class="field"><textarea id="fu-notes" class="input" style="height:96px;padding:10px;line-height:1.7" placeholder="أي حاجة حابة د. أمنية تعرفها: تعب، جوع، أكل خارج، نوم...">' + esc(f.notes) + '</textarea></label>' +
+      '<button class="cta sm wa" style="display:flex;align-items:center;justify-content:center;gap:7px" data-act="funotes">' + ICO.wa + 'ابعتي الملاحظات على واتساب</button></div>';
+    if (f.msg) out += '<div class="alert" style="background:var(--pale);color:var(--ink)">' + esc(f.msg) + '</div>';
+    out += '<button class="cta wa" style="display:flex;align-items:center;justify-content:center;gap:7px" data-act="fusend">' + ICO.wa + 'ابعتي النتايج لد. أمنية</button>' +
+      '<button class="cta ghost" style="margin-top:8px" data-act="fusave">احفظي لوقت تاني</button>';
+    var all = fuAll(), days = Object.keys(all).sort().reverse().slice(0, 7);
+    if (days.length) {
+      out += '<div class="sechead" style="margin-top:14px"><h2>متابعاتي المحفوظة</h2><span>SAVED</span></div>';
+      days.forEach(function (d) {
+        var e = all[d], n = 0; FU_ITEMS.forEach(function (it) { if (e.t && e.t[it.k]) n++; });
+        out += '<div class="card"><b>' + esc(weekdayAr(d)) + ' ' + esc(fmt(d)) + '</b><p>التزام ' + n + ' من ' + FU_ITEMS.length +
+          (e.waist ? ' · خصر ' + esc(e.waist) : '') + (e.wt ? ' · وزن ' + esc(e.wt) : '') + (e.notes ? '<br>' + esc(e.notes) : '') + '</p></div>';
+      });
+      out += '<p class="foot">المتابعات المحفوظة بتتخزن على الموبايل ده بس.</p>';
+    }
+    return out;
+  }
+
   function render() {
     var el = $('app');
     if (!el) return;
@@ -731,6 +830,7 @@ html[data-theme="night"] .hnote.hwarn{background:#3a2f18;border-color:#6b5426}
     else if (v === 'day') el.innerHTML = viewDay();
     else if (v === 'section') el.innerHTML = viewSection();
     else if (v === 'system') el.innerHTML = viewSystem();
+    else if (v === 'followup') el.innerHTML = viewFollowup();
     else el.innerHTML = viewHome();
   }
 
@@ -884,6 +984,20 @@ html[data-theme="night"] .hnote.hwarn{background:#3a2f18;border-color:#6b5426}
     if (act === 'go:past') { go('past'); return; }
     if (act === 'go:material') { go('material'); return; }
     if (act === 'go:case') { go('case'); return; }
+    if (act === 'go:followup') { fuInit(); go('followup'); return; }
+    if (act === 'futick') {
+      fuReadInputs();
+      var it = FU_ITEMS.filter(function (x) { return x.k === val; })[0], mi = it && it.meal ? fuMealIdx(it) : -1;
+      if (mi >= 0) { toggleTick(mi); return; }
+      S.fu.t[val] = !S.fu.t[val]; render(); return;
+    }
+    if (act === 'fusave') { fuSaveLocal(); return; }
+    if (act === 'fusend') { fuReadInputs(); window.open(wa(fuText()), '_blank'); return; }
+    if (act === 'funotes') {
+      fuReadInputs();
+      if (!S.fu.notes.trim()) { S.fu.msg = 'اكتبي ملاحظاتك الأول.'; render(); return; }
+      window.open(wa('ملاحظات من ' + ((S.plan && S.plan.name) || '') + ' — ' + fuToday() + '\n' + S.fu.notes), '_blank'); return;
+    }
     if (act === 'case') { setCase(val); return; }
     if (act === 'enter') { doEnter(); return; }
     if (act === 'login') { doLogin(); return; }
