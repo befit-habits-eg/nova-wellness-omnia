@@ -854,7 +854,7 @@ body{font-weight:600}
     return out;
   }
 
-  function render() {
+  function renderInner() {
     var el = $('app');
     if (!el) return;
     if (S.busy && S.view === 'loading') { el.innerHTML = '<div class="spinner"></div>'; return; }
@@ -872,6 +872,39 @@ body{font-weight:600}
     else if (v === 'followup') el.innerHTML = viewFollowup();
     else el.innerHTML = viewHome();
   }
+
+  /* in-app back button */
+  var H = { key: '', ready: false, popping: false };
+  function hState() { return { nv: 1, view: S.view, sec: S.sec, sys: S.sys, viewDay: S.viewDay, vArea: S.vArea }; }
+  function hKey() { return [S.view, S.sec, S.sys, S.viewDay].join('|'); }
+  var PUBLIC_VIEWS = { gate: 1, login: 1, expired: 1 };
+  function render() {
+    renderInner();
+    try {
+      if (S.view === 'loading') return;
+      var k = hKey();
+      if (!H.ready) {
+        H.ready = true; H.key = k;
+        history.replaceState({ nv: 1, base: 1 }, '');
+        history.pushState(hState(), '');
+        return;
+      }
+      if (H.popping) { H.popping = false; H.key = k; return; }
+      if (k !== H.key) { H.key = k; history.pushState(hState(), ''); }
+    } catch (e) {}
+  }
+  window.addEventListener('popstate', function (ev) {
+    var st = ev.state;
+    if (!st || !st.nv) return;
+    if (st.base) { try { history.pushState(hState(), ''); } catch (e) {} return; }
+    var needs = !PUBLIC_VIEWS[st.view];
+    H.popping = true;
+    if (needs && !(S.session && S.plan)) { S.view = 'gate'; }
+    else { S.view = st.view; S.sec = st.sec; S.sys = st.sys; S.viewDay = st.viewDay; S.vArea = st.vArea || ''; S.vId = ''; }
+    S.err = ''; S.busy = false;
+    renderInner(); H.key = hKey(); H.popping = false;
+    window.scrollTo(0, 0);
+  });
 
   function setBusy(on) { S.busy = on; render(); }
   function go(v) { S.view = v; S.err = ''; S.busy = false; render(); window.scrollTo(0, 0); }
