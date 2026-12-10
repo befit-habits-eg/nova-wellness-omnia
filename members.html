@@ -154,6 +154,30 @@ html[data-theme="night"] .chip.bad{background:#3a1d22;border-color:#6b2f38;color
 .acc-line b{font-family:monospace;direction:ltr;color:var(--deep);font-size:13px}
 .spinner{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--deep);border-radius:50%;margin:26px auto;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+.hplan{margin-top:12px;border:1.5px solid var(--line);border-radius:16px;padding:11px 12px;background:var(--card)}
+.hplan h3{margin:7px 0 0;font-size:14.5px;color:var(--ink)}
+.hchip{display:inline-block;font-size:10.5px;font-weight:800;background:var(--pale);border:1px solid var(--line);color:var(--deep);padding:3px 9px;border-radius:99px}
+.hplan-sub{margin:4px 0 0;font-size:11.5px;color:var(--mut);line-height:1.8}
+.hmeals{display:grid;gap:6px;margin-top:9px}
+.hmeal{background:var(--pale);border-radius:11px;padding:7px 10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.hmeal b{font-size:11.5px;color:var(--deep);flex:0 0 auto;min-width:52px}
+.hmeal span{font-size:12px;color:var(--mut);line-height:1.8}
+.htwo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.htwo b{font-size:11.5px;color:var(--deep)}
+.hlist{margin:4px 0 0;padding-inline-start:16px;font-size:11.5px;color:var(--mut);line-height:1.8}
+.hsrc{margin:9px 0 0;font-size:10.5px;color:var(--mut)}
+.hnote{margin-top:10px;border-radius:12px;padding:9px 11px;font-size:11.8px;line-height:1.85;background:var(--pale)}
+.hnote b{display:block;font-size:11.5px;color:var(--deep);margin-bottom:3px}
+.hnote p{margin:0;font-size:11.8px;color:var(--mut)}
+.hnote.hwarn{background:#fff6e5;border:1px solid #f2d59b}
+.hnote.hwarn b{color:#8a5a00}
+html[data-theme="night"] .hnote.hwarn{background:#3a2f18;border-color:#6b5426}
+.case-grid{display:grid;gap:10px;margin-bottom:11px}
+.case-card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:right;font-family:inherit;cursor:pointer;box-shadow:var(--shadow);display:flex;gap:11px;align-items:flex-start;width:100%}
+.case-card.on{border-color:var(--deep)}
+.case-ico{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--pale);color:var(--deep)}
+.case-card b{display:block;font-size:15px;color:var(--ink);margin-bottom:3px}
+.case-card span{font-size:12px;color:var(--mut);line-height:1.8}
 </style>
 </head>
 <body>
@@ -167,6 +191,9 @@ html[data-theme="night"] .chip.bad{background:#3a1d22;border-color:#6b2f38;color
       <button class="sw sw-night" data-theme="night" aria-label="ليلي"></button>
     </div>
   </header>
+<template id="tpl-obesity"><div class="hplan"><span class="hchip hplan-chip">نموذج يوم · نزول الوزن</span><h3>نزول وزن صحي ومستدام</h3><p class="hplan-sub">تدريجي وثابت أفضل من الحميات القاسية.</p><div class="hmeals"><div class="hmeal"><b>فطار</b><span>فول مدمس بزيت زيتون قليل مع سلطة، وبيضة مسلوقة</span></div><div class="hmeal"><b>غداء</b><span>فراخ أو سمك مشوي، خضار مطبوخ وسلطة، ورز أسمر</span></div><div class="hmeal"><b>عشا</b><span>زبادي سادة مع خيار، ونص رغيف بلدي</span></div><div class="hmeal"><b>سناك اختياري</b><span>ثمرة فاكهة، أو جزرة وخيار</span></div></div><div class="htwo"><div><b>اختاري</b><ul class="hlist"><li>خضار، فاكهة، بقوليات، سمك، فراخ، حبوب كاملة</li></ul></div><div><b>قللي</b><ul class="hlist"><li>مشروبات محلاة وحلويات ومقليات وأكل سريع</li></ul></div></div><div class="hnote hcalm"><b>مهم</b><p>الطبق: نص خضار وفاكهة، ربع حبوب كاملة، ربع بروتين صحي، مع زيوت نباتية صحية بكمية معتدلة (Harvard). لو عندك حالة صحية أو بتاخدي أدوية، استشيري طبيبك.</p></div><p class="hsrc">المصادر: CDC · Harvard Healthy Eating Plate (نزول الوزن)</p></div><div class="hplan"><span class="hchip hplan-chip">نموذج يوم · تكيس المبايض (لمن تحتاج نزول وزن)</span><h3>نزول الوزن مع تكيس المبايض</h3><p class="hplan-sub">لمن عندها زيادة وزن وطبيبها نصحها بنزوله. مش كل مريضة محتاجة ده.</p><div class="hmeals"><div class="hmeal"><b>فطار</b><span>عجة بيضتين بالخضار، ونص رغيف خبز أسمر</span></div><div class="hmeal"><b>غداء</b><span>سمك أو فراخ مشوي، سلطة كبيرة، وحمص أو عدس مطبوخ</span></div><div class="hmeal"><b>عشا</b><span>شوربة خضار وعدس، وزبادي سادة</span></div><div class="hmeal"><b>سناك اختياري</b><span>ثمرة فاكهة، أو لوز بكمية صغيرة</span></div></div><div class="htwo"><div><b>ركزي عليه</b><ul class="hlist"><li>خضار وفاكهة، بقوليات، حبوب كاملة، سمك، بروتين خفيف</li></ul></div><div><b>قللي منه</b><ul class="hlist"><li>سكريات مضافة ومشروبات محلاة ومصنّعات</li></ul></div></div><div class="hnote hvit"><b>مهم</b><p>الإرشاد الدولي بيقول إن أكتر أكل متوازن ممكن يناسب لتقليل السعرات ونزول الوزن، وإن نمط الحياة الصحي مطلوب لكل مريضات التكيس. نزول ٥٪ من الوزن ممكن يقلل مقاومة الأنسولين والتستوستيرون.</p></div><p class="hsrc">المصادر: NICE · الإرشاد الدولي لتكيس المبايض 2023 · CKS (تكيس المبايض)</p></div><div class="hplan"><span class="hchip hplan-chip">نموذج يوم · مقاومة الأنسولين</span><h3>نزول الوزن مع مقاومة الأنسولين</h3><p class="hplan-sub">أكل غني بالألياف بيقلل ارتفاع السكر، وفقدان ٥٪ من الوزن بيفيد.</p><div class="hmeals"><div class="hmeal"><b>فطار</b><span>شوفان مطبوخ مع زبادي سادة، وتوت أو تفاحة صغيرة</span></div><div class="hmeal"><b>غداء</b><span>سمك أو فراخ مشوي، سلطة وخضار غير نشوي (نص الطبق)، وعدس أو رز أسمر</span></div><div class="hmeal"><b>عشا</b><span>بيض أو فراخ مشوي مع خضار، ونص رغيف خبز أسمر</span></div><div class="hmeal"><b>سناك اختياري</b><span>تفاحة أو كمثرى، أو لوز وخيار</span></div></div><div class="htwo"><div><b>ركزي عليه</b><ul class="hlist"><li>حبوب كاملة، سمك، بروتين خفيف، خضار غير نشوي، فاكهة مناسبة</li></ul></div><div><b>قللي منه</b><ul class="hlist"><li>خبز أبيض ورز أبيض ومكرونة، مشروبات محلاة، حلويات، مصنّعات ودهون مشبعة</li></ul></div></div><div class="hnote hvit"><b>مهم</b><p>لو بتستخدمي الإنسولين أو أدوية ممكن تسبب هبوط في السكر، راجعي طبيبك قبل تغيير الكميات.</p></div><p class="hsrc">المصادر: CDC · Harvard Healthy Eating Plate · Cleveland Clinic (مقاومة الأنسولين)</p></div><div class="hplan"><span class="hchip hplan-chip">نموذج يوم · خمول الغدة الدرقية</span><h3>نزول الوزن مع خمول الغدة الدرقية</h3><p class="hplan-sub">مفيش حمية بتعالج الخمول. العلاج بالدوا، والأكل المتوازن بيساعد على نزول الوزن.</p><div class="hmeals"><div class="hmeal"><b>فطار</b><span>بيضتين مسلوقتين مع خيار وطماطم، ونص رغيف بلدي</span></div><div class="hmeal"><b>غداء</b><span>صدر فراخ مشوي أو سمك، سلطة وخضار مطبوخ، وعدس أو رز أسمر</span></div><div class="hmeal"><b>عشا</b><span>زبادي سادة مع خيار وجرجير، وثمرة فاكهة</span></div><div class="hmeal"><b>سناك اختياري</b><span>تفاحة أو كمثرى، أو لوز بكمية صغيرة</span></div></div><div class="htwo"><div><b>الأساس</b><ul class="hlist"><li>خضار، فاكهة، بقوليات، سمك وفراخ، حبوب كاملة</li></ul></div><div><b>خففي</b><ul class="hlist"><li>مكملات «تنشيط الغدة» من غير طبيب، والسكريات والمصنّعات</li></ul></div></div><div class="hnote hcalm"><b>مهم</b><p>الليفوثيروكسين غالبًا بيتاخد على معدة فاضية قبل الفطار بـ٣٠–٦٠ دقيقة. أقراص الكالسيوم والحديد باعدي بينها وبين الدوا ٤ ساعات على الأقل. الصويا والجوز والألياف ممكن تأثر على الدوا، فاسألي دكتورك عن توقيتها.</p></div><p class="hsrc">المصادر: MedlinePlus (الليفوثيروكسين) · Mayo Clinic (خمول الغدة) · CDC (نزول الوزن)</p></div><div class="hnote hwarn"><b>🩺 امتى تروحي لطبيب</b><p>لو عندك حالة صحية أو بتاخدي أدوية (خصوصًا الإنسولين أو أدوية السكر أو الغدة)، راجعي طبيبك قبل ما تغيري كميات الأكل.</p></div></template>
+<template id="tpl-thinness"><div class="hplan"><span class="hchip hplan-chip">نموذج يوم · زيادة الوزن الصحية</span><h3>زيادة وزن تدريجية بأكل مغذي</h3><p class="hplan-sub">الهدف زيادة وزن وعضل صحي، مش سكريات ودهون فاضية.</p><div class="hmeals"><div class="hmeal"><b>فطار</b><span>بيضتين + نص رغيف بلدي + ملعقة طحينة أو ربع أفوكادو + كوب لبن كامل الدسم</span></div><div class="hmeal"><b>سناك الصبح</b><span>٧ حبات لوز أو عين جمل + ٣ حبات تمر</span></div><div class="hmeal"><b>غدا</b><span>٤–٥ ملاعق رز أو مكرونة + ١٥٠ جم فراخ أو لحمة + خضار بزيت زيتون + سلطة</span></div><div class="hmeal"><b>سناك العصر</b><span>زبادي كامل الدسم + ملعقة عسل + مكسرات</span></div><div class="hmeal"><b>عشا</b><span>شوربة عدس + نص رغيف بلدي، أو جبنة وزيتون وخيار وخبز</span></div></div><div class="htwo"><div><b>تركزي على</b><ul class="hlist"><li>بروتين في كل وجبة</li><li>أكل غني بالطاقة: مكسرات، طحينة، أفوكادو، زيوت، تمر</li><li>٣ وجبات + ٢ سناك، وتمارين مقاومة مرتين لثلاثة في الأسبوع</li></ul></div><div><b>خففي</b><ul class="hlist"><li>مشروبات غازية وحلويات قبل الأكل — بتسد الشهية</li><li>السهر وقلة النوم</li></ul></div></div><div class="hnote hwarn"><b>🩺 قبل أي خطة زيادة وزن</b><p>لو النحافة معاها فقدان وزن غير مبرر، أو تعب، أو تغيرات في الشعر والأظافر، لازم تحاليل الأول (غدة، حديد، سكري) ومتابعة مع طبيب.</p></div><p class="hsrc">المصادر: NHS — Healthy ways to gain weight · CDC (الأكل المتوازن)</p></div>
+</template>
   <main id="app" role="main"></main>
 </div>
 <script>
@@ -184,7 +211,7 @@ html[data-theme="night"] .chip.bad{background:#3a1d22;border-color:#6b2f38;color
     view: 'gate', err: '', busy: false,
     name: '', code: '', un: '', pin: '',
     plan: null, day: null, streak: null, hist: null,
-    sec: '', sys: '', viewDay: null
+    sec: '', sys: '', viewDay: null, case: ''
   };
 
   function $(id) { return document.getElementById(id); }
@@ -373,6 +400,46 @@ html[data-theme="night"] .chip.bad{background:#3a1d22;border-color:#6b2f38;color
       '<button class="link-btn" data-act="logout" style="width:100%">خروج من الحساب</button>';
   }
 
+  function caseName() { return S.case === 'thinness' ? 'النحافة' : 'السمنة'; }
+
+  function viewCase() {
+    var nm = (S.plan && S.plan.name) || '';
+    return '<section class="hero"><span class="badge">قسم الأعضاء</span>' +
+        '<h1>حالتك إيه' + (nm ? ' يا ' + esc(nm) : '') + '؟</h1>' +
+        '<p>اختاري حالتك مرة واحدة، والقسم هيفتح لك المادة اللي تناسبها. تقدري تغيريها في أي وقت.</p></section>' +
+      '<div class="case-grid">' +
+        '<button class="case-card' + (S.case === 'obesity' ? ' on' : '') + '" data-act="case" data-val="obesity">' +
+          '<span class="case-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20V5M12 20l-5-5M12 20l5-5"/></svg></span>' +
+          '<span><b>السمنة</b><span>عندي زيادة في الوزن، وعايزة خطة نزول صحية ومستدامة.</span></span></button>' +
+        '<button class="case-card' + (S.case === 'thinness' ? ' on' : '') + '" data-act="case" data-val="thinness">' +
+          '<span class="case-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v15M12 4l-5 5M12 4l5 5"/></svg></span>' +
+          '<span><b>النحافة</b><span>وزني قليل، وعايزة أزيد وزن وعضل بشكل صحي.</span></span></button>' +
+      '</div>' +
+      '<p class="foot">اختيارك ده بيحدد المادة اللي تشوفيها، ومش بديل عن تقييم د. أمنية لحالتك.</p>';
+  }
+
+  function viewMaterial() {
+    var id = S.case === 'thinness' ? 'tpl-thinness' : 'tpl-obesity';
+    var t = document.getElementById(id);
+    var inner = t ? t.innerHTML : '';
+    var p = S.plan || {};
+    var systems = p.systems || [];
+    var out = back('رجوع لمتابعتي', 'go:home') +
+      '<section class="hero"><span class="badge">مادة حالتك</span><h1>' + esc(caseName()) + '</h1>' +
+      '<p>نماذج يوم كامل وقواعد الأكل لحالتك. الخطوة اللي بعدها إن د. أمنية تظبط خطتك على تقييمها.</p></section>' + inner;
+    if (systems.length) {
+      out += '<div class="sechead"><h2>أنظمتك من د. أمنية</h2><span>DIET PLANS</span></div>';
+      for (var i = 0; i < systems.length; i++) {
+        out += '<button class="row" data-act="sys" data-val="' + esc(systems[i].id) + '">' +
+          '<span class="row-t"><b>' + esc(systems[i].name) + '</b><span>' + esc(systems[i].tag) + '</span></span>' +
+          '<span class="row-go">اقرأي</span></button>';
+      }
+    }
+    out += '<button class="cta ghost" style="margin-top:10px" data-act="go:case">تغيير حالتي</button>' +
+      '<p class="foot">المحتوى ده إرشادي للتوعية، والخطة النهائية بتتظبط على حالتك وتحاليلك مع د. أمنية.</p>';
+    return out;
+  }
+
   function ringSVG(left) {
     var total = 30, pct = Math.max(0, Math.min(1, left / total)), r = 31, c = 2 * Math.PI * r;
     return '<div style="flex:0 0 auto;width:74px;height:74px">' +
@@ -494,6 +561,10 @@ html[data-theme="night"] .chip.bad{background:#3a1d22;border-color:#6b2f38;color
       }
       out += '</div>';
     }
+    out += '<div class="card"><h3>مادة حالة ' + esc(caseName()) + '</h3>' +
+      '<p>نماذج يوم كامل وقواعد الأكل لحالتك، جوه القسم.</p>' +
+      '<button class="cta sm" style="margin-top:9px" data-act="go:material">افتحي المادة</button>' +
+      '<button class="link-btn" style="width:100%" data-act="go:case">تغيير حالتي</button></div>';
     var systems = p.systems || [];
     out += '<div class="sechead"><h2>الأنظمة الغذائية</h2><span>DIET PLANS</span></div>';
     if (systems.length) {
@@ -653,6 +724,8 @@ html[data-theme="night"] .chip.bad{background:#3a1d22;border-color:#6b2f38;color
     if (v === 'gate') el.innerHTML = viewGate();
     else if (v === 'login') el.innerHTML = viewLogin();
     else if (v === 'expired') el.innerHTML = viewExpired();
+    else if (v === 'case') el.innerHTML = viewCase();
+    else if (v === 'material') el.innerHTML = viewMaterial();
     else if (v === 'plan') el.innerHTML = viewPlan();
     else if (v === 'past') el.innerHTML = viewPast();
     else if (v === 'day') el.innerHTML = viewDay();
@@ -686,7 +759,7 @@ html[data-theme="night"] .chip.bad{background:#3a1d22;border-color:#6b2f38;color
     saveSession(sess);
     return loadAll(sess).then(function () {
       S.busy = false;
-      if (S.view !== 'expired') S.view = 'home';
+      if (S.view !== 'expired') S.view = S.case ? 'home' : 'case';
       render();
       window.scrollTo(0, 0);
     });
@@ -786,6 +859,12 @@ html[data-theme="night"] .chip.bad{background:#3a1d22;border-color:#6b2f38;color
       .catch(function (e) { S.busy = false; S.err = arabicError(e && e.message); render(); });
   }
 
+  function setCase(v) {
+    S.case = v === 'thinness' ? 'thinness' : 'obesity';
+    try { localStorage.setItem('nova.member.case.v1', S.case); } catch (e) {}
+    go('home');
+  }
+
   function logout() {
     clearSession();
     S.session = null; S.plan = null; S.day = null; S.streak = null; S.hist = null;
@@ -803,6 +882,9 @@ html[data-theme="night"] .chip.bad{background:#3a1d22;border-color:#6b2f38;color
     if (act === 'go:home') { go('home'); return; }
     if (act === 'go:plan') { go('plan'); return; }
     if (act === 'go:past') { go('past'); return; }
+    if (act === 'go:material') { go('material'); return; }
+    if (act === 'go:case') { go('case'); return; }
+    if (act === 'case') { setCase(val); return; }
     if (act === 'enter') { doEnter(); return; }
     if (act === 'login') { doLogin(); return; }
     if (act === 'tick') { toggleTick(Number(val)); return; }
@@ -830,13 +912,14 @@ html[data-theme="night"] .chip.bad{background:#3a1d22;border-color:#6b2f38;color
 
   /* ---------- boot ---------- */
   applyTheme(readTheme());
+  try { var sc = localStorage.getItem('nova.member.case.v1'); if (sc === 'thinness' || sc === 'obesity') S.case = sc; } catch (e) {}
   var sess = readSession();
   if (sess) {
     S.session = sess; S.un = sess.un || ''; S.pin = sess.pin || '';
     S.view = 'loading'; S.busy = true; render();
     loadAll(sess).then(function () {
       S.busy = false;
-      if (S.view !== 'expired') S.view = 'home';
+      if (S.view !== 'expired') S.view = S.case ? 'home' : 'case';
       render();
     }).catch(function (e) {
       var msg = String((e && e.message) || '').toLowerCase();
