@@ -180,6 +180,10 @@ html[data-theme="night"] .hnote.hwarn{background:#3a2f18;border-color:#6b5426}
 .case-card span{font-size:12px;color:var(--mut);line-height:1.8}
 
 /* bold + clear */
+.tgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.tcell{aspect-ratio:1;border-radius:12px;background:var(--pale);border:1.6px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mut);font-weight:900;font-size:13px}
+.tcell.win{background:#ffecee;border-color:#ff9aa8}.tcell.part{background:#eaf6ff;border-color:var(--deep);color:var(--deep)}
+.tcell.today{outline:3px solid #d8a94b;outline-offset:1px}.tcell.fut{opacity:.55}
 body{font-weight:600}
 .card p,.hero p,.list li,.foot,.tip p{font-weight:700;color:var(--ink);font-size:14.5px;line-height:1.9}
 .card h3,.hero h1,.sechead h2{font-weight:900}
@@ -563,7 +567,7 @@ body{font-weight:600}
       '</div></section>';
     out += '<div class="card" style="border-color:var(--gold,#d8a94b)"><h3>متابعة النهاردة</h3><p>علّمي على التزامك، وسجلي قياساتك وملاحظاتك، وابعتيها لد. أمنية.</p>' +
       '<button class="cta" style="margin-top:9px" data-act="go:followup">افتحي متابعة النهاردة</button></div>';
-    out += dayCard() + streakCard();
+    out += dayCard() + streakCard() + trackerCard();
     if (S.err) out += '<div class="alert">' + esc(S.err) + '</div>';
     if (tip) out += '<div class="tip"><span class="tip-label">نصيحة النهاردة</span><p>' + esc(tip) + '</p></div>';
     if (p.note) out += '<div class="card note-card"><div class="note-av">أ</div><div><h3 style="margin:0 0 4px">كلمة من د. أمنية</h3><p style="color:var(--ink)">' + esc(p.note) + '</p></div></div>';
@@ -814,6 +818,28 @@ body{font-weight:600}
     S.fu.msg = ok ? 'اتحفظت متابعة النهاردة، تقدري ترجعي لها في أي وقت.' : 'مقدرتش أحفظ على الموبايل ده. جرّبي ابعتي النتايج لد. أمنية.';
     render();
   }
+  function trackerCard() {
+    var hist = S.hist || [], pl = S.plan || {}, st = S.streak || {};
+    var map = {}, first = '';
+    hist.forEach(function (h) { map[h.day] = h; if (!first || h.day < first) first = h.day; });
+    var today = (S.day && S.day.today) || new Date().toISOString().slice(0, 10);
+    var start = (pl.joined_at || '').slice(0, 10) || first || today;
+    if (first && first < start) start = first;
+    var done = 0, cells = '';
+    for (var i = 0; i < 30; i++) {
+      var d = addDays(start, i), h = map[d], isT = d === today, fut = d > today, cls = 'tcell';
+      var inner = '<small>' + (i + 1) + '</small>';
+      if (h && Number(h.pct) >= 70) { cls += ' win'; done++; inner = berry('lg'); }
+      else if (h) { cls += ' part'; inner = '<b>✓</b>'; }
+      else if (isT && st.today_done) { cls += ' part'; inner = '<b>✓</b>'; }
+      if (isT) cls += ' today'; if (fut) cls += ' fut';
+      cells += '<div class="' + cls + '" title="' + esc(fmt(d)) + '">' + inner + '</div>';
+    }
+    return '<div class="card tracker"><h3>تحدي الـ ٣٠ يوم</h3>' +
+      '<p><b>' + done + '</b> فراولة من ٣٠ يوم. كل يوم تقفليه بـ ٧٠٪ أو أكتر بتاخدي فراولة.</p>' +
+      '<div class="tgrid">' + cells + '</div></div>';
+  }
+
   function viewFollowup() {
     if (!S.fu) fuInit();
     var f = S.fu, p = fuPrev() || {};
@@ -839,6 +865,10 @@ body{font-weight:600}
       '<div class="card"><h3>ملاحظاتك</h3><label class="field"><textarea id="fu-notes" class="input" style="height:96px;padding:10px;line-height:1.7" placeholder="أي حاجة حابة د. أمنية تعرفها: تعب، جوع، أكل خارج، نوم...">' + esc(f.notes) + '</textarea></label>' +
       '<button class="cta sm wa" style="display:flex;align-items:center;justify-content:center;gap:7px" data-act="funotes">' + ICO.wa + 'ابعتي الملاحظات على واتساب</button></div>';
     if (f.msg) out += '<div class="alert" style="background:var(--pale);color:var(--ink)">' + esc(f.msg) + '</div>';
+    var closed = !!(S.streak && S.streak.today_done);
+    out += trackerCard();
+    out += closed ? '<div class="streak-done" style="margin-bottom:9px">' + berry('lg') + '<span>اليوم اتقفل. برافو عليكي!</span></div>'
+      : '<button class="cta" style="margin-bottom:8px" data-act="close"' + (S.busy ? ' disabled' : '') + '>خلّصت يومي النهاردة ✓</button>';
     out += '<button class="cta wa" style="display:flex;align-items:center;justify-content:center;gap:7px" data-act="fusend">' + ICO.wa + 'ابعتي النتايج لد. أمنية</button>' +
       '<button class="cta ghost" style="margin-top:8px" data-act="fusave">احفظي لوقت تاني</button>';
     var all = fuAll(), days = Object.keys(all).sort().reverse().slice(0, 7);
