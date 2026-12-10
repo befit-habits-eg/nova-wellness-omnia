@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="sky">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#58b6e6" />
+<title>متابعتك مع د. أمنية — نوفا ويلنس</title>
+<meta name="description" content="قسم الأعضاء في نوفا ويلنس: خطتك الغذائية، تمارينك، ونصايح د. أمنية في مكان واحد." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="./icon.svg" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<style>
+:root{
+  --sky:#58b6e6; --deep:#2f8fc4; --soft:#cdeeff; --pale:#eaf7ff;
+  --ink:#0d3a63; --mut:#5b7893; --line:rgba(88,182,230,.34);
+  --gold:#b8860b; --card:#ffffff; --bg1:#e6f5ff; --bg2:#f8fcff;
+  --shadow:0 10px 26px #1c5f8a1c;
+}
+html[data-theme="rose"]{--sky:#ef7fa0;--deep:#d4557a;--soft:#ffd9e4;--pale:#fff0f5;--ink:#5a1f31;--mut:#8f6474;--line:rgba(239,127,160,.34);--gold:#b56a2b;--bg1:#fff1f5;--bg2:#fffafc;--shadow:0 10px 26px #a3335520}
+html[data-theme="mint"]{--sky:#45b98a;--deep:#2f9b72;--soft:#cdf3e2;--pale:#effbf5;--ink:#0d3f31;--mut:#4f7a6b;--line:rgba(69,185,138,.34);--gold:#a97b12;--bg1:#e9faf1;--bg2:#f9fdfb;--shadow:0 10px 26px #1c6b4e20}
+html[data-theme="night"]{--sky:#6cc0ec;--deep:#8fd4f7;--soft:#1d3b55;--pale:#16273a;--ink:#e8f4ff;--mut:#9db8cf;--line:rgba(108,192,236,.26);--gold:#f0c56a;--card:#16273a;--bg1:#0b1826;--bg2:#0f2032;--shadow:0 10px 26px #00000055}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2) 40%,var(--bg1));color:var(--ink);min-height:100vh;padding:10px 12px 34px;display:flex;justify-content:center;-webkit-text-size-adjust:100%}
+.wrap{width:100%;max-width:520px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px}
+.brand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:9px;border:1.5px solid var(--line);background:var(--card)}
+.brand b{color:var(--deep)}
+.themes{display:flex;gap:6px;align-items:center}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #ffffffcc;cursor:pointer;padding:0;box-shadow:0 2px 6px #00000022}
+.sw-sky{background:linear-gradient(135deg,#8fd8ff,#2f8fc4)}.sw-rose{background:linear-gradient(135deg,#ffc2d4,#d4557a)}
+.sw-mint{background:linear-gradient(135deg,#a9ebcd,#2f9b72)}.sw-night{background:linear-gradient(135deg,#3d5b76,#0b1826)}
+.sw.is-on{outline:2.5px solid var(--deep);outline-offset:2px}
+.hero{border-radius:22px;padding:18px 16px 20px;color:#fff;background:linear-gradient(155deg,#2f8fc4,#58b6e6 55%,#7fcdf2);box-shadow:0 16px 32px -18px #2f8fc4cc;position:relative;overflow:hidden;margin-bottom:12px}
+html[data-theme="rose"] .hero{background:linear-gradient(155deg,#d4557a,#ef7fa0 55%,#ffa9c1)}
+html[data-theme="mint"] .hero{background:linear-gradient(155deg,#2f9b72,#45b98a 55%,#7fd6b0)}
+html[data-theme="night"] .hero{background:linear-gradient(155deg,#14324a,#1d4a6b 55%,#255b80)}
+.hero h1{margin:6px 0 4px;font-size:24px;line-height:1.35}
+.hero p{margin:0;font-size:13.5px;color:#eaf6ff;line-height:1.8}
+html[data-theme="rose"] .hero p,html[data-theme="mint"] .hero p{color:#fff8fb}
+.hero .badge{display:inline-block;font-size:11px;font-weight:800;background:#ffffff2e;border:1px solid #ffffff55;padding:4px 9px;border-radius:99px;margin-bottom:6px}
+.hero .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pill{font-size:11.5px;font-weight:700;background:#ffffff2b;border:1px solid #ffffff4d;padding:4px 10px;border-radius:99px;color:#fff}
+.pill.gold{background:#f6d489;border-color:#f6d489;color:#5a3d00}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:11px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:15.5px;color:var(--deep)}
+.card p{margin:0;font-size:13.5px;line-height:1.9;color:var(--mut)}
+.muted{color:var(--mut)}
+.field{display:block;margin-bottom:10px}
+.lbl{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:5px}
+.input{width:100%;height:46px;border:1.6px solid var(--line);border-radius:13px;padding:0 12px;font-family:inherit;font-size:15px;background:var(--pale);color:var(--ink);outline:none}
+.input:focus{border-color:var(--deep);background:var(--card)}
+.code-input{letter-spacing:2px;text-align:center;font-size:19px;font-weight:800;direction:ltr}
+.cta{width:100%;height:48px;border:0;border-radius:14px;font-family:inherit;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(180deg,var(--sky),var(--deep));box-shadow:0 10px 20px -12px var(--deep);cursor:pointer}
+.cta:disabled{opacity:.6}
+.cta.ghost{background:transparent;color:var(--deep);border:1.6px solid var(--line);box-shadow:none}
+.cta.wa{background:linear-gradient(180deg,#25d366,#12a24d);box-shadow:0 10px 20px -12px #12a24dcc;margin-top:6px}
+.cta.sm{height:42px;font-size:13.5px}
+.link-btn{background:none;border:0;color:var(--deep);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:8px 4px;text-decoration:underline}
+.alert{background:#ffeaea;border:1px solid #f3b4b4;color:#9d2b2b;border-radius:12px;padding:9px 11px;font-size:12.8px;line-height:1.8;margin:8px 0}
+.okline{background:#eafaf0;border:1px solid #b9e6c9;color:#1c6b3f;border-radius:12px;padding:9px 11px;font-size:12.8px;line-height:1.8;margin:8px 0}
+html[data-theme="night"] .alert{background:#3a1d22;border-color:#6b2f38;color:#ffc9cf}
+html[data-theme="night"] .okline{background:#12301f;border-color:#2c5a3d;color:#b7f0cd}
+.hint{display:block;font-size:11.5px;color:var(--mut);margin-top:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}
+.tile{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 10px;text-align:right;font-family:inherit;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px}
+.tile-ico{width:30px;height:30px;border-radius:10px;background:var(--pale);display:flex;align-items:center;justify-content:center;color:var(--deep)}
+.tile-ico svg{width:17px;height:17px}
+.tile-t{font-size:13.5px;font-weight:800;color:var(--ink)}
+.tile-s{font-size:11px;color:var(--mut)}
+.tile-go{font-size:11px;font-weight:800;color:var(--deep);margin-top:4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:11px 12px;margin-bottom:8px;font-family:inherit;cursor:pointer;text-align:right;box-shadow:var(--shadow)}
+.row-t{display:flex;flex-direction:column;gap:2px}
+.row-t b{font-size:13.5px;color:var(--ink)}
+.row-t span{font-size:11.5px;color:var(--mut)}
+.row-go{font-size:11.5px;font-weight:800;color:var(--deep);white-space:nowrap}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;margin:14px 2px 8px}
+.sechead h2{margin:0;font-size:16px;color:var(--ink)}
+.sechead span{font-size:10.5px;letter-spacing:1.4px;color:var(--mut);font-weight:700}
+.daycard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:13px;margin-bottom:11px;box-shadow:var(--shadow)}
+.day-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.day-no{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--mut);flex-wrap:wrap}
+.day-no b{color:var(--deep);font-size:12px}
+.eyebrow{font-size:10.5px;letter-spacing:1.2px;font-weight:800;color:var(--gold)}
+.day-date{font-size:11px;color:var(--mut);white-space:nowrap}
+.day-theme{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:9px}
+.day-theme>span{font-size:14px;font-weight:800;color:var(--ink)}
+.plan-chip{font-size:10.5px;font-weight:800;background:var(--pale);border:1px solid var(--line);color:var(--deep);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.meals{display:grid;gap:7px}
+.mealrow{display:flex;gap:9px;align-items:flex-start;background:var(--pale);border:1.4px solid transparent;border-radius:13px;padding:9px 10px}
+.mealrow.on{border-color:var(--deep);background:var(--soft)}
+.tick{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:#fff;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.tick.on{background:var(--deep);border-color:var(--deep)}
+.tick svg{width:15px;height:15px}
+.tick:disabled{opacity:.75;cursor:default}
+.meal-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.meal-t b{font-size:11.5px;color:var(--deep)}
+.meal-n{font-size:13px;font-weight:700;color:var(--ink)}
+.meal-q{font-size:12px;color:var(--mut);line-height:1.85}
+.day-note{margin:9px 0 0;font-size:12.5px;color:var(--mut);line-height:1.9;background:var(--pale);border-radius:11px;padding:8px 10px}
+.pctwrap{display:flex;align-items:center;gap:9px;margin-top:10px}
+.pctbar{flex:1;height:9px;border-radius:99px;background:var(--pale);overflow:hidden;border:1px solid var(--line)}
+.pctbar>span{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--deep))}
+.pctnum{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.pctnum b{font-size:14px;color:var(--deep)}
+.pctnum span{font-size:9.5px;color:var(--mut)}
+.dayfoot{display:flex;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap}
+.streak{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:13px;margin-bottom:11px;box-shadow:var(--shadow)}
+.streak-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.streak-count{display:flex;align-items:center;gap:7px}
+.streak-num{font-size:22px;font-weight:900;color:var(--deep)}
+.streak-lbl{font-size:11.5px;color:var(--mut)}
+.streak-streak{text-align:center;line-height:1.25}
+.streak-streak b{display:block;font-size:18px;color:var(--gold)}
+.streak-streak span{font-size:10.5px;color:var(--mut)}
+.streak-line{margin:8px 0 0;font-size:12.5px;color:var(--mut);line-height:1.8}
+.streak-line.ok{color:#1c6b3f;font-weight:700}
+html[data-theme="night"] .streak-line.ok{color:#b7f0cd}
+.streak-hint{margin:8px 0 0;font-size:12px;color:var(--mut)}
+.streak-done{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:12.5px;font-weight:700;color:var(--deep);background:var(--pale);border-radius:11px;padding:7px 10px}
+.milestones{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.ms{display:flex;align-items:center;gap:3px;font-size:10.5px;color:var(--mut);background:var(--pale);border:1px solid var(--line);border-radius:99px;padding:3px 8px;opacity:.65}
+.ms.hit{opacity:1;border-color:var(--gold);color:var(--gold);font-weight:800}
+.tip{background:linear-gradient(160deg,var(--pale),var(--card));border:1.5px dashed var(--line);border-radius:16px;padding:11px 13px;margin-bottom:11px}
+.tip-label{font-size:10.5px;font-weight:800;letter-spacing:1px;color:var(--gold)}
+.tip p{margin:5px 0 0;font-size:13px;line-height:1.9;color:var(--ink)}
+.note-card{display:flex;gap:10px;align-items:flex-start}
+.note-av{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:linear-gradient(160deg,var(--sky),var(--deep));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.foot{font-size:11.5px;color:var(--mut);text-align:center;line-height:1.9;margin:14px 4px 0}
+.list{margin:0;padding-inline-start:18px}
+.list li{font-size:13px;line-height:1.95;color:var(--ink);margin-bottom:5px}
+.wkday{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.wkday:last-child{border-bottom:0}
+.wkday b{color:var(--deep);white-space:nowrap}
+.wkday span{color:var(--mut);text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:11.5px;padding:4px 9px;border-radius:99px;background:var(--pale);border:1px solid var(--line);color:var(--ink)}
+.chip.good{background:#eafaf0;border-color:#b9e6c9;color:#1c6b3f}
+.chip.bad{background:#ffeaea;border-color:#f3b4b4;color:#9d2b2b}
+html[data-theme="night"] .chip.good{background:#12301f;border-color:#2c5a3d;color:#b7f0cd}
+html[data-theme="night"] .chip.bad{background:#3a1d22;border-color:#6b2f38;color:#ffc9cf}
+.prow{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.prow:last-child{border-bottom:0}
+.prow b{color:var(--deep)}
+.mix{margin-bottom:8px}
+.mix b{font-size:13px;color:var(--ink)}
+.mix p{margin:2px 0 0;font-size:12px;color:var(--mut);line-height:1.85}
+.wcard .wrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
+.backbtn{display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:var(--deep);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:6px 2px 10px}
+.center{text-align:center}
+.acc-line{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.acc-line:last-child{border-bottom:0}
+.acc-line b{font-family:monospace;direction:ltr;color:var(--deep);font-size:13px}
+.spinner{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--deep);border-radius:50%;margin:26px auto;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./index.html"><img src="./icon.svg" alt="" /><span>نوفا <b>ويلنس</b></span></a>
+    <div class="themes" id="themes" role="group" aria-label="شكل الصفحة">
+      <button class="sw sw-sky is-on" data-theme="sky" aria-label="سماوي"></button>
+      <button class="sw sw-rose" data-theme="rose" aria-label="وردي"></button>
+      <button class="sw sw-mint" data-theme="mint" aria-label="أخضر"></button>
+      <button class="sw sw-night" data-theme="night" aria-label="ليلي"></button>
+    </div>
+  </header>
+  <main id="app" role="main"></main>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  var SB = 'https://yldcivkctyndbgkdydab.supabase.co';
+  var K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlsZGNpdmtjdHluZGJna2R5ZGFiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDI0NjEsImV4cCI6MjExMjQxODQ2MX0.OCh6g6u7azmvy4qBo-iTLjde3u6c7WtHIqw0zHT2snk';
+  var MAIL = 'nova-clients.app';
+  var WA = '201060713242';
+  var LS_S = 'nova.member.s.v1';
+  var LS_T = 'nova.member.t.v1';
+
+  var S = {
+    view: 'gate', err: '', busy: false,
+    name: '', code: '', un: '', pin: '',
+    plan: null, day: null, streak: null, hist: null,
+    sec: '', sys: '', viewDay: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function wa(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
+  function western(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06f0-\u06f9]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); });
+  }
+  function normCode(s) { return western(s).toUpperCase().replace(/[\s\-]+/g, ''); }
+  var ORD = ['الأول','التاني','التالت','الرابع','الخامس','السادس','السابع','التامن','التاسع','العاشر','الحداشر','الاتناشر','التلتاشر','الاربعتاشر','الخمستاشر','الستاشر','السبعتاشر','التمنتاشر','التاسعاشر','العشرين','الحادي والعشرين','التاني والعشرين','التالت والعشرين','الرابع والعشرين','الخامس والعشرين','السادس والعشرين','السابع والعشرين','التامن والعشرين','التاسع والعشرين','التلاتين','الواحد والتلاتين'];
+  function ordinal(n) { n = Math.round(Number(n) || 1); return ORD[Math.max(0, Math.min(ORD.length - 1, n - 1))]; }
+  function fmt(iso) {
+    if (!iso) return '';
+    try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso)); }
+    catch (e) { return String(iso).slice(0, 10); }
+  }
+  function weekdayAr(iso) {
+    if (!iso) return '';
+    var d = new Date(iso + 'T00:00:00');
+    if (isNaN(d.getTime())) return '';
+    return ['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'][d.getDay()];
+  }
+  function addDays(iso, n) { var d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+  function daysLeft(iso) { if (!iso) return 0; return Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000); }
+  function pctOf(ticks, items) { items = Number(items) || 5; return Math.round(100 * (ticks || []).length / Math.max(items, 1)); }
+  function initial(n) { return String(n || 'ن').trim().charAt(0); }
+  function tempPw() { return 'n' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Date.now().toString(36); }
+  function randPin() { return String(Math.floor(1000 + Math.random() * 9000)); }
+  function genUser(name) {
+    var base = String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10);
+    var cs = 'abcdefghjkmnpqrstuvwxyz23456789', tail = '';
+    for (var i = 0; i < 4; i++) tail += cs.charAt(Math.floor(Math.random() * cs.length));
+    if (base.length < 3) base = 'n' + base;
+    return (base + tail).slice(0, 18);
+  }
+  function arabicError(m) {
+    var s = String(m || '').toLowerCase();
+    if (s.indexOf('already registered') >= 0 || s.indexOf('already') >= 0) return 'الاسم ده محجوز. جرّبي اسم تاني، أو ادخلي بحسابك من تحت.';
+    if (s.indexOf('invalid login') >= 0) return 'الاسم أو الـ PIN غلط.';
+    if (s.indexOf('bad_code') >= 0) return 'الكود مش صح. راجعي الكود اللي د. أمنية بعتته.';
+    if (s.indexOf('failed to fetch') >= 0 || s.indexOf('network') >= 0) return 'النت قطع. جرّبي تاني.';
+    return 'حصلت مشكلة، جرّبي تاني.';
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = { apikey: K, 'Content-Type': 'application/json' };
+    if (opts.token) headers.Authorization = 'Bearer ' + opts.token;
+    return fetch(SB + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body === undefined ? undefined : JSON.stringify(opts.body)
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
+        if (!res.ok) {
+          var raw = data && (data.msg || data.message || data.error_description || data.error || data.hint);
+          var err = new Error(typeof raw === 'string' ? raw : 'HTTP ' + res.status);
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+  function rpc(name, body, token) { return api('/rest/v1/rpc/' + name, { method: 'POST', body: body || {}, token: token }); }
+  function codeOk(code) { return rpc('nova_code_ok', { p: code }); }
+  function join(code, name, token) { return rpc('nova_join', { p: code, nm: name }, token); }
+  function pinGate(un, pin) { return rpc('nova_pin_gate', { p_uname: un, p_pin: pin }); }
+  function pinSet(pin, token) { return rpc('nova_pin_set', { p_pin: pin }, token); }
+  function myPlan(token) { return rpc('nova_my_plan', {}, token); }
+  function myDay(token) { return rpc('nova_day', {}, token); }
+  function myStreak(token) { return rpc('nova_streak_state', {}, token); }
+
+  function sessionFrom(d, email) {
+    var exp = d && d.expires_at ? Number(d.expires_at) * 1000 : (Date.now() + ((d && d.expires_in ? Number(d.expires_in) : 3600) * 1000));
+    return { token: d.access_token, refresh: d.refresh_token || '', exp: exp, uid: d.user && d.user.id ? d.user.id : '', email: email, seen: Date.now() };
+  }
+  function signUp(un, pw) {
+    var email = un + '@' + MAIL;
+    return api('/auth/v1/signup', { method: 'POST', body: { email: email, password: pw } })
+      .then(function (d) { if (!d || !d.access_token) return signIn(email, pw); return sessionFrom(d, email); });
+  }
+  function signIn(email, pw) {
+    return api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: pw } })
+      .then(function (d) { return sessionFrom(d, email); });
+  }
+
+  function saveSession(s) { try { localStorage.setItem(LS_S, JSON.stringify(s)); } catch (e) {} }
+  function readSession() {
+    try {
+      var raw = localStorage.getItem(LS_S);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.token) return null;
+      if (o.seen && Date.now() - o.seen > 90 * 86400000) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function clearSession() { try { localStorage.removeItem(LS_S); } catch (e) {} }
+  function keepFresh(s) {
+    if (!s || !s.refresh || !s.exp) return Promise.resolve(s);
+    if (s.exp - Date.now() > 300000) return Promise.resolve(s);
+    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh } })
+      .then(function (d) {
+        var n = sessionFrom(d, s.email);
+        if (!n.uid) n.uid = s.uid;
+        n.un = s.un; n.pin = s.pin;
+        saveSession(n);
+        return n;
+      })
+      .catch(function () { return s; });
+  }
+
+  var THEMES = ['sky', 'rose', 'mint', 'night'];
+  function readTheme() { try { var t = localStorage.getItem(LS_T); return THEMES.indexOf(t) >= 0 ? t : 'sky'; } catch (e) { return 'sky'; } }
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(LS_T, t); } catch (e) {}
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'night' ? '#0b1826' : t === 'rose' ? '#fff1f5' : t === 'mint' ? '#e9faf1' : '#e6f5ff');
+    var b = document.querySelectorAll('#themes .sw');
+    for (var i = 0; i < b.length; i++) b[i].classList.toggle('is-on', b[i].getAttribute('data-theme') === t);
+  }
+
+  var ICO = {
+    sport: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 7v10M18 7v10M6 12h12M3.5 9v6M20.5 9v6"/></svg>',
+    gain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20V5M12 5l-5 5M12 5l5 5"/></svg>',
+    tips: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.1c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.2.1.4.1.6-.1l.9-1c.2-.2.3-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
+    berry: '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M12 6c3.5 0 6 2.4 6 5.6C18 16 15 21 12 21s-6-5-6-9.4C6 8.4 8.5 6 12 6z" fill="#e8445f"/><path d="M12 6c-1.6-.9-2-2.6-1.2-4 1.3.2 2.3 1.2 2.6 2.4C14.6 3.3 16 3 17 3.4c-.6 1.4-1.9 2.3-3.3 2.3l-1.7.3z" fill="#3f9d4a"/><g fill="#ffd7dd"><circle cx="10.4" cy="11" r=".9"/><circle cx="13.7" cy="12.2" r=".8"/><circle cx="11.8" cy="15" r=".9"/></g></svg>'
+  };
+  function berry(sz) { var w = sz === 'lg' ? 26 : 14; return '<span style="display:inline-block;width:' + w + 'px;height:' + w + 'px">' + ICO.berry + '</span>'; }
+  function back(label, act) { return '<button class="backbtn" data-act="' + act + '">← ' + esc(label) + '</button>'; }
+
+  function viewGate() {
+    return '<section class="hero">' +
+        '<span class="badge">قسم الأعضاء · متابعة أونلاين</span>' +
+        '<h1>متابعتك مع د. أمنية</h1>' +
+        '<p>نظامك الغذائي، تمارينك، ونصايحك في مكان واحد. اكتبي اسمك والكود اللي د. أمنية بعتته على واتساب.</p>' +
+      '</section>' +
+      '<div class="card">' +
+        '<label class="field"><span class="lbl">اسمك</span>' +
+          '<input id="nm" class="input" placeholder="مثال: سارة" autocomplete="name" value="' + esc(S.name) + '"></label>' +
+        '<label class="field"><span class="lbl">كودك</span>' +
+          '<input id="cd" class="input code-input" inputmode="numeric" autocomplete="one-time-code" placeholder="•••• ••••" value="' + esc(S.code) + '"></label>' +
+        '<span class="hint">الكود اللي وصلك من د. أمنية على واتساب. لو مش معاكي، كلّميها.</span>' +
+        (S.err ? '<div class="alert">' + esc(S.err) + '</div>' : '') +
+        '<button class="cta" data-act="enter"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'بندخّلك…' : 'ادخلي على متابعتي') + '</button>' +
+        '<button class="link-btn" data-act="go:login" style="width:100%;margin-top:6px">عندي حساب بالفعل</button>' +
+      '</div>' +
+      '<div class="card"><h3>إيه اللي هتلاقيه جوه</h3>' +
+        '<p>خطة أكل يوم بيوم، تمارين خفيفة، نصايح، وسجل التزامك مع د. أمنية — وكل ده بيتظبط على حالتك.</p></div>' +
+      '<p class="foot">للمتابعة فقط، ومش بديل عن زيارة الطبيب.<br>نوفا ويلنس · د. أمنية · متابعة أونلاين</p>';
+  }
+
+  function viewLogin() {
+    return back('رجوع', 'go:gate') +
+      '<section class="hero"><span class="badge">أهلاً بيكي تاني</span><h1>دخول بحسابك</h1>' +
+        '<p>اسم المستخدم والـ PIN اللي ظهروا لك أول مرة في «حسابك».</p></section>' +
+      '<div class="card">' +
+        '<label class="field"><span class="lbl">اسم المستخدم</span>' +
+          '<input id="lun" class="input" dir="ltr" autocomplete="username" value="' + esc(S.un) + '"></label>' +
+        '<label class="field"><span class="lbl">الـ PIN</span>' +
+          '<input id="lpin" class="input code-input" type="tel" inputmode="numeric" maxlength="4" dir="ltr" autocomplete="current-password"></label>' +
+        (S.err ? '<div class="alert">' + esc(S.err) + '</div>' : '') +
+        '<button class="cta" data-act="login"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'بندخل…' : 'دخول') + '</button>' +
+      '</div>' +
+      '<div class="card"><h3>نسيتي الـ PIN؟</h3><p>كلّمي د. أمنية على واتساب، وهي هتعملك PIN مؤقت تدخلي بيه وتغيّريه بعدها.</p>' +
+        '<a class="cta sm wa" style="display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none" href="' + wa('أهلاً د. أمنية، نسيت الـ PIN بتاع قسم المتابعة في نوفا.') + '">' + ICO.wa + 'كلّمي د. أمنية على واتساب</a></div>';
+  }
+
+  function viewExpired() {
+    var p = S.plan || {};
+    return '<section class="hero"><span class="badge">المتابعة</span><h1>متابعتك خلصت</h1>' +
+      '<p>اشتراكك مع د. أمنية انتهى. خطتك محفوظة زي ما هي، وأول ما تجدديها هترجع تفتح على طول.</p></section>' +
+      '<div class="card"><h3>تجديد المتابعة</h3><p>كلّمي د. أمنية على واتساب واطلبي تجديد، وهي هتفعّلها لك من لوحتها.</p>' +
+      '<a class="cta sm wa" style="display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none" href="' + wa('أهلاً د. أمنية، عايزة أجدّد متابعتي في نوفا' + (p.name ? ' — ' + p.name : '')) + '">' + ICO.wa + 'اطلبي التجديد على واتساب</a></div>' +
+      '<button class="link-btn" data-act="logout" style="width:100%">خروج من الحساب</button>';
+  }
+
+  function ringSVG(left) {
+    var total = 30, pct = Math.max(0, Math.min(1, left / total)), r = 31, c = 2 * Math.PI * r;
+    return '<div style="flex:0 0 auto;width:74px;height:74px">' +
+      '<svg viewBox="0 0 74 74" width="74" height="74">' +
+      '<circle cx="37" cy="37" r="' + r + '" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="5"/>' +
+      '<circle cx="37" cy="37" r="' + r + '" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (c * pct).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 37 37)"/>' +
+      '</svg></div>';
+  }
+
+  function mealRow(meal, i, ticks, closed) {
+    var on = (ticks || []).indexOf(i) >= 0;
+    return '<div class="mealrow' + (on ? ' on' : '') + '">' +
+      '<button class="tick' + (on ? ' on' : '') + '" data-act="tick" data-val="' + i + '"' + (closed ? ' disabled' : '') + ' aria-label="' + esc(meal.s) + '">' +
+        (on ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
+      '</button>' +
+      '<span class="meal-t"><b>' + esc(meal.s) + '</b><span class="meal-n">' + esc(meal.n) + '</span><span class="meal-q">' + esc(meal.q) + '</span></span>' +
+    '</div>';
+  }
+
+  function weightCard() {
+    var d = S.day || {}, goals = d.goals || [];
+    var out = '<div class="card wcard"><h3>خطتك بتتظبط على وزنك</h3>' +
+      '<p>اكتبي وزنك الحالي، وهنختار لك الخطة المناسبة. لو معاكي نسبة العضل من InBody اكتبيها كمان.</p>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">' +
+        '<label class="field"><span class="lbl">وزنك (كجم)</span><input id="wt" class="input" dir="ltr" inputmode="decimal" placeholder="95" value="' + esc(String(d.weight || '')) + '"></label>' +
+        '<label class="field"><span class="lbl">العضل % (اختياري)</span><input id="mu" class="input" dir="ltr" inputmode="decimal" placeholder="38" value="' + esc(String(d.muscle_pct || '')) + '"></label>' +
+      '</div>' +
+      (S.err ? '<div class="alert">' + esc(S.err) + '</div>' : '') +
+      '<button class="cta" data-act="weight"' + (S.busy ? ' disabled' : '') + '>احسبي خطتي</button>';
+    if (goals.length) {
+      out += '<p style="margin-top:12px">أو اختاري هدف جاهز:</p><div class="chips">';
+      for (var i = 0; i < goals.length; i++) {
+        out += '<button class="chip" data-act="pickplan" data-val="' + esc(goals[i]) + '">' + esc((d.labels && d.labels[goals[i]]) || goals[i]) + '</button>';
+      }
+      out += '</div>';
+    }
+    return out + '</div>';
+  }
+
+  function streakCard() {
+    var st = S.streak || { streak: 0, total: 0, today_done: false, last_day: null };
+    var marks = [7, 30, 60, 100], shelf = '';
+    for (var i = 0; i < marks.length; i++) shelf += '<span class="ms' + (st.streak >= marks[i] ? ' hit' : '') + '">' + berry() + '<b>' + marks[i] + '</b></span>';
+    var gap = false;
+    if (st.last_day && !st.today_done) {
+      var ld = new Date(st.last_day + 'T00:00:00');
+      gap = Math.round((new Date().setHours(0, 0, 0, 0) - ld.getTime()) / 86400000) > 1;
+    }
+    var line = st.today_done ? '<p class="streak-line ok">تمام، النهاردة محسوبة. نتقابل بكرة.</p>'
+      : gap ? '<p class="streak-line">البداية من النهاردة، ومفيش حاجة ضاعت. الفراولة اللي كسبتيها لسه معاكي.</p>'
+      : st.streak > 0 ? '<p class="streak-line">كمّلي النهاردة وسلسلتك تكبر.</p>'
+      : '<p class="streak-line">أول فراولة بتتبني من النهاردة.</p>';
+    return '<div class="streak">' +
+      '<div class="streak-head">' +
+        '<div class="streak-count">' + berry('lg') + '<span class="streak-num">' + (st.total || 0) + '</span><span class="streak-lbl">فراولة</span></div>' +
+        '<div class="streak-streak"><b>' + (st.streak || 0) + '</b><span>يوم ورا بعض</span></div>' +
+      '</div>' + line +
+      (st.today_done
+        ? '<div class="streak-done">' + berry() + '<span>اتسجلت النهاردة' + (st.today_pct != null ? ' · ' + st.today_pct + '%' : '') + '</span></div>'
+        : (S.day && S.day.plan ? '<p class="streak-hint">علّمي الوجبات فوق، وأقفلي اليوم من كارت النهاردة.</p>' : '<button class="cta sm" data-act="checkin" style="margin-top:9px">التزمت النهاردة</button>')) +
+      '<div class="milestones">' + shelf + '</div></div>';
+  }
+
+  function dayCard() {
+    var d = S.day || {}, st = S.streak || {};
+    if (!d.plan || !d.day) return weightCard();
+    var meals = d.day.meals || [], ticks = st.ticks || [];
+    var open = pctOf(ticks, d.items), closed = !!st.today_done;
+    var shown = closed ? (st.today_pct == null ? open : st.today_pct) : open;
+    var out = '<div class="daycard">' +
+      '<div class="day-head"><div class="day-no"><span class="eyebrow">النهاردة</span>' +
+        '<b>الأسبوع ' + ordinal(d.week) + '</b><span>·</span><b>اليوم ' + ordinal(d.day_index) + '</b></div>' +
+        '<div class="day-date">' + esc(weekdayAr(d.today)) + ' ' + esc(fmt(d.today)) + '</div></div>' +
+      '<div class="day-theme"><span>' + esc(d.day.theme || '') + '</span>' +
+        (d.plan.label ? '<span class="plan-chip">' + esc(d.plan.label) + '</span>' : '') + '</div>' +
+      '<div class="meals">';
+    for (var i = 0; i < meals.length; i++) out += mealRow(meals[i], i, ticks, closed);
+    out += '</div>';
+    if (d.day.note) out += '<p class="day-note">' + esc(d.day.note) + '</p>';
+    out += '<div class="pctwrap"><div class="pctbar"><span style="width:' + shown + '%"></span></div>' +
+      '<div class="pctnum"><b>' + shown + '%</b><span>' + (closed ? (shown >= 70 ? 'محسوبة' : 'مسجلة') : 'لسه مفتوحة') + '</span></div></div>';
+    if (closed) {
+      out += '<div class="streak-done">' + berry() + '<span>' + (shown >= 70 ? 'اليوم اتقفل ونزلت فراولة' : 'اليوم اتسجل، والفراولة محتاجة ٧٠٪') + '</span></div>';
+    } else {
+      out += '<button class="cta" data-act="close" style="margin-top:10px"' + (S.busy ? ' disabled' : '') + '>اقفلي اليوم' + (open >= 70 ? ' وخدي الفراولة' : '') + '</button>';
+    }
+    out += '<div class="dayfoot"><button class="link-btn" data-act="go:past">شوفي الأيام اللي فاتت</button>' +
+      '<button class="link-btn" data-act="go:plan">خطتي كاملة</button></div></div>';
+    return out;
+  }
+
+  function viewHome() {
+    var p = S.plan || {}, s = S.session || {};
+    var left = daysLeft(p.expires_at);
+    var tip = p.tips && p.tips.blocks && p.tips.blocks[0] ? p.tips.blocks[0].items[0] : '';
+    var secs = [];
+    if (p.sport) secs.push({ k: 'sport', t: 'الرياضة والتخسيس', s: 'حركة بسيطة بتفرق' });
+    if (p.gain) secs.push({ k: 'gain', t: 'زيادة الوزن', s: 'خطة بناء صح' });
+    if (p.tips) secs.push({ k: 'tips', t: 'نصائح', s: 'حاجات صغيرة بتفرق' });
+    var out = '<section class="hero">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">' +
+        '<div><span class="badge">خطتك مع د. أمنية</span>' +
+          '<h1>أهلاً يا ' + esc(p.name || '') + '</h1>' +
+          '<div class="meta"><span class="pill gold">' + (left > 0 ? 'باقي ' + left + ' يوم' : 'خلص') + '</span>' +
+          (p.joined_at ? '<span class="pill">بدأنا ' + esc(fmt(p.joined_at)) + '</span>' : '') + '</div></div>' +
+        ringSVG(left > 0 ? left : 0) +
+      '</div></section>';
+    out += dayCard() + streakCard();
+    if (S.err) out += '<div class="alert">' + esc(S.err) + '</div>';
+    if (tip) out += '<div class="tip"><span class="tip-label">نصيحة النهاردة</span><p>' + esc(tip) + '</p></div>';
+    if (p.note) out += '<div class="card note-card"><div class="note-av">أ</div><div><h3 style="margin:0 0 4px">كلمة من د. أمنية</h3><p style="color:var(--ink)">' + esc(p.note) + '</p></div></div>';
+    if (secs.length) {
+      out += '<div class="grid2">';
+      for (var i = 0; i < secs.length; i++) {
+        out += '<button class="tile" data-act="sec" data-val="' + secs[i].k + '">' +
+          '<span class="tile-ico">' + ICO[secs[i].k] + '</span>' +
+          '<span class="tile-t">' + esc(secs[i].t) + '</span><span class="tile-s">' + esc(secs[i].s) + '</span>' +
+          '<span class="tile-go">افتحي</span></button>';
+      }
+      out += '</div>';
+    }
+    var systems = p.systems || [];
+    out += '<div class="sechead"><h2>الأنظمة الغذائية</h2><span>DIET PLANS</span></div>';
+    if (systems.length) {
+      for (var j = 0; j < systems.length; j++) {
+        out += '<button class="row" data-act="sys" data-val="' + esc(systems[j].id) + '">' +
+          '<span class="row-t"><b>' + esc(systems[j].name) + '</b><span>' + esc(systems[j].tag) + '</span></span>' +
+          '<span class="row-go">اقرأي</span></button>';
+      }
+    } else {
+      out += '<div class="card"><p>الأنظمة الغذائية هتفتح لك لما د. أمنية تحدد نظامك بعد التقييم.</p></div>';
+    }
+    out += '<a class="cta wa" style="display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none" href="' +
+      wa('أهلاً د. أمنية، أنا ' + (p.name || '') + ' من قسم المتابعة في تطبيق نوفا') + '">' + ICO.wa + 'كلّمي د. أمنية على واتساب</a>';
+    out += '<div class="card" style="margin-top:11px"><h3>حسابك</h3>' +
+      '<div class="acc-line"><span>اسم المستخدم</span><b>' + esc(s.un || '—') + '</b></div>' +
+      '<div class="acc-line"><span>الـ PIN</span><b>' + esc(s.pin || '—') + '</b></div>' +
+      '<p style="margin-top:8px">احتفظي بيهم في مكان آمن — بيهم تدخلي من أي موبايل تاني.</p>' +
+      '<button class="cta sm ghost" style="margin-top:8px" data-act="logout">خروج</button></div>';
+    out += '<p class="foot">المحتوى ده إرشادي، والخطة النهائية بتتظبط على حالتك وتحاليلك مع د. أمنية.</p>';
+    return out;
+  }
+
+  function viewPlan() {
+    var d = S.day || {}, p = d.plan;
+    var out = back('رجوع للنهاردة', 'go:home');
+    if (!p) return out + weightCard();
+    out += '<section class="hero"><span class="badge">خطتك</span><h1>' + esc(p.headline || p.label) + '</h1>' +
+      '<p>' + esc(p.intro) + '</p><div class="meta">' +
+      (d.weight ? '<span class="pill gold">وزنك ' + esc(String(d.weight)) + ' كجم</span>' : '') +
+      (p.protein ? '<span class="pill">بروتين حوالي ' + esc(String(p.protein)) + ' جم في اليوم</span>' : '') +
+      '</div></section>';
+    if (p.suits) out += '<div class="card"><h3>مناسبة لمين</h3><p>' + esc(p.suits) + '</p></div>';
+    if ((p.weeks || []).length) {
+      out += '<div class="card"><h3>خط الأسبوع بأسبوع</h3><ul class="list">';
+      for (var i = 0; i < p.weeks.length; i++) out += '<li>' + esc(p.weeks[i]) + '</li>';
+      out += '</ul></div>';
+    }
+    if ((p.days || []).length) {
+      out += '<div class="card"><h3>أيام الأسبوع</h3>';
+      for (var j = 0; j < p.days.length; j++) out += '<div class="wkday"><b>اليوم ' + ordinal(p.days[j].n) + '</b><span>' + esc(p.days[j].theme) + '</span></div>';
+      out += '<p style="margin-top:8px">الخطة بتلف على الأيام السبعة، وكل أسبوع بياخد ملاحظاته.</p></div>';
+    }
+    if ((p.mixtures || []).length) {
+      out += '<div class="card"><h3>خلطات سريعة</h3>';
+      for (var k = 0; k < p.mixtures.length; k++) out += '<div class="mix"><b>' + esc(p.mixtures[k].name) + '</b><p>' + esc(p.mixtures[k].how) + '</p></div>';
+      out += '</div>';
+    }
+    if ((p.proteinTable || []).length) {
+      out += '<div class="card"><h3>البروتين في الأكل المصري</h3>';
+      for (var m = 0; m < p.proteinTable.length; m++) out += '<div class="prow"><span>' + esc(p.proteinTable[m].food) + '</span><b>' + esc(p.proteinTable[m].p) + '</b></div>';
+      out += '<p style="margin-top:8px">أرقام تقريبية من جداول التغذية المعتادة.</p></div>';
+    }
+    if ((p.snacks || []).length) {
+      out += '<div class="card"><h3>سناكس جاهزة</h3><ul class="list">';
+      for (var q = 0; q < p.snacks.length; q++) out += '<li>' + esc(p.snacks[q]) + '</li>';
+      out += '</ul></div>';
+    }
+    if (p.caution) out += '<div class="card"><h3>قبل ما تبدأي</h3><p>' + esc(p.caution) + '</p></div>';
+    out += '<div class="card"><h3>تغيير الخطة</h3><p>لو وزنك اتغير، حدّثي الوزن وهنظبط الخطة.</p>' + weightCard() + '</div>';
+    return out;
+  }
+
+  function viewPast() {
+    var d = S.day || {}, idx = d.day_index || 1;
+    var out = back('رجوع للنهاردة', 'go:home') +
+      '<section class="hero"><span class="badge">أيامك</span><h1>الأيام اللي فاتت</h1>' +
+      '<p>كل يوم محفوظ بنسبته، وتقدري ترجعي له في أي وقت.</p></section>';
+    if (!d.plan || idx <= 1) return out + '<div class="card"><p>لسه مفيش أيام فاتت. النهاردة أول يوم في خطتك.</p></div>';
+    var hist = {};
+    for (var i = 0; i < (S.hist || []).length; i++) hist[S.hist[i].day] = S.hist[i];
+    for (var n = idx - 1; n >= 1; n--) {
+      var iso = addDays(d.today, -(idx - n));
+      var rec = hist[iso];
+      var day = (d.plan.days || [])[(n - 1) % 7] || {};
+      var pct = rec && rec.pct != null ? rec.pct : null;
+      out += '<button class="row" data-act="viewday" data-val="' + n + '">' +
+        '<span class="row-t"><b>اليوم ' + ordinal(n) + ' · ' + esc(day.theme || '') + '</b>' +
+        '<span>' + esc(weekdayAr(iso)) + ' ' + esc(fmt(iso)) + '</span></span>' +
+        '<span class="row-go">' + (pct == null ? 'مفتوح' : pct + '%') + '</span></button>';
+    }
+    return out;
+  }
+
+  function viewDay() {
+    var d = S.day || {}, n = Number(S.viewDay) || 1;
+    var day = (d.plan && d.plan.days || [])[(n - 1) % 7] || { meals: [] };
+    var iso = addDays(d.today, -(d.day_index - n));
+    var rec = null;
+    for (var i = 0; i < (S.hist || []).length; i++) if (S.hist[i].day === iso) rec = S.hist[i];
+    var out = back('رجوع للأيام', 'go:past') +
+      '<section class="hero"><span class="badge">' + esc(weekdayAr(iso)) + ' ' + esc(fmt(iso)) + '</span>' +
+      '<h1>اليوم ' + ordinal(n) + '</h1><p>' + esc(day.theme || '') + '</p>' +
+      (rec && rec.pct != null ? '<div class="meta"><span class="pill gold">التزام ' + rec.pct + '%</span></div>' : '') + '</section>';
+    out += '<div class="card"><h3>وجبات اليوم</h3>';
+    for (var j = 0; j < (day.meals || []).length; j++) out += mealRow(day.meals[j], j, [], true);
+    return out + '</div>';
+  }
+
+  function viewSection() {
+    var p = S.plan || {};
+    var sec = S.sec === 'sport' ? p.sport : S.sec === 'gain' ? p.gain : p.tips;
+    if (!sec) return viewHome();
+    var out = back('رجوع لمتابعتي', 'go:home') +
+      '<section class="hero"><span class="badge">YOUR PLAN</span><h1>' + esc(sec.title) + '</h1><p>' + esc(sec.intro) + '</p></section>';
+    for (var i = 0; i < (sec.blocks || []).length; i++) {
+      var b = sec.blocks[i];
+      out += '<div class="card"><h3>' + esc(b.h) + '</h3><ul class="list">';
+      for (var k = 0; k < b.items.length; k++) out += '<li>' + esc(b.items[k]) + '</li>';
+      out += '</ul></div>';
+    }
+    return out + '<p class="foot">المحتوى ده إرشادي، والخطة النهائية بتتظبط على حالتك وتحاليلك مع د. أمنية.</p>';
+  }
+
+  function viewSystem() {
+    var list = (S.plan && S.plan.systems) || [], sy = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === S.sys) sy = list[i];
+    if (!sy) return viewHome();
+    var out = back('رجوع للأنظمة', 'go:home') +
+      '<section class="hero"><span class="badge">' + esc(sy.latin || '') + '</span><h1>' + esc(sy.name) + '</h1><p>' + esc(sy.tag) + '</p></section>' +
+      '<div class="card"><h3>إيه هو</h3><p>' + esc(sy.what) + '</p></div>' +
+      '<div class="card"><h3>لمين مناسب</h3><p>' + esc(sy.suits) + '</p><h3 style="margin-top:10px">لمين ممنوع</h3><p>' + esc(sy.avoid) + '</p></div>';
+    if (sy.caution) out += '<div class="card"><h3>تحذير مهم</h3><p>' + esc(sy.caution) + '</p></div>';
+    if ((sy.rules || []).length) {
+      out += '<div class="card"><h3>قواعد الأكل</h3><ul class="list">';
+      for (var r = 0; r < sy.rules.length; r++) out += '<li>' + esc(sy.rules[r]) + '</li>';
+      out += '</ul></div>';
+    }
+    if (sy.day && sy.day.length) {
+      out += '<div class="card"><h3>يوم نموذجي</h3>';
+      for (var d = 0; d < sy.day.length; d++) out += '<div class="wkday"><b>' + esc(sy.day[d].meal) + '</b><span>' + esc(sy.day[d].food) + '</span></div>';
+      out += '</div>';
+    }
+    if ((sy.allowed || []).length) {
+      out += '<div class="card"><h3>مسموح</h3><div class="chips">';
+      for (var a = 0; a < sy.allowed.length; a++) out += '<span class="chip good">' + esc(sy.allowed[a]) + '</span>';
+      out += '</div></div>';
+    }
+    if ((sy.blocked || []).length) {
+      out += '<div class="card"><h3>ممنوع</h3><div class="chips">';
+      for (var bb = 0; bb < sy.blocked.length; bb++) out += '<span class="chip bad">' + esc(sy.blocked[bb]) + '</span>';
+      out += '</div></div>';
+    }
+    if ((sy.mistakes || []).length) {
+      out += '<div class="card"><h3>أخطاء شائعة</h3><ul class="list">';
+      for (var m = 0; m < sy.mistakes.length; m++) out += '<li>' + esc(sy.mistakes[m]) + '</li>';
+      out += '</ul></div>';
+    }
+    if (sy.egypt) out += '<div class="card"><h3>في مصر</h3><p>' + esc(sy.egypt) + '</p></div>';
+    return out + '<p class="foot">المحتوى ده إرشادي، والخطة النهائية بتتظبط على حالتك وتحاليلك مع د. أمنية.</p>';
+  }
+
+  function render() {
+    var el = $('app');
+    if (!el) return;
+    if (S.busy && S.view === 'loading') { el.innerHTML = '<div class="spinner"></div>'; return; }
+    var v = S.view;
+    if (v === 'gate') el.innerHTML = viewGate();
+    else if (v === 'login') el.innerHTML = viewLogin();
+    else if (v === 'expired') el.innerHTML = viewExpired();
+    else if (v === 'plan') el.innerHTML = viewPlan();
+    else if (v === 'past') el.innerHTML = viewPast();
+    else if (v === 'day') el.innerHTML = viewDay();
+    else if (v === 'section') el.innerHTML = viewSection();
+    else if (v === 'system') el.innerHTML = viewSystem();
+    else el.innerHTML = viewHome();
+  }
+
+  function setBusy(on) { S.busy = on; render(); }
+  function go(v) { S.view = v; S.err = ''; S.busy = false; render(); window.scrollTo(0, 0); }
+
+  /* ---------- data ---------- */
+  function loadAll(s) {
+    return keepFresh(s).then(function (sess) {
+      S.session = sess;
+      return myPlan(sess.token).then(function (plan) {
+        S.plan = plan || {};
+        if (S.plan.expired) { S.view = 'expired'; return null; }
+        return Promise.all([
+          myDay(sess.token).then(function (d) { S.day = d || {}; }).catch(function () { S.day = S.day || {}; }),
+          myStreak(sess.token).then(function (st) { S.streak = st || {}; }).catch(function () { S.streak = S.streak || {}; }),
+          api('/rest/v1/nova_checkins?uid=eq.' + sess.uid + '&select=day,pct,award&order=day.desc', { token: sess.token })
+            .then(function (h) { S.hist = h || []; }).catch(function () { S.hist = []; })
+        ]);
+      });
+    });
+  }
+
+  function afterLogin(sess) {
+    S.session = sess;
+    saveSession(sess);
+    return loadAll(sess).then(function () {
+      S.busy = false;
+      if (S.view !== 'expired') S.view = 'home';
+      render();
+      window.scrollTo(0, 0);
+    });
+  }
+
+  function doEnter() {
+    var nm = ($('nm') && $('nm').value || '').trim();
+    var code = normCode($('cd') && $('cd').value || '');
+    S.name = nm; S.code = ($('cd') && $('cd').value || '').trim();
+    if (!nm) { S.err = 'اكتبي اسمك الأول.'; render(); return; }
+    if (nm.length < 2) { S.err = 'اكتبي اسمك كامل.'; render(); return; }
+    if (!code) { S.err = 'اكتبي الكود اللي وصلك من د. أمنية.'; render(); return; }
+    S.err = '';
+    setBusy(true);
+    codeOk(code).then(function (ok) {
+      if (!ok) { S.busy = false; S.err = 'الكود مش صح. راجعي الكود اللي د. أمنية بعتته على واتساب.'; render(); return; }
+      var un = genUser(nm), pin = randPin();
+      return signUp(un, tempPw()).then(function (s) {
+        return join(code, nm, s.token).then(function () {
+          return pinSet(pin, s.token).catch(function () {}).then(function () {
+            s.un = un; s.pin = pin;
+            return afterLogin(s);
+          });
+        });
+      });
+    }).catch(function (e) {
+      S.busy = false;
+      S.err = arabicError(e && e.message);
+      render();
+    });
+  }
+
+  function doLogin() {
+    var un = ($('lun') && $('lun').value || '').trim().toLowerCase();
+    var pin = western($('lpin') && $('lpin').value || '').trim();
+    S.un = un;
+    if (!un) { S.err = 'اكتبي اسم المستخدم.'; render(); return; }
+    if (!/^[0-9]{4}$/.test(pin)) { S.err = 'الـ PIN ٤ أرقام.'; render(); return; }
+    S.err = '';
+    setBusy(true);
+    pinGate(un, pin).then(function (r) {
+      if (!r || !r.ok) {
+        S.busy = false;
+        S.err = r && r.locked ? 'قفلنا الدخول ١٥ دقيقة بعد محاولات كتير. جرّبي بعد شوية.' : 'اسم المستخدم أو الـ PIN مش صح.';
+        render(); return;
+      }
+      return signIn(un + '@' + MAIL, r.pw).then(function (s) {
+        s.un = un; s.pin = pin;
+        return afterLogin(s);
+      });
+    }).catch(function (e) {
+      S.busy = false; S.err = arabicError(e && e.message); render();
+    });
+  }
+
+  function refreshAfterAction() {
+    return loadAll(S.session).then(function () { S.busy = false; render(); })
+      .catch(function () { S.busy = false; render(); });
+  }
+
+  function toggleTick(slot) {
+    if (!S.session || !S.day || !S.day.today) return;
+    var uid = S.session.uid, today = S.day.today;
+    var ticks = (S.streak && S.streak.ticks) || [];
+    var on = ticks.indexOf(slot) >= 0;
+    var url = '/rest/v1/nova_ticks?uid=eq.' + uid + '&day=eq.' + today + '&slot=eq.' + slot;
+    var p = on ? api(url, { method: 'DELETE', token: S.session.token })
+               : api('/rest/v1/nova_ticks', { method: 'POST', body: { uid: uid, day: today, slot: slot }, token: S.session.token });
+    S.busy = true;
+    p.then(function () { return refreshAfterAction(); })
+      .catch(function (e) { S.busy = false; S.err = arabicError(e && e.message); render(); });
+  }
+
+  function closeDay() {
+    setBusy(true);
+    rpc('nova_checkin', {}, S.session.token)
+      .then(function () { return refreshAfterAction(); })
+      .catch(function (e) { S.busy = false; S.err = arabicError(e && e.message); render(); });
+  }
+
+  function saveWeight() {
+    var w = western($('wt') && $('wt').value || '').replace(',', '.').trim();
+    var m = western($('mu') && $('mu').value || '').replace(',', '.').trim();
+    var wn = Number(w);
+    if (!w || isNaN(wn) || wn < 25 || wn > 400) { S.err = 'اكتبي وزنك بالأرقام (كجم).'; render(); return; }
+    S.err = '';
+    setBusy(true);
+    rpc('nova_set_weight', { p_w: wn, p_m: m ? Number(m) : null }, S.session.token)
+      .then(function () { return refreshAfterAction(); })
+      .catch(function (e) { S.busy = false; S.err = arabicError(e && e.message); render(); });
+  }
+
+  function pickPlan(id) {
+    setBusy(true);
+    rpc('nova_set_plan', { p_id: id }, S.session.token)
+      .then(function () { return refreshAfterAction(); })
+      .catch(function (e) { S.busy = false; S.err = arabicError(e && e.message); render(); });
+  }
+
+  function logout() {
+    clearSession();
+    S.session = null; S.plan = null; S.day = null; S.streak = null; S.hist = null;
+    S.name = ''; S.code = ''; S.un = ''; S.pin = '';
+    go('gate');
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-act'), val = t.getAttribute('data-val');
+    if (act === 'go:gate') { go('gate'); return; }
+    if (act === 'go:login') { go('login'); return; }
+    if (act === 'go:home') { go('home'); return; }
+    if (act === 'go:plan') { go('plan'); return; }
+    if (act === 'go:past') { go('past'); return; }
+    if (act === 'enter') { doEnter(); return; }
+    if (act === 'login') { doLogin(); return; }
+    if (act === 'tick') { toggleTick(Number(val)); return; }
+    if (act === 'close') { closeDay(); return; }
+    if (act === 'checkin') { closeDay(); return; }
+    if (act === 'weight') { saveWeight(); return; }
+    if (act === 'pickplan') { pickPlan(val); return; }
+    if (act === 'logout') { logout(); return; }
+    if (act === 'sec') { S.sec = val; S.view = 'section'; S.err = ''; render(); window.scrollTo(0, 0); return; }
+    if (act === 'sys') { S.sys = val; S.view = 'system'; S.err = ''; render(); window.scrollTo(0, 0); return; }
+    if (act === 'viewday') { S.viewDay = Number(val); S.view = 'day'; S.err = ''; render(); window.scrollTo(0, 0); return; }
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter') return;
+    var id = ev.target && ev.target.id;
+    if (id === 'cd' || id === 'nm') { ev.preventDefault(); doEnter(); }
+    if (id === 'lpin' || id === 'lun') { ev.preventDefault(); doLogin(); }
+  });
+
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('#themes .sw') : null;
+    if (b) applyTheme(b.getAttribute('data-theme'));
+  });
+
+  /* ---------- boot ---------- */
+  applyTheme(readTheme());
+  var sess = readSession();
+  if (sess) {
+    S.session = sess; S.un = sess.un || ''; S.pin = sess.pin || '';
+    S.view = 'loading'; S.busy = true; render();
+    loadAll(sess).then(function () {
+      S.busy = false;
+      if (S.view !== 'expired') S.view = 'home';
+      render();
+    }).catch(function (e) {
+      var msg = String((e && e.message) || '').toLowerCase();
+      if (e && (e.status === 401 || msg.indexOf('jwt') >= 0)) { clearSession(); S.session = null; S.busy = false; go('gate'); }
+      else { S.busy = false; S.view = 'home'; render(); }
+    });
+  } else {
+    render();
+  }
+})();
+</script>
+</body>
+</html>
