@@ -926,7 +926,7 @@ body{font-weight:600}
   window.addEventListener('popstate', function (ev) {
     var st = ev.state;
     if (!st || !st.nv) return;
-    if (st.base) { try { history.pushState(hState(), ''); } catch (e) {} return; }
+    if (st.base || ((st.view === 'gate' || st.view === 'login') && S.session && S.plan)) { try { history.pushState(hState(), ''); } catch (e) {} return; }
     var needs = !PUBLIC_VIEWS[st.view];
     H.popping = true;
     if (needs && !(S.session && S.plan)) { S.view = 'gate'; }
