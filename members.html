@@ -178,6 +178,20 @@ html[data-theme="night"] .hnote.hwarn{background:#3a2f18;border-color:#6b5426}
 .case-ico{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--pale);color:var(--deep)}
 .case-card b{display:block;font-size:15px;color:var(--ink);margin-bottom:3px}
 .case-card span{font-size:12px;color:var(--mut);line-height:1.8}
+
+/* bold + clear */
+body{font-weight:600}
+.card p,.hero p,.list li,.foot,.tip p{font-weight:700;color:var(--ink);font-size:14.5px;line-height:1.9}
+.card h3,.hero h1,.sechead h2{font-weight:900}
+.lbl{font-weight:800;color:var(--ink);font-size:13.5px}
+.input{font-weight:700;color:var(--ink)}
+.meal-t b{font-weight:900;font-size:16px}.meal-n{font-weight:800}.meal-q{font-weight:700;color:var(--ink)}
+.cta{font-weight:900;font-size:16px}.chip{font-weight:800}.chip.on{background:var(--deep);color:#fff}
+.vcard{padding:10px}.vbox{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vplay{position:absolute;inset:0;width:100%;height:100%;border:0;background-size:cover;background-position:center;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vplay span{width:58px;height:58px;border-radius:50%;background:#000a;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;padding-inline-start:4px}
+.vt{display:block;margin-top:9px;font-size:15.5px;font-weight:900;color:var(--ink)}.vc{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -211,7 +225,7 @@ html[data-theme="night"] .hnote.hwarn{background:#3a2f18;border-color:#6b5426}
     view: 'gate', err: '', busy: false,
     name: '', code: '', un: '', pin: '',
     plan: null, day: null, streak: null, hist: null,
-    sec: '', sys: '', viewDay: null, case: ''
+    vArea: '', vId: '', sec: '', sys: '', viewDay: null, case: ''
   };
 
   function $(id) { return document.getElementById(id); }
@@ -665,6 +679,30 @@ html[data-theme="night"] .hnote.hwarn{background:#3a2f18;border-color:#6b5426}
     return out + '</div>';
   }
 
+  var VID_AREAS = [
+    { k: 'belly', t: 'البطن', v: [['zqH2Ta5Dgk8', 'تمارين بطن للمبتدئين، بالعربي', 'العودة للطبيعة'], ['Pe_D9OOttVY', 'تمارين تقوية عضلات البطن ١٠ دقائق', 'أمال عبيدي'], ['1f8yoFFdkcY', 'تمرين بطن للمبتدئين بدون أدوات', 'Pamela Reif']] },
+    { k: 'legs', t: 'الفخذ والأرداف', v: [['LIYmWBqR5sc', 'السكوات: الطريقة الصحيحة والآمنة', 'كابتن أنور'], ['P1Wp6n4eIbY', 'تمرين الفخذ الداخلي والخارجي ١٠ دقائق', 'fitbymik'], ['sqnFxGq_D4w', 'تمرين أرداف في البيت ٢٠ دقيقة', 'Kaji Pm']] },
+    { k: 'arms', t: 'الذراعين', v: [['MuXJ4TnftDg', 'تمارين الذراعين في البيت، بالعربي', 'Zeinab Koubaissi'], ['NnQMFhbzYRM', 'تمرين ذراعين وقوف ١٠ دقائق', 'Katja Believe'], ['FiPkYIH1vnw', 'تمرين ذراعين كامل بدون أدوات', 'Arms Workout']] },
+    { k: 'cardio', t: 'مشي وكارديو خفيف', v: [['-woTZrfoF4M', 'تمرين جسم كامل ١٠ دقائق', 'Coach Farah'], ['PqLEST2TWss', 'مشي في البيت ١٥ دقيقة', 'Improved Health'], ['X9bd_7k0I28', 'كارديو خفيف بدون قفز', 'Lucy Wyndham-Read']] },
+    { k: 'back', t: 'الظهر والقوام', v: [['uS2gjzN0wzI', '٨ دقائق لاستقامة الظهر والقوام', 'ضحى درغام']] }
+  ];
+  function videoBlock() {
+    var area = null, i;
+    for (i = 0; i < VID_AREAS.length; i++) if (VID_AREAS[i].k === S.vArea) area = VID_AREAS[i];
+    var out = '<div class="card"><h3>فيديوهات التمرين</h3><p>اختاري المنطقة اللي عايزة تشتغلي عليها، وابدئي بالفيديو اللي يناسبك.</p><div class="chips" style="margin-top:9px">';
+    for (i = 0; i < VID_AREAS.length; i++) out += '<button class="chip' + (VID_AREAS[i].k === S.vArea ? ' on' : '') + '" data-act="varea" data-val="' + VID_AREAS[i].k + '">' + esc(VID_AREAS[i].t) + '</button>';
+    out += '</div></div>';
+    if (!area) return out;
+    for (i = 0; i < area.v.length; i++) {
+      var v = area.v[i], playing = S.vId === v[0];
+      out += '<div class="card vcard"><div class="vbox">' + (playing
+        ? '<iframe src="https://www.youtube-nocookie.com/embed/' + v[0] + '?rel=0&autoplay=1&playsinline=1" title="' + esc(v[1]) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+        : '<button class="vplay" data-act="vplay" data-val="' + v[0] + '" aria-label="تشغيل: ' + esc(v[1]) + '" style="background-image:url(https://i.ytimg.com/vi/' + v[0] + '/hqdefault.jpg)"><span>▶</span></button>') +
+        '</div><b class="vt">' + esc(v[1]) + '</b><span class="vc">' + esc(v[2]) + '</span></div>';
+    }
+    return out + '<p class="foot">التمارين دي إرشادية وبتتعمل بالراحة. لو عندك إصابة أو مشكلة صحية، اسألي د. أمنية الأول.</p>';
+  }
+
   function viewSection() {
     var p = S.plan || {};
     var sec = S.sec === 'sport' ? p.sport : S.sec === 'gain' ? p.gain : p.tips;
@@ -677,6 +715,7 @@ html[data-theme="night"] .hnote.hwarn{background:#3a2f18;border-color:#6b5426}
       for (var k = 0; k < b.items.length; k++) out += '<li>' + esc(b.items[k]) + '</li>';
       out += '</ul></div>';
     }
+    if (S.sec === 'sport') out += videoBlock();
     return out + '<p class="foot">المحتوى ده إرشادي، والخطة النهائية بتتظبط على حالتك وتحاليلك مع د. أمنية.</p>';
   }
 
@@ -991,6 +1030,8 @@ html[data-theme="night"] .hnote.hwarn{background:#3a2f18;border-color:#6b5426}
       if (mi >= 0) { toggleTick(mi); return; }
       S.fu.t[val] = !S.fu.t[val]; render(); return;
     }
+    if (act === 'varea') { S.vArea = val; S.vId = ''; render(); return; }
+    if (act === 'vplay') { S.vId = val; render(); return; }
     if (act === 'fusave') { fuSaveLocal(); return; }
     if (act === 'fusend') { fuReadInputs(); window.open(wa(fuText()), '_blank'); return; }
     if (act === 'funotes') {
