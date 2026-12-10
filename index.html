@@ -356,6 +356,17 @@ html[data-theme="night"] .hmeal{background:#2a3a4c}
 .bform textarea.bad{border-color:#d64545;background:#fff5f5}
 .bform .fe{font-weight:800}.bform .bsub,.bform .hint{font-weight:700;color:var(--ink)}
 .bform #bGo{font-weight:900;font-size:16.5px}
+
+.topnav{display:flex;flex-direction:column;gap:9px;margin:2px 0 12px}
+.tbtn{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:16px;text-decoration:none;color:#fff;box-shadow:0 12px 24px -14px #0b3550aa;border:1.5px solid #ffffff55}
+.tbtn svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tbtn span{display:flex;flex-direction:column;line-height:1.5}
+.tbtn b{font-size:17px;font-weight:900}.tbtn small{font-size:12px;font-weight:700;opacity:.95}
+.tb1{background:linear-gradient(135deg,#2f93d1,#1766a0)}
+.tb2{background:linear-gradient(135deg,#f3c25a,#d8932b);color:#3a2300}
+.tb3{background:linear-gradient(135deg,#25d366,#12a24d)}
+.tbtn:active{transform:scale(.98)}
+#courses,#members,#appview{scroll-margin-top:10px}
 </style>
 </head>
 <body>
@@ -371,7 +382,13 @@ html[data-theme="night"] .hmeal{background:#2a3a4c}
     </div>
   </header>
 
-  <section class="ihero">
+  <nav class="topnav" aria-label="القائمة الرئيسية">
+    <a class="tbtn tb1" href="#courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span><b>الكورسات</b><small>باقات المتابعة والأسعار</small></span></a>
+    <a class="tbtn tb2" href="#members"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg><span><b>المتابعة أونلاين</b><small>اشتراك ٢٥٠ جنيه، ودخول بكود</small></span></a>
+    <a class="tbtn tb3" href="#appview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>شوفي التطبيق</b><small>ثبّتيه على موبايلك</small></span></a>
+  </nav>
+
+  <section class="ihero" id="appview">
     <span class="ihero-badge">مجاني · بيتثبت في ثواني</span>
     <h1>ثبّتي التطبيق على موبايلك</h1>
     <p>الكورسات، والنظام، والتمارين، والمتابعة — كلهم في مكان واحد على شاشتك، تفتحيه في أي وقت.</p>
