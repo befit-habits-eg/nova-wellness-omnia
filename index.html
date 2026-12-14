@@ -22,6 +22,36 @@
 
 
 
+<style id="nova-games">/* ===== ألعاب ذكاء: قسم الألعاب ===== */
+.gtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.gtab{border:1.5px solid rgba(var(--sc-rgb),.35);background:var(--c-card);color:var(--sc-deep);font-family:inherit;
+  font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:999px;cursor:pointer}
+.gtab.is-on{background:linear-gradient(135deg,var(--sc),var(--sc-deep));color:#fff;border-color:transparent}
+.gpane[hidden]{display:none}
+.ghint{margin:0 0 10px;font-size:12.5px;line-height:1.95;color:var(--c-ink)}
+.ghint b{color:var(--sc-deep)}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 12px}
+.mcard{aspect-ratio:1/1;border-radius:14px;border:1.5px solid rgba(var(--sc-rgb),.35);
+  background:linear-gradient(160deg,#fff,rgba(var(--sc-rgb),.18));font-size:22px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;padding:0;font-family:inherit;color:transparent}
+.mcard.on{background:#fff;color:inherit;border-color:rgba(var(--sc-rgb),.7)}
+.mcard.ok{background:rgba(var(--sc-rgb),.24);color:inherit;border-style:solid;cursor:default}
+.pseq{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.pseq span{width:44px;height:44px;border-radius:13px;background:#fff;border:1.5px solid rgba(var(--sc-rgb),.35);
+  display:grid;place-items:center;font-size:21px}
+.pseq span.q{border-style:dashed;color:var(--sc-deep);font-weight:800;font-size:19px}
+.poptions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 6px}
+.popt{min-height:52px;border-radius:14px;border:1.5px solid rgba(var(--sc-rgb),.35);background:#fff;color:var(--c-ink);
+  font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:6px 8px;line-height:1.5}
+.popt.good{border-color:#2c6821;background:rgba(87,168,69,.20)}
+.popt.bad{border-color:#c94a3a;background:rgba(239,107,90,.16)}
+.popt[disabled]{cursor:default}
+.gnote{margin:8px 0 0;font-size:11.5px;line-height:1.85;color:var(--c-mut)}
+
+/* اللوتس بألوانها الأصلية: أزرق وأصفر ولبني (شيل الفيلتر الوردي القديم) */
+.bnav-brand img, .biz-hero-logo{filter:none !important}
+.flist.no li::before{content:"×";background:rgba(201,74,58,.14);color:#a8332a}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -69,7 +99,7 @@
 </div>
 <section class="tgrid" id="tiles" data-c="blue">
   <a class="tile t-blue" href="#courses"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><b>الكورسات</b><span>باقات المتابعة والأسعار</span></a>
-  <a class="tile t-yellow" href="#games"><svg viewBox="0 0 24 24"><path d="M7 4h10v3a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/><path d="M12 12v5"/><path d="M8 20h8"/><path d="M9.5 20v-3h5v3"/></svg><b>العب وخد خصم</b><span>لعبة ١٥ ثانية وكود خصم</span></a>
+  <a class="tile t-yellow" href="#games"><svg viewBox="0 0 24 24"><path d="M7 4h10v3a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/><path d="M12 12v5"/><path d="M8 20h8"/><path d="M9.5 20v-3h5v3"/></svg><b>العب وخد خصم</b><span>ألعاب ذكاء وكود خصم</span></a>
   <a class="tile t-gold" href="#adhkar"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg><b>الأذكار والأدعية</b><span>أدعية وأذكار ومسحة إلكترونية</span></a>
   <a class="tile t-pink" href="#features"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5A1.5 1.5 0 0 0 20 18.5z"/></svg><b>التوعية</b><span>معلومات عامة للتوعية</span></a>
   <a class="tile t-yellow" href="#members"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><b>متابعة VIP</b><span>متابعة أونلاين أسبوعية</span></a>
@@ -204,18 +234,31 @@
     <p class="sub">تغذية ومتابعة أسبوعية على واتساب، على قد يومك</p>
   </div></div>
   <div class="ncard">
-    <p class="nlead">الفايبروميالجيا والأمراض المناعية زي الروماتويد والذئبة والتصلب المتعدد بتيجي بأيام متفاوتة: يوم فيه طاقة، ويوم صعب. الأكل مش علاج ومش بديل عن دكتورك، لكن اختيارات بسيطة في اليوم بتفرق في الطاقة والالتهاب ووزن الجسم وراحة الأمعاء.</p>
-    <p class="nlead">المتابعة دي مش رجيم قاسي ولا قايمة جاهزة. بنبدأ من يومك الحقيقي: بتصحى إزاي، إمتى بتتعبى، وإيه الأكل اللي بيريّحك أو بيتعبك. وبنبني خطة أكل بسيطة على مقاسك، وبنعدّلها أسبوع بأسبوع، لأن حالة الفايبرو والأمراض المناعية بتتغير والخطة لازم تتغير معاها.</p>
+    <p class="nlead">لو عندك فايبروميالجيا أو مرض مناعي، أكيد سمعتي كلام كتير عن الأكل. حد يقولك الجلوتين هو السبب، وحد يقولك اللبن، وحد يقولك في نظام بيعالج المناعة خالص. الحقيقة أهدى من كده بكتير.</p>
+    <p class="nlead">الفايبروميالجيا حالة مزمنة، ومفيش لها شفاء لحد دلوقتي. اللي بيساعد فعلاً هو مزيج: تعليم عن الحالة، وحركة وتمرين، وعلاج نفسي زي الـCBT، وأدوية في بعض الحالات. الأكل مش بديل عن دول، لكنه حاجة تسندك: وجبات منظمة، وبروتين وألياف كفاية، وتقليل السكريات والأكل المصنع، ووزن صحي لو في زيادة، وعلاج أي نقص فيتامينات أو معادن بالتحليل ومتابعة دكتورك.</p>
+    <p class="nlead">وعشان نكون واضحين من الأول: مفيش نظام غذائي واحد اتثبت إنه «علاج» الفايبروميالجيا. ده مش رأيي، ده خلاصة مراجعات منشورة: الدليل الحالي مش كفاية لتوصية بنظام معين.</p>
+
+    <h3 class="nsub">المتابعة فيها إيه</h3>
     <ul class="flist">
-      <li>خطة أكل أسبوعية من أكل البيت اللي بتعمليه أصلاً، مش قوايم مش من حياتك</li>
-      <li>متابعة أسبوعية على واتساب: بنشوف الأعراض والنوم والطاقة، ونعدّل الخطة على أساسها</li>
-      <li>أكل بيريّح المعدة والأمعاء وبيحافظ على وزنك بالهدوء من غير حرمان</li>
-      <li>متابعة النوم والحركة الخفيفة اللي تناسب يومك، وخصوصاً في أيام الألم</li>
-      <li>سجل بسيط للأعراض والنوم والوجبات على موبايلك، تبعتي منه اللي تحبيه لد. أمنية</li>
-      <li>ترتيب الفيتامينات والمكملات اللي بتاخديها، بعد ما تتأكدي من دكتورك</li>
+      <li>تقييم أول: أكلك الحالي، نومك، حركتك، الأعراض، والأدوية اللي بتاخديها مع دكتورك.</li>
+      <li>خطة أكل على أكل البيت المصري، مش قوايم مستوردة مش هتقدري تعمليها.</li>
+      <li>متابعة أسبوعية قصيرة: ٣ أسئلة وتعديل واحد كل أسبوع.</li>
+      <li>سجل أعراض ونوم بسيط، عشان نشوف التحسن بالعين مش بالإحساس بس.</li>
+      <li>حركة لطيفة تبدأ صغيرة وتزيد بالتدريج.</li>
+      <li>خطة ليوم الفلير، وخطة للأكل بره البيت والمناسبات.</li>
     </ul>
-    <p class="note">المتابعة توعية وتغذية ومتابعة يومية فقط، مش تشخيص ولا علاج، ومش بديل عن دكتورك أو أدويتك.</p>
-    <a class="fitcta fibro-cta" href="https://wa.me/201060713242?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D9%8A%D8%A8%D8%B1%D9%88%D9%85%D9%8A%D8%A7%D9%84%D8%AC%D9%8A%D8%A7%20%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D8%A7%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D9%8A%D8%A9" target="_blank" rel="noopener">احجزي متابعات الفايبروميالجيا على واتساب</a>
+
+    <h3 class="nsub">إيه اللي مش هتلاقيه هنا</h3>
+    <ul class="flist no">
+      <li>مفيش وعد بشفاء.</li>
+      <li>مفيش «نظام سحري» ولا ديتوكس.</li>
+      <li>مفيش وقف أو تقليل أدوية من غير دكتورك.</li>
+      <li>مفيش تحاليل بتشخص الفايبروميالجيا، مفيش تحليل مخصص لها.</li>
+    </ul>
+
+    <p class="note">المحتوى ده توعية تغذوية عامة، ومش تشخيص ولا بديل عن استشارة دكتورك أو تغيير أدويتك.</p>
+    <p class="note">المصادر: مراجعة منهجية عن التدخلات الغذائية في الفايبروميالجيا (Nutrients 2020)، ومراجعة عن تأثير الأكل على الألم (Nutrients 2023)، ومراجعة عن الأنظمة المقيدة (Biomedicines 2024)، وتوصيات EULAR 2017، وإرشادات NICE NG193 (2021)، وصفحة NHS عن الفايبروميالجيا.</p>
+    <a class="fitcta fibro-cta" href="https://wa.me/201060713242?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D9%8A%D8%A8%D8%B1%D9%88%D9%85%D9%8A%D8%A7%D9%84%D8%AC%D9%8A%D8%A7%20%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D8%A7%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D9%8A%D8%A9" target="_blank" rel="noopener">احجزي متابعتك على واتساب</a>
   </div>
 </section>
 
@@ -383,7 +426,7 @@
       <div class="fcard"><button class="cardx cardx-out" data-dismiss aria-label="إخفاء">✕</button><span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.5l3-7 4 14 3-7H21"/></svg></span><b>تمارين وحركة</b><span>تمارين بيت وجيم، حرق الأنشطة، تحدي ٣٠ يوم، وعدّاد خطوات.</span></div>
       <div class="fcard"><button class="cardx cardx-out" data-dismiss aria-label="إخفاء">✕</button><span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M3 20h18"/></svg></span><b>وصفات ووجبات</b><span>فطار وغدا وعشا وسناك بمكونات موجودة في بيتك.</span></div>
       <div class="fcard"><button class="cardx cardx-out" data-dismiss aria-label="إخفاء">✕</button><span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5A1.5 1.5 0 0 0 20 18.5z"/></svg></span><b>توعية صحية</b><span>مواضيع قصيرة عن النوم، والضغط النفسي، والأكل — بلغة سهلة.</span></div>
-      <div class="fcard"><button class="cardx cardx-out" data-dismiss aria-label="إخفاء">✕</button><span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M8 12h3M9.5 10.5v3"/><circle cx="16" cy="11" r=".9"/><circle cx="18" cy="13.5" r=".9"/></svg></span><b>ألعاب وتحديات</b><span>لعبة الخصم: جولة سريعة على الفراولة، ولو كسبتي يظهرلك كود خصم ١٠ جنيه على الكورس، تقدري تنسخيه وتكملي بيه الحجز على واتساب.</span></div>
+      <div class="fcard"><button class="cardx cardx-out" data-dismiss aria-label="إخفاء">✕</button><span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M8 12h3M9.5 10.5v3"/><circle cx="16" cy="11" r=".9"/><circle cx="18" cy="13.5" r=".9"/></svg></span><b>ألعاب وتحديات</b><span>ألعاب ذكاء سريعة: الفراولة، لاقي الأزواج، كملي النمط، والحاجة الغريبة، وكل لعبة تكسبي فيها يظهرلك كود خصم بسيط على الخدمات، تنسخيه وتكملي بيه الحجز على واتساب.</span></div>
     </div>
     <p class="fnote">وكل ده عربي وإنجليزي، وبيتثبت على شاشة موبايلك زي أي تطبيق.</p>
     <div class="acc"><details><summary>التطبيق ببلاش؟</summary><p>أيوه، التطبيق نفسه مجاني. اللي بتدفعي فيه هو الكورس أو المتابعة لو حبيتي.</p></details><details><summary>بيشتغل من غير نت؟</summary><p>بعد أول مرة تفتحيها، الصفحة بتتحفظ على موبايلك وبتفتح من غير نت.</p></details><details><summary>عربي ولا إنجليزي؟</summary><p>الاتنين. وتقدري تغيري شكل التطبيق من الألوان اللي فوق.</p></details></div>
@@ -425,40 +468,86 @@
 
 <section class="biz-sec" id="games" data-c="teal">
   <div class="biz-sec-head"><div>
-    <span class="biz-kicker">لعبة</span>
+    <span class="biz-kicker">ألعاب</span>
     <h2>العب وخد خصم</h2>
-    <p class="sub">جولة ١٥ ثانية، ولو كسبتي يظهرلك كود خصم <span class="gval">١٠</span> جنيه على الكورس</p>
+    <p class="sub">ألعاب ذكاء سريعة، وكل لعبة تكسبي فيها خصم بسيط على الخدمات</p>
   </div></div>
   <div class="ncard gwrap">
-    <div class="gtop">
-      <div class="gstat">
-        <span class="gpill" id="ngScore" aria-live="polite">الفراولة: ٠</span>
-        <span class="gpill" id="ngTime">الوقت: ١٥</span>
+    <div class="gtabs" id="gTabs" role="tablist" aria-label="اختاري لعبة">
+      <button class="gtab is-on" type="button" data-game="tap" role="tab" aria-selected="true">الفراولة</button>
+      <button class="gtab" type="button" data-game="memory" role="tab" aria-selected="false">لاقي الأزواج</button>
+      <button class="gtab" type="button" data-game="pattern" role="tab" aria-selected="false">كملي النمط</button>
+      <button class="gtab" type="button" data-game="odd" role="tab" aria-selected="false">الحاجة الغريبة</button>
+    </div>
+
+    <div class="gpane" id="gp-tap">
+      <p class="ghint">١٥ ثانية، دوسي على الفراولة كل ما تظهر. <b><span class="gval" data-k="tap"></span> فراولات</b> في الوقت = خصم <b><span class="gval" data-k="tap"></span> جنيه</b>.</p>
+      <div class="gtop">
+        <div class="gstat">
+          <span class="gpill" id="ngScore" aria-live="polite">الفراولة: ٠</span>
+          <span class="gpill" id="ngTime">الوقت: ١٥</span>
+        </div>
+        <span class="gpill" id="ngBest">أحسن نتيجة: ٠</span>
       </div>
-      <span class="gpill" id="ngBest">أحسن نتيجة: ٠</span>
+      <div class="ggrid" id="ngGrid" aria-label="لعبة الفراولة">
+        <button class="gcell" type="button" aria-label="خانة ١"></button>
+        <button class="gcell" type="button" aria-label="خانة ٢"></button>
+        <button class="gcell" type="button" aria-label="خانة ٣"></button>
+        <button class="gcell" type="button" aria-label="خانة ٤"></button>
+        <button class="gcell" type="button" aria-label="خانة ٥"></button>
+        <button class="gcell" type="button" aria-label="خانة ٦"></button>
+        <button class="gcell" type="button" aria-label="خانة ٧"></button>
+        <button class="gcell" type="button" aria-label="خانة ٨"></button>
+        <button class="gcell" type="button" aria-label="خانة ٩"></button>
+      </div>
+      <button class="gbtn" id="ngStart" type="button">يلا نلعب 🍓</button>
+      <p class="gmsg" id="ngMsg" hidden></p>
     </div>
-    <div class="ggrid" id="ngGrid" aria-label="لعبة الفراولة">
-      <button class="gcell" type="button" aria-label="خانة ١"></button>
-      <button class="gcell" type="button" aria-label="خانة ٢"></button>
-      <button class="gcell" type="button" aria-label="خانة ٣"></button>
-      <button class="gcell" type="button" aria-label="خانة ٤"></button>
-      <button class="gcell" type="button" aria-label="خانة ٥"></button>
-      <button class="gcell" type="button" aria-label="خانة ٦"></button>
-      <button class="gcell" type="button" aria-label="خانة ٧"></button>
-      <button class="gcell" type="button" aria-label="خانة ٨"></button>
-      <button class="gcell" type="button" aria-label="خانة ٩"></button>
+
+    <div class="gpane" id="gp-memory" hidden>
+      <p class="ghint">اقلبي الكروت ولاقي كل زوجين. لو خلصتي الأزواج كلها = خصم <b><span class="gval" data-k="memory"></span> جنيه</b>.</p>
+      <div class="gtop">
+        <span class="gpill" id="mgFound">الأزواج: ٠ / ٦</span>
+        <span class="gpill" id="mgMoves">المحاولات: ٠</span>
+      </div>
+      <div class="mgrid" id="mgGrid" aria-label="لعبة لاقي الأزواج"></div>
+      <button class="gbtn" id="mgStart" type="button">ابدأي اللعب</button>
+      <p class="gmsg" id="mgMsg" hidden></p>
     </div>
-    <button class="gbtn" id="ngStart" type="button">يلا نلعب 🍓</button>
-    <p class="gmsg" id="ngMsg" hidden></p>
-    <div class="gwin" id="ngWin" hidden>
+
+    <div class="gpane" id="gp-pattern" hidden>
+      <p class="ghint">كملي السلسلة صح. <b>٣ إجابات صح من ٤</b> = خصم <b><span class="gval" data-k="pattern"></span> جنيه</b>.</p>
+      <div class="gtop">
+        <span class="gpill" id="pgStep">السؤال: ١ / ٤</span>
+        <span class="gpill" id="pgScore">صح: ٠</span>
+      </div>
+      <div class="pseq" id="pgSeq" aria-label="السلسلة"></div>
+      <div class="poptions" id="pgOpts"></div>
+      <p class="gmsg" id="pgMsg" hidden></p>
+      <button class="gbtn ghost" id="pgAgain" type="button" hidden>جرّبي تاني</button>
+    </div>
+
+    <div class="gpane" id="gp-odd" hidden>
+      <p class="ghint">اختاري الحاجة اللي مش من نفس النوع. <b>٢ صح من ٣</b> = خصم <b><span class="gval" data-k="odd"></span> جنيه</b>.</p>
+      <div class="gtop">
+        <span class="gpill" id="ogStep">السؤال: ١ / ٣</span>
+        <span class="gpill" id="ogScore">صح: ٠</span>
+      </div>
+      <div class="poptions" id="ogOpts"></div>
+      <p class="gmsg" id="ogMsg" hidden></p>
+      <button class="gbtn ghost" id="ogAgain" type="button" hidden>جرّبي تاني</button>
+    </div>
+
+    <div class="gwin" id="gWin" hidden>
       <h3>كسبتي يا بطلة! 🎉</h3>
-      <p class="gmsg" style="margin:0 0 2px">كودك، وبيتخصم من سعر أي كورس:</p>
-      <div class="gcode" id="ngCode">NOVA10</div>
-      <p class="gdisc" id="ngDisc">خصم ١٠ جنيه على الكورس</p>
+      <p class="gmsg" style="margin:0 0 2px">كودك، وبيتخصم من أي خدمة عندنا:</p>
+      <div class="gcode" id="gCode">NOVA10</div>
+      <p class="gdisc" id="gDisc">خصم ١٠ جنيه على الخدمات</p>
       <div class="gacts">
-        <button class="gbtn ghost" id="ngCopy" type="button">انسخي الكود</button>
-        <a class="gbtn" id="ngWa" href="https://wa.me/201060713242?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%83%D8%B3%D8%A8%D8%AA%20%D9%83%D9%88%D8%AF%20NOVA10%20%D9%81%D9%8A%20%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%83%D9%88%D8%B1%D8%B3" target="_blank" rel="noopener">احجزي بالكود على واتساب</a>
+        <button class="gbtn ghost" id="gCopy" type="button">انسخي الكود</button>
+        <a class="gbtn" id="gWa" href="https://wa.me/201060713242" target="_blank" rel="noopener">احجزي بالكود على واتساب</a>
       </div>
+      <p class="gnote">الكود بيتبعت في رسالة الواتساب لوحده، وبنأكده معاكي قبل الحجز.</p>
     </div>
   </div>
 </section>
@@ -970,110 +1059,227 @@ document.addEventListener("click", function(e){
 })();
 </script>
 <script>
-/* ===== العب وخد خصم: كل حاجة تتعدل من هنا ===== */
-var NOVA_GAME = {
-  discountEGP: 10,      /* قيمة الخصم بالجنيه */
-  code: 'NOVA10',       /* كود الخصم */
-  seconds: 15,          /* مدة الجولة */
-  target: 10,           /* عدد الفراولات اللي تكسب بيها */
-  moveEveryMs: 850      /* كل قد إيه الفراولة تتنقل */
+/* ===== ألعاب نوفا: كل الأرقام والخصومات في مكان واحد ===== */
+var NOVA_GAMES = {
+  wa: '201060713242',
+  tap:     { discountEGP: 10, code: 'NOVA10', seconds: 15, target: 10, moveEveryMs: 850 },
+  memory:  { discountEGP: 15, code: 'NOVA15', pairs: 6 },
+  pattern: { discountEGP: 10, code: 'NOVA10', rounds: 4, need: 3 },
+  odd:     { discountEGP: 5,  code: 'NOVA5',  rounds: 3, need: 2 }
 };
 (function(){
-  var G = NOVA_GAME;
-  var grid = document.getElementById('ngGrid');
-  if(!grid) return;
-  var cells = Array.prototype.slice.call(grid.querySelectorAll('.gcell'));
-  var elScore = document.getElementById('ngScore');
-  var elTime = document.getElementById('ngTime');
-  var elBest = document.getElementById('ngBest');
-  var elStart = document.getElementById('ngStart');
-  var elMsg = document.getElementById('ngMsg');
-  var elWin = document.getElementById('ngWin');
-  var elCode = document.getElementById('ngCode');
-  var elDisc = document.getElementById('ngDisc');
-  var elCopy = document.getElementById('ngCopy');
-  var elWa = document.getElementById('ngWa');
-  var running = false, score = 0, left = G.seconds, pos = -1, tick = null, move = null;
-
+  var G = NOVA_GAMES;
+  function $(id){ return document.getElementById(id); }
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
-  function paint(){
-    elScore.textContent = 'الفراولة: ' + ar(score);
-    elTime.textContent = 'الوقت: ' + ar(left);
-  }
-  function getBest(){ try { return parseInt(localStorage.getItem('novaGameBest') || '0', 10) || 0; } catch(e){ return 0; } }
-  function setBest(v){
-    var best = getBest();
-    if(v > best){ best = v; try { localStorage.setItem('novaGameBest', String(best)); } catch(e){} }
-    elBest.textContent = 'أحسن نتيجة: ' + ar(best);
-  }
-  function clearStraw(){
-    if(pos >= 0 && cells[pos]){ cells[pos].textContent = ''; cells[pos].classList.remove('on'); }
-    pos = -1;
-  }
-  function newStraw(){
-    clearStraw();
-    var next = Math.floor(Math.random() * cells.length);
-    pos = next;
-    cells[pos].textContent = '🍓';
-    cells[pos].classList.add('on');
-  }
-  function stop(){
-    running = false;
-    if(tick){ clearInterval(tick); tick = null; }
-    if(move){ clearInterval(move); move = null; }
-    clearStraw();
-  }
-  function end(){
-    stop();
-    setBest(score);
-    elStart.hidden = false;
-    elStart.textContent = 'جرّبي تاني 🍓';
-    if(score >= G.target){
-      elWin.hidden = false;
-      elMsg.hidden = true;
-      elCode.textContent = G.code;
-      elDisc.textContent = 'خصم ' + ar(G.discountEGP) + ' جنيه على الكورس';
-      var txt = encodeURIComponent('السلام عليكم، كسبت كود ' + G.code + ' في لعبة الموقع وعايزة أحجز كورس');
-      elWa.setAttribute('href', 'https://wa.me/201060713242?text=' + txt);
-    } else {
-      elWin.hidden = true;
-      elMsg.hidden = false;
-      elMsg.textContent = 'قربتي! جبتي ' + ar(score) + ' من ' + ar(G.target) + ' — جرّبي تاني، أو احجزي على واتساب على طول.';
-    }
-  }
-  function start(){
-    stop();
-    score = 0; left = G.seconds;
-    elWin.hidden = true; elMsg.hidden = true; elStart.hidden = true;
-    paint();
-    running = true;
-    newStraw();
-    move = setInterval(function(){ if(running) newStraw(); }, G.moveEveryMs);
-    tick = setInterval(function(){
-      left--; paint();
-      if(left <= 0) end();
-    }, 1000);
-  }
-  grid.addEventListener('click', function(e){
-    var c = e.target.closest ? e.target.closest('.gcell') : null;
-    if(!c || !running) return;
-    if(c === cells[pos]){ score++; paint(); newStraw(); }
-  });
-  elStart.addEventListener('click', start);
-  elCopy.addEventListener('click', function(){
-    function done(){ elCopy.textContent = 'اتنسخ ✓'; setTimeout(function(){ elCopy.textContent = 'انسخي الكود'; }, 1800); }
-    function fallback(){ elCopy.textContent = 'الكود: ' + G.code; }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(G.code).then(done, fallback);
-    } else { fallback(); }
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.gval'), function(n){ n.textContent = ar(G.discountEGP); });
-  elCode.textContent = G.code;
-  elDisc.textContent = 'خصم ' + ar(G.discountEGP) + ' جنيه على الكورس';
-  setBest(0);
-  paint();
-})();
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 
+  var winBox=$('gWin'), winCode=$('gCode'), winDisc=$('gDisc'), winWa=$('gWa'), copyBtn=$('gCopy');
+  if(!winBox) return;
+
+  function showWin(key){
+    var c=G[key];
+    winCode.textContent=c.code;
+    winDisc.textContent='خصم '+ar(c.discountEGP)+' جنيه على الخدمات';
+    winWa.setAttribute('href','https://wa.me/'+G.wa+'?text='+encodeURIComponent('السلام عليكم، كسبت كود '+c.code+' في لعبة الموقع وعايزة أحجز خدمة بخصم '+c.discountEGP+' جنيه'));
+    winBox.hidden=false;
+    if(winBox.scrollIntoView){ winBox.scrollIntoView({block:'nearest'}); }
+  }
+  function hideWin(){ winBox.hidden=true; }
+  copyBtn.addEventListener('click', function(){
+    var t=winCode.textContent;
+    function done(){ copyBtn.textContent='اتنسخ ✓'; setTimeout(function(){ copyBtn.textContent='انسخي الكود'; },1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ copyBtn.textContent='الكود: '+t; }); }
+    else { copyBtn.textContent='الكود: '+t; }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.gval'), function(n){
+    var k=n.getAttribute('data-k'); if(G[k]) n.textContent=ar(G[k].discountEGP);
+  });
+
+  /* ---------- تبويبات الألعاب ---------- */
+  var panes={tap:$('gp-tap'), memory:$('gp-memory'), pattern:$('gp-pattern'), odd:$('gp-odd')};
+  $('gTabs').addEventListener('click', function(e){
+    var b=e.target.closest?e.target.closest('.gtab'):null; if(!b) return;
+    var k=b.getAttribute('data-game'); if(!k||!panes[k]) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.gtab'), function(t){
+      var on=(t===b); t.classList.toggle('is-on',on); t.setAttribute('aria-selected', on?'true':'false');
+    });
+    for(var p in panes){ if(panes[p]) panes[p].hidden=(p!==k); }
+    hideWin(); reset(k);
+  });
+
+  /* ---------- ١) الفراولة ---------- */
+  var tap={running:false,score:0,left:G.tap.seconds,pos:-1,tick:null,move:null};
+  var cells=Array.prototype.slice.call($('ngGrid').querySelectorAll('.gcell'));
+  function tapPaint(){ $('ngScore').textContent='الفراولة: '+ar(tap.score); $('ngTime').textContent='الوقت: '+ar(tap.left); }
+  function tapClear(){ if(tap.pos>=0 && cells[tap.pos]){ cells[tap.pos].textContent=''; cells[tap.pos].classList.remove('on'); } tap.pos=-1; }
+  function tapNew(){ tapClear(); var n=Math.floor(Math.random()*cells.length); tap.pos=n; cells[n].textContent='🍓'; cells[n].classList.add('on'); }
+  function tapStop(){ tap.running=false; if(tap.tick){clearInterval(tap.tick); tap.tick=null;} if(tap.move){clearInterval(tap.move); tap.move=null;} tapClear(); }
+  function tapBest(){
+    var b=parseInt(get('novaBestTap')||'0',10)||0;
+    if(tap.score>b){ b=tap.score; set('novaBestTap',String(b)); }
+    $('ngBest').textContent='أحسن نتيجة: '+ar(b);
+  }
+  function tapReset(){
+    tapStop(); hideWin(); tap.score=0; tap.left=G.tap.seconds; tapPaint();
+    $('ngStart').hidden=false; $('ngStart').textContent='يلا نلعب 🍓'; $('ngMsg').hidden=true; tapBest();
+  }
+  function tapEnd(){
+    tapStop(); tapBest();
+    $('ngStart').hidden=false; $('ngStart').textContent='جرّبي تاني 🍓';
+    if(tap.score>=G.tap.target){ showWin('tap'); $('ngMsg').hidden=true; }
+    else { $('ngMsg').hidden=false; $('ngMsg').textContent='قربتي! جبتي '+ar(tap.score)+' من '+ar(G.tap.target)+' — جرّبي تاني.'; }
+  }
+  function tapStart(){
+    tapStop(); hideWin();
+    tap.score=0; tap.left=G.tap.seconds; $('ngMsg').hidden=true; $('ngStart').hidden=true;
+    tapPaint(); tap.running=true; tapNew();
+    tap.move=setInterval(function(){ if(tap.running) tapNew(); }, G.tap.moveEveryMs);
+    tap.tick=setInterval(function(){ tap.left--; tapPaint(); if(tap.left<=0) tapEnd(); },1000);
+  }
+  $('ngGrid').addEventListener('click', function(e){
+    var c=e.target.closest?e.target.closest('.gcell'):null; if(!c||!tap.running) return;
+    if(c===cells[tap.pos]){ tap.score++; tapPaint(); tapNew(); }
+  });
+  $('ngStart').addEventListener('click', tapStart);
+
+  /* ---------- ٢) لاقي الأزواج ---------- */
+  var EMO=['🍓','🥑','🥕','🍊','🥦','🍇'];
+  var mem={open:[],matched:0,moves:0,lock:false};
+  function memBuild(){
+    var deck=[];
+    for(var i=0;i<G.memory.pairs;i++){ var e=EMO[i%EMO.length]; deck.push(e); deck.push(e); }
+    shuffle(deck);
+    var g=$('mgGrid'); g.innerHTML='';
+    deck.forEach(function(e,i){
+      var b=document.createElement('button');
+      b.type='button'; b.className='mcard'; b.textContent=e;
+      b.setAttribute('aria-label','كرت '+(i+1)); b.setAttribute('data-v',e); g.appendChild(b);
+    });
+    mem={open:[],matched:0,moves:0,lock:false};
+    $('mgFound').textContent='الأزواج: ٠ / '+ar(G.memory.pairs);
+    $('mgMoves').textContent='المحاولات: ٠';
+    $('mgMsg').hidden=true;
+  }
+  $('mgGrid').addEventListener('click', function(e){
+    var c=e.target.closest?e.target.closest('.mcard'):null;
+    if(!c||mem.lock||c.classList.contains('ok')||c.classList.contains('on')) return;
+    c.classList.add('on'); mem.open.push(c);
+    if(mem.open.length===2){
+      mem.moves++; $('mgMoves').textContent='المحاولات: '+ar(mem.moves);
+      var a=mem.open[0], b=mem.open[1];
+      if(a.getAttribute('data-v')===b.getAttribute('data-v')){
+        a.classList.add('ok'); b.classList.add('ok'); a.classList.remove('on'); b.classList.remove('on');
+        mem.open=[]; mem.matched++;
+        $('mgFound').textContent='الأزواج: '+ar(mem.matched)+' / '+ar(G.memory.pairs);
+        if(mem.matched>=G.memory.pairs){ showWin('memory'); }
+      } else {
+        mem.lock=true;
+        setTimeout(function(){ a.classList.remove('on'); b.classList.remove('on'); mem.open=[]; mem.lock=false; }, 650);
+      }
+    }
+  });
+  $('mgStart').addEventListener('click', function(){ hideWin(); memBuild(); });
+
+  /* ---------- ٣) كملي النمط ---------- */
+  var PAT=[
+    {seq:['🍓','🥑','🍓','🥑'], a:'🍓', o:['🍓','🥑','🥕']},
+    {seq:['🥕','🥕','🥦','🥕','🥕'], a:'🥦', o:['🥦','🥕','🍊']},
+    {seq:['🍊','🍋','🍊','🍋'], a:'🍊', o:['🍋','🍊','🍇']},
+    {seq:['🍓','🍓','🥑','🍓','🍓'], a:'🥑', o:['🥑','🍓','🥦']}
+  ];
+  var pat={i:0,score:0,busy:false};
+  function patRender(){
+    var q=PAT[pat.i];
+    $('pgStep').textContent='السؤال: '+ar(pat.i+1)+' / '+ar(PAT.length);
+    $('pgScore').textContent='صح: '+ar(pat.score);
+    var s=$('pgSeq'); s.innerHTML='';
+    q.seq.forEach(function(e){ var d=document.createElement('span'); d.textContent=e; s.appendChild(d); });
+    var qm=document.createElement('span'); qm.className='q'; qm.textContent='؟'; s.appendChild(qm);
+    var o=$('pgOpts'); o.innerHTML='';
+    shuffle(q.o.slice()).forEach(function(v){
+      var b=document.createElement('button');
+      b.type='button'; b.className='popt'; b.textContent=v; b.setAttribute('data-v',v); o.appendChild(b);
+    });
+  }
+  function patStart(){ pat={i:0,score:0,busy:false}; hideWin(); $('pgMsg').hidden=true; $('pgAgain').hidden=true; patRender(); }
+  $('pgOpts').addEventListener('click', function(e){
+    var b=e.target.closest?e.target.closest('.popt'):null; if(!b||pat.busy) return;
+    var q=PAT[pat.i]; pat.busy=true;
+    var ok=(b.getAttribute('data-v')===q.a);
+    if(ok){ pat.score++; $('pgScore').textContent='صح: '+ar(pat.score); }
+    Array.prototype.forEach.call($('pgOpts').querySelectorAll('.popt'), function(x){
+      x.disabled=true;
+      if(x.getAttribute('data-v')===q.a) x.classList.add('good');
+      else if(x===b) x.classList.add('bad');
+    });
+    setTimeout(function(){
+      pat.busy=false;
+      if(pat.i+1<PAT.length){ pat.i++; patRender(); }
+      else patEnd();
+    }, 800);
+  });
+  function patEnd(){
+    $('pgStep').textContent='خلصت';
+    $('pgAgain').hidden=false;
+    if(pat.score>=G.pattern.need){ showWin('pattern'); $('pgMsg').hidden=true; }
+    else { $('pgMsg').hidden=false; $('pgMsg').textContent='جبتي '+ar(pat.score)+' من '+ar(PAT.length)+' صح، ومحتاجة '+ar(G.pattern.need)+' — جرّبي تاني.'; }
+  }
+  $('pgAgain').addEventListener('click', patStart);
+
+  /* ---------- ٤) الحاجة الغريبة ---------- */
+  var ODD=[
+    {items:['فراولة','موز','بطاطس','برتقال'], a:'بطاطس'},
+    {items:['رز','مكرونة','خبز','تفاح'], a:'تفاح'},
+    {items:['لبن','جبنة','زبادي','خيار'], a:'خيار'}
+  ];
+  var odd={i:0,score:0,busy:false};
+  function oddRender(){
+    var q=ODD[odd.i];
+    $('ogStep').textContent='السؤال: '+ar(odd.i+1)+' / '+ar(ODD.length);
+    $('ogScore').textContent='صح: '+ar(odd.score);
+    var o=$('ogOpts'); o.innerHTML='';
+    shuffle(q.items.slice()).forEach(function(v){
+      var b=document.createElement('button');
+      b.type='button'; b.className='popt'; b.textContent=v; b.setAttribute('data-v',v); o.appendChild(b);
+    });
+  }
+  function oddStart(){ odd={i:0,score:0,busy:false}; hideWin(); $('ogMsg').hidden=true; $('ogAgain').hidden=true; oddRender(); }
+  $('ogOpts').addEventListener('click', function(e){
+    var b=e.target.closest?e.target.closest('.popt'):null; if(!b||odd.busy) return;
+    var q=ODD[odd.i]; odd.busy=true;
+    var ok=(b.getAttribute('data-v')===q.a);
+    if(ok){ odd.score++; $('ogScore').textContent='صح: '+ar(odd.score); }
+    Array.prototype.forEach.call($('ogOpts').querySelectorAll('.popt'), function(x){
+      x.disabled=true;
+      if(x.getAttribute('data-v')===q.a) x.classList.add('good');
+      else if(x===b) x.classList.add('bad');
+    });
+    setTimeout(function(){
+      odd.busy=false;
+      if(odd.i+1<ODD.length){ odd.i++; oddRender(); }
+      else oddEnd();
+    }, 800);
+  });
+  function oddEnd(){
+    $('ogStep').textContent='خلصت';
+    $('ogAgain').hidden=false;
+    if(odd.score>=G.odd.need){ showWin('odd'); $('ogMsg').hidden=true; }
+    else { $('ogMsg').hidden=false; $('ogMsg').textContent='جبتي '+ar(odd.score)+' من '+ar(ODD.length)+' صح، ومحتاجة '+ar(G.odd.need)+' — جرّبي تاني.'; }
+  }
+  $('ogAgain').addEventListener('click', oddStart);
+
+  /* ---------- تشغيل أولي ---------- */
+  function reset(k){
+    if(k==='tap') tapReset();
+    else if(k==='memory'){ memBuild(); }
+    else if(k==='pattern'){ patStart(); }
+    else if(k==='odd'){ oddStart(); }
+  }
+  tapBest(); tapPaint(); memBuild(); patStart(); oddStart();
+})();
 </script>
 </body>
   </html>
