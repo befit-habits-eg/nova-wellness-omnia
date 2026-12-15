@@ -1061,3 +1061,275 @@ section[data-c] .fitcta{color:#fff !important}
 .gdisc{margin:4px 0 0;font-size:13px;font-weight:800;color:var(--sc-deep)}
 .gacts{display:grid;gap:8px;margin-top:11px}
 @media (prefers-reduced-motion: reduce){.gcell{transition:none}}
+
+/* ============ NOVA POLISH v5: per-section gradients, dark-glass panels, white type ============ */
+:root{
+  --n-white:#ffffff; --n-soft:#dcebf8;
+  --n-panel:rgba(4,20,38,.34);
+  --n-panel-line:rgba(255,255,255,.16);
+  --n-gold-hi:#ffd46f; --n-gold:#f0b02c; --n-gold-lo:#d9950f; --n-gold-ink:#17243a;
+  --n-panel-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 36px -26px rgba(0,0,0,.85);
+  --n-lift-lg: 0 2px 6px rgba(3,14,28,.16), 0 30px 60px -34px rgba(0,0,0,.85);
+}
+html{background:#08203c !important}
+body{
+  background:linear-gradient(178deg,#071a34 0%,#0b2a4e 40%,#123f6b 100%) !important;
+  background-repeat:no-repeat !important; background-size:100% 100% !important;
+  color:var(--n-white);
+}
+
+/* per-section gradient identity (same construction, different hue) */
+section[data-c="sky"]  {--g1:#07304c;--g2:#116389;--g3:#2aa2d2}
+section[data-c="blue"] {--g1:#0f1e4e;--g2:#25479a;--g3:#5786dd}
+section[data-c="ice"]  {--g1:#0a3b59;--g2:#287fae;--g3:#77c5ec}
+section[data-c="leaf"] {--g1:#13360f;--g2:#2d6822;--g3:#6bbc50}
+section[data-c="teal"] {--g1:#073c3a;--g2:#117b76;--g3:#36bbb2}
+section[data-c="sun"]  {--g1:#563a02;--g2:#96650a;--g3:#efb23a}
+
+.wrap > section[data-c]{
+  background:
+    radial-gradient(120% 58% at 88% 0%, rgba(255,255,255,.13), rgba(255,255,255,0) 62%),
+    linear-gradient(178deg, var(--g1) 0%, var(--g2) 62%, var(--g3) 100%) !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  border-radius:26px !important;
+  margin-top:-14px !important;
+  position:relative !important;
+  overflow:hidden !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), var(--n-lift-lg) !important;
+}
+.wrap > section[data-c]:first-of-type{margin-top:0 !important}
+.wrap > section[data-c]::after{
+  content:"" !important; display:block !important;
+  position:absolute; inset-inline:0; bottom:0; height:76px; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(64px 30px at 18% 100%, rgba(255,255,255,.14), rgba(255,255,255,0) 72%),
+    radial-gradient(96px 42px at 52% 104%, rgba(255,255,255,.11), rgba(255,255,255,0) 74%),
+    radial-gradient(72px 34px at 86% 100%, rgba(255,255,255,.14), rgba(255,255,255,0) 72%);
+}
+.wrap > section[data-c] > *{position:relative; z-index:1}
+
+/* nav + footer */
+.bnav{background:rgba(5,18,36,.80) !important;border-bottom:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:0 12px 30px -20px rgba(0,0,0,.9) !important;backdrop-filter:blur(14px)}
+.bnav a, .bnav-brand span, .bnav-brand small{color:#eaf5ff !important}
+.bnav-brand b{color:#ffffff !important}
+.foot{background:rgba(5,18,36,.45) !important;border-top:1px solid rgba(255,255,255,.16) !important;
+  border-radius:20px !important;backdrop-filter:blur(8px)}
+.foot, .foot *{color:#dcebf8 !important}
+.foot a{color:#ffffff !important}
+
+/* type: white everywhere on the gradient, bold + slight emboss on headings */
+section[data-c] h1, section[data-c] h2, section[data-c] h3, section[data-c] h4,
+.biz-hero h1{color:#ffffff !important; font-weight:900 !important; letter-spacing:-.2px}
+.wrap > section[data-c] h2, .biz-hero h1{
+  text-shadow:0 1px 0 rgba(0,0,0,.32), 0 8px 18px rgba(0,0,0,.30) !important;
+}
+section[data-c] p, section[data-c] li, section[data-c] .biz-lead,
+section[data-c] .nlead, section[data-c] .hlead, section[data-c] .sub,
+section[data-c] .hintro p, section[data-c] .hintro b,
+section[data-c] .ghint, section[data-c] .gmsg, section[data-c] .note,
+section[data-c] .acc details, section[data-c] .acc summary,
+section[data-c] .acc details p, section[data-c] .acc details li{
+  color:var(--n-white) !important;
+}
+section[data-c] .sub, section[data-c] .hint, section[data-c] .fe,
+section[data-c] .mut, section[data-c] small, section[data-c] .gnote,
+section[data-c] .ihero-hint{color:#cfe2f2 !important}
+
+/* gold pills */
+section[data-c] .biz-kicker, section[data-c] .chip, section[data-c] .hslog,
+section[data-c] .hchip, section[data-c] .ihero-badge, section[data-c] .biz-badge{
+  background:linear-gradient(180deg,var(--n-gold-hi),var(--n-gold)) !important;
+  color:var(--n-gold-ink) !important;
+  border:1px solid rgba(255,255,255,.45) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 10px 20px -14px rgba(0,0,0,.9) !important;
+  text-shadow:none !important;
+}
+
+/* dark glass panels: grouping with depth, text stays white */
+section[data-c] .ncard,
+section[data-c] .cl,
+section[data-c] .biz-card,
+section[data-c] .fcard,
+section[data-c] .payrow,
+section[data-c] .chk li,
+section[data-c] .acc details,
+section[data-c] .hitem,
+section[data-c] .hplan,
+section[data-c] .hintro,
+section[data-c] .hchips,
+section[data-c] .mpeek,
+section[data-c] .contact-card,
+section.hsec[data-c] .hplan{
+  background:var(--n-panel) !important;
+  border:1px solid var(--n-panel-line) !important;
+  box-shadow:var(--n-panel-shadow) !important;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  color:#ffffff !important;
+}
+section[data-c] .payrow b, section[data-c] .nsub, section[data-c] .fitout,
+section[data-c] .pr, section[data-c] .price, section[data-c] .paynum{
+  color:var(--n-gold-hi) !important;
+}
+section[data-c] .ncard .note, section[data-c] .cl .mut{color:#cfe2f2 !important}
+
+/* forms keep a solid light field so typing stays readable */
+section[data-c] .bform input, section[data-c] .bform select, section[data-c] .bform textarea,
+section[data-c] .calc input, .sheet input, .sheet select, .sheet textarea{
+  background:#ffffff !important; color:#152130 !important; border:1.5px solid rgba(255,255,255,.6) !important;
+}
+section[data-c] .bform label, section[data-c] .bform .bsub{color:#ffffff !important}
+
+/* gold primary buttons */
+section[data-c] .bk, section[data-c] .fitcta, section[data-c] .calc button,
+section[data-c] .wa-big, section[data-c] .confirm, section[data-c] #bGo,
+section[data-c] .ihero .inst, section[data-c] .msub-btn,
+section[data-c] .bform button[type=submit]{
+  background:linear-gradient(180deg,var(--n-gold-hi) 0%,var(--n-gold) 55%,var(--n-gold-lo) 100%) !important;
+  color:var(--n-gold-ink) !important; border:1px solid rgba(255,255,255,.5) !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.35) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 16px 28px -18px rgba(0,0,0,.9) !important;
+}
+
+/* tiles: bright cards that pop off the gradient */
+.tile{
+  background:linear-gradient(180deg,#ffffff 0%,#fbfdff 58%,rgba(255,255,255,.86) 100%) !important;
+  border:1px solid rgba(255,255,255,.7) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 2px 4px rgba(3,14,28,.12), 0 20px 34px -24px rgba(0,0,0,.9) !important;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.tile b{color:#132132 !important}
+.tile span{color:#4a5b6d !important}
+.tile.t-blue, .tile.t-sky{background:linear-gradient(180deg,#fff 0%,#fbfdff 56%,rgba(70,118,216,.22) 100%) !important}
+.tile.t-green{background:linear-gradient(180deg,#fff 0%,#fbfdff 56%,rgba(87,168,69,.24) 100%) !important}
+.tile.t-gold, .tile.t-yellow{background:linear-gradient(180deg,#fff 0%,#fffdf7 56%,rgba(240,182,60,.30) 100%) !important}
+.tile.t-pink{background:linear-gradient(180deg,#fff 0%,#fbfdff 56%,rgba(95,182,228,.24) 100%) !important}
+.tile:active{transform:translateY(1px)}
+@media (hover:hover){.tile:hover{transform:translateY(-2px)}}
+
+/* games */
+.gtab{background:rgba(255,255,255,.16) !important;border:1px solid rgba(255,255,255,.34) !important;
+  color:#ffffff !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 10px 20px -16px rgba(0,0,0,.9) !important}
+.gtab.is-on{background:linear-gradient(180deg,var(--n-gold-hi),var(--n-gold)) !important;color:var(--n-gold-ink) !important;
+  border-color:rgba(255,255,255,.6) !important}
+.gpill{background:rgba(255,255,255,.16) !important;border:1px solid rgba(255,255,255,.34) !important;color:#ffffff !important}
+.ghint b{color:#ffffff !important}
+.gcell{background:rgba(255,255,255,.15) !important;border:1.5px dashed rgba(255,255,255,.45) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25) !important;color:#fff !important}
+.gcell.on{background:rgba(255,255,255,.34) !important;border-style:solid !important}
+.mcard{background:rgba(255,255,255,.18) !important;border:1.5px solid rgba(255,255,255,.34) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28) !important;color:transparent !important}
+.mcard.on{background:#ffffff !important;color:inherit !important}
+.mcard.ok{background:rgba(255,255,255,.34) !important;color:inherit !important;border-style:solid !important}
+.popt{background:rgba(255,255,255,.95) !important;border:1px solid rgba(255,255,255,.55) !important;color:#152130 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 10px 20px -16px rgba(0,0,0,.8) !important}
+.popt.good{background:rgba(158,232,176,.96) !important;border-color:#2c6821 !important;color:#123b12 !important}
+.popt.bad{background:rgba(255,182,172,.96) !important;border-color:#c94a3a !important;color:#5a140e !important}
+.gbtn{background:linear-gradient(180deg,var(--n-gold-hi),var(--n-gold)) !important;color:var(--n-gold-ink) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 16px 28px -18px rgba(0,0,0,.9) !important}
+.gbtn.ghost{background:rgba(255,255,255,.16) !important;color:#ffffff !important;border:1px solid rgba(255,255,255,.4) !important;box-shadow:none !important}
+.gwin{background:#ffffff !important;border:1px solid rgba(255,255,255,.7) !important}
+.gwin h3, .gwin .gmsg, .gwin .gdisc{color:#152130 !important;text-shadow:none !important}
+.gwin h3{color:var(--sc-deep) !important}
+.gcode{background:#ffffff !important;color:var(--sc-deep) !important;border:2px dashed rgba(21,33,48,.35) !important}
+
+/* misc */
+.wrap > section[data-c]::before{opacity:.34 !important;background-color:#ffffff !important}
+h2::before{opacity:.92 !important;background-color:#ffffff !important}
+.picks-card{background:linear-gradient(180deg,#ffffff,#eef6fc) !important;color:#152130 !important}
+.picks-t{color:var(--c-brand-deep) !important}
+.picks-d{color:#152130 !important}
+.picks-b{background:linear-gradient(180deg,var(--n-gold-hi),var(--n-gold)) !important;color:var(--n-gold-ink) !important}
+#contact{background:linear-gradient(165deg,#071a34 0%,#0d2f5c 60%,#155a8c 100%) !important;border-color:rgba(255,255,255,.20) !important}
+#contact .num{color:var(--n-gold-hi) !important}
+#contact .wa-big, #contact .btn-soft{color:var(--n-gold-ink) !important}
+
+/* ---- health-section internals on the gradient ---- */
+section[data-c] .hnote,
+section[data-c] .hsteps,
+section[data-c] .hmeals,
+section[data-c] .hmeal,
+section[data-c] .htwo > div,
+section[data-c] .hplan,
+section[data-c] .hintro,
+section[data-c] .hchips{
+  background:var(--n-panel) !important;
+  border:1px solid var(--n-panel-line) !important;
+  box-shadow:var(--n-panel-shadow) !important;
+  color:#ffffff !important;
+}
+section[data-c] .hitem b,
+section[data-c] .hsteps b,
+section[data-c] .hmeal b,
+section[data-c] .hnote b,
+section[data-c] .htwo b,
+section[data-c] .hplan b,
+section[data-c] .acc details > summary,
+section[data-c] .acc details summary{
+  color:#ffffff !important; font-weight:800 !important;
+}
+section[data-c] .hitem p,
+section[data-c] .hnote p,
+section[data-c] .hsteps li,
+section[data-c] .hmeal span,
+section[data-c] .htwo p,
+section[data-c] .hplan p,
+section[data-c] .acc details p,
+section[data-c] .acc details li{color:#e2eefa !important}
+section[data-c] .acc details > summary::after{color:#ffffff !important}
+section[data-c] .hitem .hic{background:rgba(255,255,255,.16) !important;border-color:rgba(255,255,255,.30) !important}
+
+/* ---- list cards (fibro follow-up etc.) ---- */
+section[data-c] .flist li{
+  background:var(--n-panel) !important;
+  border:1px solid var(--n-panel-line) !important;
+  box-shadow:var(--n-panel-shadow) !important;
+  color:#ffffff !important; font-weight:600;
+}
+section[data-c] .flist li::before{background:rgba(255,255,255,.20) !important;color:#ffffff !important}
+section[data-c] .flist.no li::before{background:rgba(255,120,110,.35) !important;color:#ffffff !important}
+
+/* re-assert the section gradient over legacy per-section washes (higher specificity) */
+.wrap > section[data-c][data-c]{
+  background:
+    radial-gradient(120% 58% at 88% 0%, rgba(255,255,255,.13), rgba(255,255,255,0) 62%),
+    linear-gradient(178deg, var(--g1) 0%, var(--g2) 62%, var(--g3) 100%) !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  border-radius:26px !important;
+  margin-top:-14px !important;
+  overflow:hidden !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), var(--n-lift-lg) !important;
+}
+
+/* ---- form + payment text on dark panels ---- */
+section[data-c] .note,
+section[data-c] .sub,
+section[data-c] .bsub,
+section[data-c] .hint,
+section[data-c] .biz-sec-head .sub{color:rgba(255,255,255,.88) !important}
+section[data-c] label{color:#ffffff !important;font-weight:800 !important;text-shadow:0 1px 2px rgba(0,0,0,.45) !important}
+section[data-c] .payrow b{color:#ffffff !important}
+section[data-c] .payrow span{color:rgba(255,255,255,.93) !important}
+section[data-c] .payrow .need{color:#ffe6a8 !important}
+section[data-c] .nsub,
+section[data-c] h3{color:#ffffff !important}
+section[data-c] .fe{color:#ffd9d2 !important}
+section[data-c] .bform h2{color:#ffffff !important}
+section[data-c] .bform{background:transparent !important;border:0 !important;box-shadow:none !important}
+
+/* ---- FAQ / accordion cards: keep light card with dark text ---- */
+section[data-c] .acc{background:#ffffff !important;border:1px solid rgba(255,255,255,.55) !important;color:#0b1f33 !important}
+section[data-c] .acc summary{color:#0b1f33 !important;font-weight:800 !important}
+section[data-c] .acc summary::after{color:#0b1f33 !important}
+section[data-c] .acc p{color:#27425a !important}
+section[data-c] .acc details[open] summary{color:#0b3d6b !important}
+
+/* ---- FAQ details + footer links ---- */
+section[data-c] details{background:#ffffff !important;border:1px solid rgba(255,255,255,.6) !important;border-radius:14px !important;color:#0b1f33 !important;box-shadow:0 6px 16px rgba(3,18,36,.22) !important}
+section[data-c] details summary{color:#0b1f33 !important;font-weight:800 !important}
+section[data-c] details p{color:#27425a !important}
+.foot a{color:#0b2a44 !important}
+.foot a svg{color:#0b2a44 !important}
+.foot{color:rgba(255,255,255,.92) !important}
+.foot a span,.foot a *{color:#0b2a44 !important}
