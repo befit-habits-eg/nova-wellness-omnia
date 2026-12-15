@@ -1110,6 +1110,7 @@ document.addEventListener("click", function(e){
     setTimeout(function(){box.hidden=true;},380);
   }
   function show(){
+    if(lsGet(K_DONE)) return;
     if(shownNow) return;
     if(shown>=3) return;
     if(busy()){retry=setTimeout(show,8000);return;}
@@ -1124,7 +1125,8 @@ document.addEventListener("click", function(e){
     ssSet(K_N,String(shown)); ssSet(K_I,String((i+1)%COURSES.length));
   }
   document.getElementById('picksX').addEventListener('click',function(){
-    lsSet(K_UNTIL,String(Date.now()+3*24*60*60*1000));
+    lsSet(K_DONE,'1');
+    lsSet(K_UNTIL,'0');
     if(retry){clearTimeout(retry);retry=null;}
     hide();
   });
