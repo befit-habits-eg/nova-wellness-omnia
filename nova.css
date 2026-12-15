@@ -1600,3 +1600,22 @@ html[data-theme="night"] section[data-c="sun"] {--g1:#1a1204;--g2:#3a2a06;--g3:#
 .ugate{margin-bottom:4px}
 .urow{margin-top:10px}
 .uerr{margin-top:10px !important}
+
+/* ---- «اقتراح سريع»: compact dismissible strip on phones ---- */
+@media (max-width:560px){
+  .picks{padding:0 10px calc(10px + env(safe-area-inset-bottom,0px)) !important}
+  .picks-card{max-width:none !important;border-radius:18px !important;padding:11px 12px 12px !important;
+    display:flex !important;flex-direction:column !important;gap:0 !important;
+    box-shadow:0 -10px 30px rgba(3,12,24,.35) !important}
+  .picks-k{font-size:9.5px !important;padding:2px 8px !important;margin-bottom:5px !important}
+  .picks-t{margin-top:2px !important;font-size:14.5px !important;line-height:1.35 !important;padding-inline-end:44px !important}
+  .picks-d{margin-top:3px !important;font-size:11.5px !important;line-height:1.55 !important;
+    display:-webkit-box !important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .picks-f{margin-top:9px !important;gap:8px !important}
+  .picks-p{font-size:13px !important}
+  .picks-b{padding:9px 13px !important;font-size:12.5px !important;border-radius:11px !important;white-space:nowrap}
+  .picks-x{width:40px !important;height:40px !important;top:6px !important;inset-inline-start:auto !important;
+    inset-inline-end:6px !important;background:rgba(9,26,44,.10) !important;border:1px solid rgba(9,26,44,.22) !important;
+    color:#0b2233 !important;display:flex !important;align-items:center !important;justify-content:center !important}
+  .picks-x svg{width:17px !important;height:17px !important}
+}
