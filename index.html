@@ -12,7 +12,9 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="نوفا ويلنس" />
-<link rel="stylesheet" href="./nova.css" />
+<link rel="stylesheet" href="./nova.css?v=16" />
+<link rel="stylesheet" href="./nova-img-plan.css?v=1" />
+<link rel="stylesheet" href="./nova-img-how.css?v=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -69,6 +71,7 @@
       <a href="#booking">الحجز</a>
     </nav>
     <a class="bnav-wa" href="https://wa.me/201060713242" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4"/></svg><span>واتساب</span></a>
+    <button class="bnav-burger" id="bnavBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="bnavLinks"><span></span><span></span><span></span></button>
   </div>
 </header>
 <section class="biz-hero" id="top" data-c="sky">
@@ -80,6 +83,27 @@
   <div class="cta-row">
     <a class="btn-wa" href="https://wa.me/201060713242" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4"/></svg><span>كلّميني على واتساب</span></a>
     <a class="btn-soft" href="#courses">شوفي الكورسات</a>
+  </div>
+
+  <div class="hero-sec">
+    <a class="hsec-btn" href="#usage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5v-10Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5v-10Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>طريقة استخدام الكورس</span></a>
+    <a class="hsec-btn" href="#online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 9 9 0 0 1-3.7-.8L3 21l1.9-5.3a8.2 8.2 0 0 1-1-4A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.6" cy="11.4" r="1.1" fill="currentColor"/><circle cx="12.5" cy="11.4" r="1.1" fill="currentColor"/><circle cx="16.4" cy="11.4" r="1.1" fill="currentColor"/></svg><span>كيفية حجز المتابعات الأونلاين</span></a>
+  </div>
+
+  <div class="inst-top">
+    <button class="inst-main" id="installBtnTop" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>تثبيت التطبيق</span>
+    </button>
+    <button class="inst-ios" id="instIosBtn" type="button" aria-expanded="false" aria-controls="instIosPanel">كيفية تثبيت التطبيق على آيفون</button>
+    <div class="inst-ios-panel" id="instIosPanel" hidden>
+      <ol>
+        <li>افتحي اللينك على متصفح <b>Safari</b>. لو فتحتيه من انستجرام أو فيسبوك، دوسي على النقط التلاتة فوق واختاري «فتح في Safari» — التثبيت مش بيشتغل من جوه المتصفح اللي جوه التطبيقات دي.</li>
+        <li>دوسي على زرار <b>المشاركة</b> (المربع اللي فيه سهم لفوق) تحت في النص.</li>
+        <li>انزلي شوية في القايمة واختاري <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+        <li>دوسي <b>إضافة</b> فوق على اليمين، وهتلاقي أيقونة نوفا على شاشتك.</li>
+      </ol>
+    </div>
   </div>
 </section>
 <div class="trust">
@@ -195,6 +219,53 @@
     <div class="tm" id="timer"></div>
     <button data-book="follow" data-name="متابعة أونلاين (عرض الشهر)" data-price="٢٥٠">احجزي المتابعة بـ٢٥٠ جنيه</button>
   </section>
+<section class="usec" id="usage" data-c="teal">
+  <div class="biz-sec-head"><div>
+    <span class="biz-kicker">لعملاء الكورسات</span>
+    <h2>طريقة استخدام الكورسات</h2>
+    <p class="sub">النظام الغذائي وطريقة الاستخدام — مفتوح بكود بيوصلك مع كورسك</p>
+  </div></div>
+  <div class="ugate" id="uGate">
+    <label for="uCode">اكتبي الكود اللي وصلك مع الكورس</label>
+    <div class="urow">
+      <input id="uCode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KORS-0000" aria-describedby="uErr" />
+      <button id="uGo" type="button">افتحي</button>
+    </div>
+    <p class="uerr" id="uErr" hidden>الكود مش مظبوط. راجعيه، ولو مش وصلك ابعتيلنا على واتساب.</p>
+  </div>
+  <div class="ubody" id="uBody" hidden>
+    <div class="ucard">
+      <b>نظام غذائي ٧ أيام — كورس السد الميني</b>
+      <div class="uimg uimg-plan" role="img" aria-label="نظام غذائي سبعة أيام مع كورس السد الميني"></div>
+      <button class="uopen" type="button" data-img="plan">افتحيها بحجم كامل</button>
+    </div>
+    <div class="ucard">
+      <b>طريقة الاستخدام — كورس السد الميني</b>
+      <div class="uimg uimg-how" role="img" aria-label="طريقة استخدام كورس السد الميني"></div>
+      <button class="uopen" type="button" data-img="how">افتحيها بحجم كامل</button>
+    </div>
+    <p class="unote">الكود بيفضل مفتوح على الجهاز ده. لو مسحتيه أو فتحتي من جهاز تاني، اكتبيه تاني.</p>
+  </div>
+</section>
+
+<section class="biz-sec onsec" id="online" data-c="ice">
+  <div class="biz-sec-head"><div>
+    <span class="biz-kicker">المتابعات الأونلاين</span>
+    <h2>كيفية حجز المتابعات الأونلاين</h2>
+    <p class="sub">من أول رسالة لحد خطة الأكل — كله على واتساب</p>
+  </div></div>
+  <div class="onsteps">
+    <div class="onstep"><span class="onn">١</span><div><b>تختاري «متابعة أونلاين»</b><span>من استمارة الحجز تحت، أو تبعتيلي على واتساب على طول ومش لازم تكملي الاستمارة.</span></div></div>
+    <div class="onstep"><span class="onn">٢</span><div><b>أرد عليك</b><span>أسألك على حالتك وهدفك وتاريخك الصحي والأكل اللي بتحبيه، عشان الخطة تبقى على مقاسك.</span></div></div>
+    <div class="onstep"><span class="onn">٣</span><div><b>نتفق على الموعد والدفع</b><span>بنحدد ميعاد أول جلسة، والدفع فودافون كاش على <span dir="ltr">01008615980</span>.</span></div></div>
+    <div class="onstep"><span class="onn">٤</span><div><b>نبدأ المتابعة</b><span>خطة أكل واضحة، ومتابعة كل أسبوع بتعديلات، ورد على أسئلتك على واتساب في أي وقت.</span></div></div>
+  </div>
+  <div class="oncta">
+    <a class="on-main" href="#booking">استمارة الحجز</a>
+    <a class="on-wa" href="https://wa.me/201060713242" target="_blank" rel="noopener">كلميني على واتساب</a>
+  </div>
+  <p class="onnote">المتابعة أونلاين مش بديل عن زيارة الطبيب، ولو في حالة محتاجة متابعة طبية بقولك عليها.</p>
+</section>
 <section class="biz-sec" id="how" data-c="sky">
   <div class="biz-sec-head">
     <div>
@@ -222,7 +293,19 @@
 <section class="hsec" id="fibro" data-c="blue"><button class="cardx cardx-in" data-dismiss aria-label="إخفاء">✕</button>
     <h2>فايبروميالجيا (الألم المزمن)</h2>
     <p class="hlead">ألم منتشر وإرهاق ونوم مش مستريح — واللي بيساعد فعلاً</p>
-<div class="hintro"><b>مش خيال، ومش ضعف</b><p>الفايبروميالجيا حالة ألم مزمن بيخلي الجهاز العصبي يبالغ في إحساسه بالألم والإرهاق. مفيش تحليل بيشخصها لوحده — التشخيص قرار طبيب بعد ما يستبعد أسباب تانية. الخبر الحلو إن الحركة المناسبة والنوم والهدوء النفسي بيفرقوا فعلاً.</p></div><h3>🔎 أعراض شائعة</h3><div class="hchips"><span class="hchip">ضباب ذهني وصعوبة تركيز</span><span class="hchip">إرهاق شديد ومستمر</span><span class="hchip">اضطرابات نوم: أرق أو انقطاع النوم</span><span class="hchip">قولون عصبي ومشاكل هضم</span><span class="hchip">قلق واكتئاب</span><span class="hchip">تنميل ووخز في الأطراف</span><span class="hchip">حساسية زايدة للضوء والصوت</span><span class="hchip">ألم عميق ومنتشر في العضلات</span><span class="hchip">صداع توتر مستمر</span></div><h3>✅ اللي بيساعد فعلاً</h3><div class="hgrid"><div class="hitem"><span class="hic">🏃</span><div><b>برنامج تمارين مناسب لحالتك</b><p>هوائي أو مقاومة أو الاتنين مع بعض. الفايدة: بيقلل الألم وبيحسن النوم والمزاج والحياة اليومية. NICE بتوصي ببرنامج جماعي بإشراف مختص.</p></div></div><div class="hitem"><span class="hic">🧠</span><div><b>علاج كلامي: CBT أو ACT</b><p>الفايدة: بيساعدوا على الألم والنوم والتعامل مع الأفكار والمشاعر. بيتقدموا من مختص مدرَّب.</p></div></div><div class="hitem"><span class="hic">🌿</span><div><b>استرخاء وتنفس عميق وتأمل</b><p>الفايدة: بيقللوا التوتر، والتوتر بيزود الأعراض والنوبات. حاولي تخصصي وقت كل يوم، ووقت هادي قبل النوم.</p></div></div><div class="hitem"><span class="hic">😴</span><div><b>نوم منظم</b><p>تصحيحي في نفس الميعاد، روتين قبل النوم، وأوضة هادية ومظلمة. ابعدي عن الكافيين والنيكوتين والكحول بالليل وعن الوجبات التقيلة.</p></div></div><div class="hitem"><span class="hic">💊</span><div><b>أدوية بوصفة طبيب</b><p>مضادات اكتئاب بجرعات معينة (زي أميتريبتيلين أو دولوكسيتين) بتساعد في الألم والنوم، والطبيب بيوازن الفايدة والضرر. متتاخدش من غير طبيب.</p></div></div><div class="hitem"><span class="hic">📍</span><div><b>وخز بالإبر (أكيوبانكشر)</b><p>ممكن يخفف الألم عند بعض الناس. تأثيره اتشاف لحد 3 شهور، ومش متاح في كل مكان.</p></div></div><div class="hitem"><span class="hic">🤝</span><div><b>دعم ومجموعات</b><p>الكلام مع ناس عندها نفس الحالة بيساعد نفسيًا. لو حاسة إنك محتاجة حد، متستنيش.</p></div></div></div><h3>🚫 اللي مش بيساعد (أو مش مثبت)</h3><div class="hnote hwarn"><b>بحسب NICE</b><ul class="hlist"><li>✗ مسكنات زي الباراسيتامول، ومضادات الالتهاب، والأفيونيات، والبنزوديازيبينات: NICE مش بتوصي ببدايتها للألم المزمن الأولي.</li><li>✗ أجهزة TENS والموجات فوق الصوتية: مفيش دليل كافي إنها بتنفع.</li><li>✗ أي مكمل أو عشبة قبل ما تجربيها: اسألي طبيبك الأول، خصوصًا لو بتاخدي أدوية تانية.</li></ul></div><h3>🌿 وقت النوبة</h3><div class="hsteps"><div class="hitem"><span class="hic">🛑</span><div><b>متحاربيش النوبة</b><ul class="hlist"><li>اعترفي إن دي نوبة قلق</li><li>قولي لنفسك: دي مزعجة بس مش خطيرة</li><li>كل ما قاومتِ أقل، بتعدّي أسرع — الجهاز العصبي بيهدى بالأمان مش بالضغط</li></ul></div></div><div class="hitem"><span class="hic">🖐️</span><div><b>ارجعي لجسمك وللّحظة الحالية</b><ul class="hlist"><li>بصّي حواليك وعدّي 5 حاجات شايفاها</li><li>امسكي حاجة باردة أو تقيلة</li><li>حطّي رجلك على الأرض وحسّي بوزن جسمك</li><li>دي إشارات للمخ إنك مش في خطر</li></ul></div></div><div class="hitem"><span class="hic">🌬️</span><div><b>النفس… بس بالطريقة الصح</b><ul class="hlist"><li>شهيق من الأنف 4 ثواني</li><li>حبس النفس ثانيتين</li><li>زفير بطيء من الفم 6–8 ثواني</li><li>كمّلي 3–5 دقايق حتى لو حاسة إنها مش نافعة، الجسم بيستجيب قبل العقل</li></ul></div></div><div class="hitem"><span class="hic">🕰️</span><div><b>نظّمي يومك قبل ما النوبة تيجي</b><ul class="hlist"><li>نوم في مواعيد قريبة من بعض</li><li>وجبات صغيرة ومنتظمة، من غير جوع طويل</li><li>كافيين أقل: قهوة وشاي ومشروبات طاقة</li><li>خففي التوتر المتراكم قبل ما يتكدّس</li></ul></div></div><div class="hitem"><span class="hic">🚶‍♀️</span><div><b>حركة هادية… مش رياضة عنيفة</b><ul class="hlist"><li>مشي خفيف</li><li>تمطيط بسيط</li><li>يوجا هادية وتنفس</li><li>الحركة بتفرّغ التوتر المخزون في الجسم</li></ul></div></div><div class="hitem"><span class="hic">💗</span><div><b>افصلي بين القلق والقلب</b><ul class="hlist"><li>نوبات القلق بوجع في الصدر وخفقان وخوف</li><li>لو فحوصاتك سليمة وطبيب القلب مطمنك، يبقى اللي بيحصل عصبي مش قلبي</li><li>ولو الألم جديد أو مستمر، اطمني بالفحص الأول</li></ul></div></div></div><h3>🍽️ نموذج يوم أكل</h3><div class="hmeals"><div class="hmeal"><b>الفطار</b><span>شوفان بالحليب مع توت ومكسرات</span></div><div class="hmeal"><b>سناك</b><span>فاكهة أو حفنة مكسرات</span></div><div class="hmeal"><b>الغدا</b><span>سمك مشوي + أرز + سلطة خضرا</span></div><div class="hmeal"><b>العشا</b><span>شوربة خضار أو عدس + زبادي يوناني</span></div></div><div class="htwo"><div><b>✅ أكل يفيد</b><ul class="hlist"><li>سمك دهني غني بأوميغا 3</li><li>زيت زيتون بكر</li><li>خضار ورقية</li><li>مكسرات</li><li>فواكه ملونة</li><li>حبوب كاملة</li><li>كركم وزنجبيل</li></ul></div><div><b>🚫 قللي منه</b><ul class="hlist"><li>حلويات وسكريات</li><li>مقليات</li><li>لحوم مصنعة</li><li>مشروبات غازية</li><li>كافيين زيادة</li><li>كحول</li><li>دقيق أبيض</li></ul></div></div><h3>🧠 ليه بحس كده؟</h3><div class="hgrid"><div class="hitem"><span class="hic">🧠</span><div><b>حساسية الجهاز العصبي</b><p>زي ما الجهاز العصبي ممكن يبالغ في إحساسه بالألم، بعض الناس بيلاقوا رد فعلهم العاطفي للمواقف اليومية أكبر من المتوقع.</p></div></div><div class="hitem"><span class="hic">💤</span><div><b>نوم مش مستريح</b><p>النوم المتقطع أو غير العميق بيأثر على تنظيم المشاعر والتركيز والتحمل.</p></div></div><div class="hitem"><span class="hic">🔋</span><div><b>إرهاق متراكم</b><p>الألم والإرهاق بياكلوا طاقة اليوم، ولما الطاقة تقل المساحة اللي بتتحملي بيها الضغط بتقل.</p></div></div><div class="hitem"><span class="hic">🌡️</span><div><b>استجابة الجسم للتوتر</b><p>لما الجسم يفضل في حالة تأهب، الضيق بييجي أسرع والتهدئة بتاخد وقت أطول.</p></div></div><div class="hitem"><span class="hic">💭</span><div><b>القلق والاكتئاب المصاحبين</b><p>القلق والاكتئاب أكتر شيوعًا مع الألم المزمن وبيرفعوا التقلبات، بس وجود الفايبروماليجيا لوحده مش معناه اضطراب نفسي.</p></div></div></div><h3>⚡ لما الأعراض تزيد (الفلير)</h3><div class="hnote hcalm"><b>خطة الفلير</b><ul class="hlist"><li>الفلير جزء من الحالة: الأعراض بتزيد وتقل، وممكن ييجي من غير سبب واضح.</li><li>ارجعي لخطة طبيبك: لو الفلير جديد أو مختلف، اطلبي إعادة تقييم.</li><li>ما توقفيش الحركة خالص: تمارين مناسبة لحالتك بتساعد على المدى الطويل.</li><li>استرخاء ونوم منتظم: التوتر وقلة النوم بيزودوا الأعراض.</li><li>لو ظهرت أعراض جديدة، افحصيها ومتأجليهاش.</li></ul></div><h3>🌱 عادات صغيرة بتفرق</h3><div class="hchips"><span class="hchip">مية كفاية على مدار اليوم</span><span class="hchip">حركة خفيفة كل يوم</span><span class="hchip">نوم وصحيان في نفس المواعيد</span><span class="hchip">تهدئة التوتر: تنفس، مشي، تأمل</span><span class="hchip">الحفاظ على وزن صحي</span></div><p class="hsrc">المصادر: <a href="https://www.nhs.uk/conditions/fibromyalgia/self-help/" target="_blank" rel="noopener" dir="ltr">NHS — الفايبروماليجيا: مساعدة ذاتية</a> · <a href="https://www.nhs.uk/conditions/fibromyalgia/treatment/" target="_blank" rel="noopener" dir="ltr">NHS — الفايبروماليجيا: العلاج</a> · <a href="https://www.nice.org.uk/guidance/ng193/chapter/recommendations" target="_blank" rel="noopener" dir="ltr">NICE NG193 — توصيات الألم المزمن</a> · <a href="https://www.nhs.uk/mental-health/conditions/panic-disorder/" target="_blank" rel="noopener" dir="ltr">NHS — نوبات الهلع</a></p>
+<div class="hintro"><b>مش خيال، ومش ضعف</b><p>الفايبروميالجيا حالة ألم مزمن بيخلي الجهاز العصبي يبالغ في إحساسه بالألم والإرهاق. مفيش تحليل بيشخصها لوحده — التشخيص قرار طبيب بعد ما يستبعد أسباب تانية. الخبر الحلو إن الحركة المناسبة والنوم والهدوء النفسي بيفرقوا فعلاً.</p></div><div class="fibro-offer">
+  <span class="fo-kicker">متابعة الفايبروميالجيا والأمراض المناعية</span>
+  <div class="fo-price"><b>٥٠٠</b><span>جنيه — سعر المتابعة</span></div>
+  <ul class="fo-list">
+    <li>الدعم الغذائي المناسب</li>
+    <li>الدعم النفسي</li>
+    <li>مكالمة أسبوعية</li>
+    <li>تطبيقات عملية لتخفيف الضغط النفسي</li>
+    <li>توعية بكل ما يحمله المرض</li>
+  </ul>
+  <a class="fo-cta" href="https://wa.me/201060713242" target="_blank" rel="noopener">احجزي على واتساب — 01060713242</a>
+</div>
+<h3>🔎 أعراض شائعة</h3><div class="hchips"><span class="hchip">ضباب ذهني وصعوبة تركيز</span><span class="hchip">إرهاق شديد ومستمر</span><span class="hchip">اضطرابات نوم: أرق أو انقطاع النوم</span><span class="hchip">قولون عصبي ومشاكل هضم</span><span class="hchip">قلق واكتئاب</span><span class="hchip">تنميل ووخز في الأطراف</span><span class="hchip">حساسية زايدة للضوء والصوت</span><span class="hchip">ألم عميق ومنتشر في العضلات</span><span class="hchip">صداع توتر مستمر</span></div><h3>✅ اللي بيساعد فعلاً</h3><div class="hgrid"><div class="hitem"><span class="hic">🏃</span><div><b>برنامج تمارين مناسب لحالتك</b><p>هوائي أو مقاومة أو الاتنين مع بعض. الفايدة: بيقلل الألم وبيحسن النوم والمزاج والحياة اليومية. NICE بتوصي ببرنامج جماعي بإشراف مختص.</p></div></div><div class="hitem"><span class="hic">🧠</span><div><b>علاج كلامي: CBT أو ACT</b><p>الفايدة: بيساعدوا على الألم والنوم والتعامل مع الأفكار والمشاعر. بيتقدموا من مختص مدرَّب.</p></div></div><div class="hitem"><span class="hic">🌿</span><div><b>استرخاء وتنفس عميق وتأمل</b><p>الفايدة: بيقللوا التوتر، والتوتر بيزود الأعراض والنوبات. حاولي تخصصي وقت كل يوم، ووقت هادي قبل النوم.</p></div></div><div class="hitem"><span class="hic">😴</span><div><b>نوم منظم</b><p>تصحيحي في نفس الميعاد، روتين قبل النوم، وأوضة هادية ومظلمة. ابعدي عن الكافيين والنيكوتين والكحول بالليل وعن الوجبات التقيلة.</p></div></div><div class="hitem"><span class="hic">💊</span><div><b>أدوية بوصفة طبيب</b><p>مضادات اكتئاب بجرعات معينة (زي أميتريبتيلين أو دولوكسيتين) بتساعد في الألم والنوم، والطبيب بيوازن الفايدة والضرر. متتاخدش من غير طبيب.</p></div></div><div class="hitem"><span class="hic">📍</span><div><b>وخز بالإبر (أكيوبانكشر)</b><p>ممكن يخفف الألم عند بعض الناس. تأثيره اتشاف لحد 3 شهور، ومش متاح في كل مكان.</p></div></div><div class="hitem"><span class="hic">🤝</span><div><b>دعم ومجموعات</b><p>الكلام مع ناس عندها نفس الحالة بيساعد نفسيًا. لو حاسة إنك محتاجة حد، متستنيش.</p></div></div></div><h3>🚫 اللي مش بيساعد (أو مش مثبت)</h3><div class="hnote hwarn"><b>بحسب NICE</b><ul class="hlist"><li>✗ مسكنات زي الباراسيتامول، ومضادات الالتهاب، والأفيونيات، والبنزوديازيبينات: NICE مش بتوصي ببدايتها للألم المزمن الأولي.</li><li>✗ أجهزة TENS والموجات فوق الصوتية: مفيش دليل كافي إنها بتنفع.</li><li>✗ أي مكمل أو عشبة قبل ما تجربيها: اسألي طبيبك الأول، خصوصًا لو بتاخدي أدوية تانية.</li></ul></div><h3>🌿 وقت النوبة</h3><div class="hsteps"><div class="hitem"><span class="hic">🛑</span><div><b>متحاربيش النوبة</b><ul class="hlist"><li>اعترفي إن دي نوبة قلق</li><li>قولي لنفسك: دي مزعجة بس مش خطيرة</li><li>كل ما قاومتِ أقل، بتعدّي أسرع — الجهاز العصبي بيهدى بالأمان مش بالضغط</li></ul></div></div><div class="hitem"><span class="hic">🖐️</span><div><b>ارجعي لجسمك وللّحظة الحالية</b><ul class="hlist"><li>بصّي حواليك وعدّي 5 حاجات شايفاها</li><li>امسكي حاجة باردة أو تقيلة</li><li>حطّي رجلك على الأرض وحسّي بوزن جسمك</li><li>دي إشارات للمخ إنك مش في خطر</li></ul></div></div><div class="hitem"><span class="hic">🌬️</span><div><b>النفس… بس بالطريقة الصح</b><ul class="hlist"><li>شهيق من الأنف 4 ثواني</li><li>حبس النفس ثانيتين</li><li>زفير بطيء من الفم 6–8 ثواني</li><li>كمّلي 3–5 دقايق حتى لو حاسة إنها مش نافعة، الجسم بيستجيب قبل العقل</li></ul></div></div><div class="hitem"><span class="hic">🕰️</span><div><b>نظّمي يومك قبل ما النوبة تيجي</b><ul class="hlist"><li>نوم في مواعيد قريبة من بعض</li><li>وجبات صغيرة ومنتظمة، من غير جوع طويل</li><li>كافيين أقل: قهوة وشاي ومشروبات طاقة</li><li>خففي التوتر المتراكم قبل ما يتكدّس</li></ul></div></div><div class="hitem"><span class="hic">🚶‍♀️</span><div><b>حركة هادية… مش رياضة عنيفة</b><ul class="hlist"><li>مشي خفيف</li><li>تمطيط بسيط</li><li>يوجا هادية وتنفس</li><li>الحركة بتفرّغ التوتر المخزون في الجسم</li></ul></div></div><div class="hitem"><span class="hic">💗</span><div><b>افصلي بين القلق والقلب</b><ul class="hlist"><li>نوبات القلق بوجع في الصدر وخفقان وخوف</li><li>لو فحوصاتك سليمة وطبيب القلب مطمنك، يبقى اللي بيحصل عصبي مش قلبي</li><li>ولو الألم جديد أو مستمر، اطمني بالفحص الأول</li></ul></div></div></div><h3>🍽️ نموذج يوم أكل</h3><div class="hmeals"><div class="hmeal"><b>الفطار</b><span>شوفان بالحليب مع توت ومكسرات</span></div><div class="hmeal"><b>سناك</b><span>فاكهة أو حفنة مكسرات</span></div><div class="hmeal"><b>الغدا</b><span>سمك مشوي + أرز + سلطة خضرا</span></div><div class="hmeal"><b>العشا</b><span>شوربة خضار أو عدس + زبادي يوناني</span></div></div><div class="htwo"><div><b>✅ أكل يفيد</b><ul class="hlist"><li>سمك دهني غني بأوميغا 3</li><li>زيت زيتون بكر</li><li>خضار ورقية</li><li>مكسرات</li><li>فواكه ملونة</li><li>حبوب كاملة</li><li>كركم وزنجبيل</li></ul></div><div><b>🚫 قللي منه</b><ul class="hlist"><li>حلويات وسكريات</li><li>مقليات</li><li>لحوم مصنعة</li><li>مشروبات غازية</li><li>كافيين زيادة</li><li>كحول</li><li>دقيق أبيض</li></ul></div></div><h3>🧠 ليه بحس كده؟</h3><div class="hgrid"><div class="hitem"><span class="hic">🧠</span><div><b>حساسية الجهاز العصبي</b><p>زي ما الجهاز العصبي ممكن يبالغ في إحساسه بالألم، بعض الناس بيلاقوا رد فعلهم العاطفي للمواقف اليومية أكبر من المتوقع.</p></div></div><div class="hitem"><span class="hic">💤</span><div><b>نوم مش مستريح</b><p>النوم المتقطع أو غير العميق بيأثر على تنظيم المشاعر والتركيز والتحمل.</p></div></div><div class="hitem"><span class="hic">🔋</span><div><b>إرهاق متراكم</b><p>الألم والإرهاق بياكلوا طاقة اليوم، ولما الطاقة تقل المساحة اللي بتتحملي بيها الضغط بتقل.</p></div></div><div class="hitem"><span class="hic">🌡️</span><div><b>استجابة الجسم للتوتر</b><p>لما الجسم يفضل في حالة تأهب، الضيق بييجي أسرع والتهدئة بتاخد وقت أطول.</p></div></div><div class="hitem"><span class="hic">💭</span><div><b>القلق والاكتئاب المصاحبين</b><p>القلق والاكتئاب أكتر شيوعًا مع الألم المزمن وبيرفعوا التقلبات، بس وجود الفايبروماليجيا لوحده مش معناه اضطراب نفسي.</p></div></div></div><h3>⚡ لما الأعراض تزيد (الفلير)</h3><div class="hnote hcalm"><b>خطة الفلير</b><ul class="hlist"><li>الفلير جزء من الحالة: الأعراض بتزيد وتقل، وممكن ييجي من غير سبب واضح.</li><li>ارجعي لخطة طبيبك: لو الفلير جديد أو مختلف، اطلبي إعادة تقييم.</li><li>ما توقفيش الحركة خالص: تمارين مناسبة لحالتك بتساعد على المدى الطويل.</li><li>استرخاء ونوم منتظم: التوتر وقلة النوم بيزودوا الأعراض.</li><li>لو ظهرت أعراض جديدة، افحصيها ومتأجليهاش.</li></ul></div><h3>🌱 عادات صغيرة بتفرق</h3><div class="hchips"><span class="hchip">مية كفاية على مدار اليوم</span><span class="hchip">حركة خفيفة كل يوم</span><span class="hchip">نوم وصحيان في نفس المواعيد</span><span class="hchip">تهدئة التوتر: تنفس، مشي، تأمل</span><span class="hchip">الحفاظ على وزن صحي</span></div><p class="hsrc">المصادر: <a href="https://www.nhs.uk/conditions/fibromyalgia/self-help/" target="_blank" rel="noopener" dir="ltr">NHS — الفايبروماليجيا: مساعدة ذاتية</a> · <a href="https://www.nhs.uk/conditions/fibromyalgia/treatment/" target="_blank" rel="noopener" dir="ltr">NHS — الفايبروماليجيا: العلاج</a> · <a href="https://www.nice.org.uk/guidance/ng193/chapter/recommendations" target="_blank" rel="noopener" dir="ltr">NICE NG193 — توصيات الألم المزمن</a> · <a href="https://www.nhs.uk/mental-health/conditions/panic-disorder/" target="_blank" rel="noopener" dir="ltr">NHS — نوبات الهلع</a></p>
     <p class="cav">الكلام هنا للتوعية والدعم بس، ومش تشخيص ولا بديل عن دكتورك أو خطتك العلاجية.</p>
 <div class="acc"><details><summary>ده تشخيص؟ أعرف إزاي؟</summary><p>لأ. مفيش تحليل بيشخص الفايبروميالجيا لوحدها؛ التشخيص قرار طبيب بعد استبعاد أسباب تانية. لو عندك ألم منتشر مع إرهاق ونوم مش مستريح، ابدئي بزيارة طبيب.</p></details><details><summary>التمارين بتزود الألم؟</summary><p>البداية لازم تكون خفيفة وتزيد بالتدريج، وبرنامج مناسب لحالتك بيقلل الألم وبيحسن النوم والمزاج. لو التمرين زوّد الألم بشكل واضح، ارجعي لطبيبك.</p></details><details><summary>أخد مسكنات على طول؟</summary><p>بحسب NICE، مش بيتوصى ببداية المسكنات العادية ومضادات الالتهاب والأفيونيات للألم المزمن الأولي. القرار للطبيب.</p></details><details><summary>يوم الفلير أعمل إيه؟</summary><p>ارجعي لخطة طبيبك، وما توقفيش الحركة خالص، وارجعي للروتين الهادي خطوة خطوة.</p></details></div>
     </section>
@@ -1279,6 +1362,92 @@ var NOVA_GAMES = {
     else if(k==='odd'){ oddStart(); }
   }
   tapBest(); tapPaint(); memBuild(); patStart(); oddStart();
+})();
+</script>
+<div class="ulight" id="uLight" hidden><button class="ulight-x" id="uLightX" type="button" aria-label="إغلاق">✕</button><img id="uLightImg" alt="" /></div>
+<script>
+(function(){
+  var nav = document.querySelector(".bnav"), btn = document.getElementById("bnavBurger");
+  if (!nav || !btn) return;
+  function close(){ nav.classList.remove("is-open"); btn.setAttribute("aria-expanded","false"); }
+  btn.addEventListener("click", function(ev){
+    ev.stopPropagation();
+    var open = nav.classList.toggle("is-open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.addEventListener("click", function(ev){
+    var t = ev.target;
+    while (t && t !== nav) { if (t.tagName === "A" && t.parentNode && t.parentNode.classList.contains("bnav-links")) { close(); return; } t = t.parentNode; }
+  });
+  document.addEventListener("click", function(ev){ if (!nav.contains(ev.target)) close(); });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") close(); });
+})();
+</script>
+
+<script>
+/* ===== طريقة استخدام الكورسات: الكود هنا في مكان واحد ===== */
+(function(){
+  var COURSE_CODE = "KORS-8471";
+  var KEY = "nw-course-unlock";
+  var gate = document.getElementById("uGate"),
+      body = document.getElementById("uBody"),
+      inp  = document.getElementById("uCode"),
+      go   = document.getElementById("uGo"),
+      err  = document.getElementById("uErr"),
+      light= document.getElementById("uLight"),
+      lightImg = document.getElementById("uLightImg");
+  if (!gate || !body || !inp) return;
+  function open(){ gate.hidden = true; body.hidden = false; if(err) err.hidden = true; }
+  function saved(){ try { return localStorage.getItem(KEY) === "1"; } catch(e){ return false; } }
+  function remember(){ try { localStorage.setItem(KEY, "1"); } catch(e){} }
+  function norm(v){ return (v||"").toUpperCase().replace(/\s+/g,"").replace(/[–—−]/g,"-"); }
+  function check(){
+    if (norm(inp.value) === norm(COURSE_CODE)) { remember(); open(); }
+    else { if(err) err.hidden = false; inp.value=""; inp.focus(); }
+  }
+  if (saved()) open();
+  go.addEventListener("click", check);
+  inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); check(); } });
+  Array.prototype.forEach.call(document.querySelectorAll(".uopen"), function(b){
+    b.addEventListener("click", function(){
+      if(!light || !lightImg) return;
+      var k = b.getAttribute("data-img") || "plan";
+      var v = getComputedStyle(document.documentElement).getPropertyValue("--img-" + k).trim();
+      var m = v.match(/url\(["']?(.*?)["']?\)/);
+      lightImg.src = m ? m[1] : "";
+      light.hidden = false;
+      document.body.style.overflow = "hidden";
+    });
+  });
+  function closeLight(){ if(!light) return; light.hidden = true; lightImg.src=""; document.body.style.overflow = ""; }
+  if (light) {
+    light.addEventListener("click", function(e){ if(e.target === light || e.target.id === "uLightX") closeLight(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeLight(); });
+  }
+})();
+
+/* ===== تثبيت التطبيق: زرار فوق + لينك ?install=1 ===== */
+(function(){
+  var top = document.getElementById("installBtnTop"),
+      ios = document.getElementById("instIosBtn"),
+      panel = document.getElementById("instIosPanel"),
+      real = document.getElementById("installBtn");
+  if (top && real) {
+    top.addEventListener("click", function(){ try { real.click(); } catch(e){} });
+  }
+  if (ios && panel) {
+    ios.addEventListener("click", function(){
+      panel.hidden = !panel.hidden;
+      ios.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+    });
+  }
+  if (/[?&]install=1/.test(location.search)) {
+    setTimeout(function(){
+      var target = document.getElementById("app") || document.getElementById("installBtnTop");
+      if (target && target.scrollIntoView) target.scrollIntoView({behavior:"smooth", block:"start"});
+      if (real) { try { real.click(); } catch(e){} }
+    }, 700);
+  }
 })();
 </script>
 </body>
