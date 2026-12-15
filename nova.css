@@ -1589,3 +1589,14 @@ html[data-theme="night"] section[data-c="sun"] {--g1:#1a1204;--g2:#3a2a06;--g3:#
 }
 
 .onsec{padding-bottom:26px !important}
+
+/* spacing inside the unlocked course-usage section */
+.ubody{gap:22px !important}
+.ucard{padding:14px !important;display:block !important;overflow:hidden}
+.ucard b{display:block !important;margin:0 0 12px !important;line-height:1.5 !important}
+.ucard .uimg{margin:0 !important;width:100% !important}
+.uopen{margin-top:14px !important}
+.unote{margin:20px 0 4px !important;padding:0 2px !important;line-height:1.7 !important}
+.ugate{margin-bottom:4px}
+.urow{margin-top:10px}
+.uerr{margin-top:10px !important}
