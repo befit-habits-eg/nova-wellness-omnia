@@ -1333,3 +1333,100 @@ section[data-c] details p{color:#27425a !important}
 .foot a svg{color:#0b2a44 !important}
 .foot{color:rgba(255,255,255,.92) !important}
 .foot a span,.foot a *{color:#0b2a44 !important}
+
+/* ============ CONTRAST SWEEP (v6) ============ */
+/* legacy palette variables, re-pointed for the dark section surfaces */
+section[data-c]{
+  --c-ink:#ffffff;
+  --c-mut:rgba(236,246,255,.88);
+  --c-brand:#9ed2ff;
+  --c-brand-tint:rgba(255,255,255,.14);
+  --c-accent:#9ed2ff;
+  --c-accent-ink:#ffffff;
+  --c-accent-deep:#d3e9ff;
+  --c-leaf:#bdf0cc;
+  --line:rgba(255,255,255,.26);
+  --c-line:rgba(255,255,255,.26);
+}
+/* hero trust chips */
+.trust span{
+  background:rgba(255,255,255,.13) !important;
+  border:1px solid rgba(255,255,255,.30) !important;
+  color:#ffffff !important; font-weight:800 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 10px 18px -14px rgba(0,0,0,.9) !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.45) !important;
+}
+/* tiles: one scheme, dark glass with white text and gold icons */
+.tile, .tile.t-blue, .tile.t-sky, .tile.t-green, .tile.t-gold,
+.tile.t-yellow, .tile.t-pink{
+  background:linear-gradient(180deg,rgba(255,255,255,.17) 0%,rgba(7,24,42,.55) 58%,rgba(4,16,30,.74) 100%) !important;
+  border:1px solid rgba(255,255,255,.26) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 3px 6px rgba(2,12,24,.28), 0 18px 30px -22px rgba(0,0,0,.95) !important;
+}
+.tile b{color:#ffffff !important;text-shadow:0 1px 2px rgba(0,0,0,.5) !important}
+.tile span{color:rgba(255,255,255,.90) !important;font-weight:600 !important;text-shadow:0 1px 2px rgba(0,0,0,.4) !important}
+.tile svg{stroke:#ffd166 !important;color:#ffd166 !important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+/* header */
+.bnav a{color:#ffffff !important;font-weight:700 !important}
+.bnav a:hover{color:#ffd166 !important}
+/* light-card components keep dark text */
+section[data-c] details,
+section[data-c] details p,
+section[data-c] details summary,
+section[data-c] .acc p,
+section[data-c] .acc summary,
+section[data-c] input,
+section[data-c] select,
+section[data-c] textarea{color:#0b1f33 !important}
+section[data-c] input::placeholder,
+section[data-c] textarea::placeholder{color:#6b7d90 !important}
+
+/* div-based section (the tiles block) gets the same panel treatment */
+.wrap > div.biz-sec{
+  --g1:#0a3b59; --g2:#287fae; --g3:#77c5ec;
+  background:
+    radial-gradient(120% 58% at 88% 0%, rgba(255,255,255,.13), rgba(255,255,255,0) 62%),
+    linear-gradient(178deg, var(--g1) 0%, var(--g2) 62%, var(--g3) 100%) !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  border-radius:26px !important;
+  margin-top:-14px !important;
+  padding:18px 14px 22px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 3px 6px rgba(2,12,24,.25), 0 34px 60px -40px rgba(0,0,0,.95) !important;
+  color:#ffffff !important;
+}
+.wrap > div.biz-sec .biz-kicker{
+  background:linear-gradient(180deg,#ffd889,#efb23a) !important;
+  color:#2a1a00 !important; border:1px solid rgba(255,255,255,.45) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6) !important;
+}
+.wrap > div.biz-sec h2{color:#ffffff !important}
+.wrap > div.biz-sec .sub,
+.wrap > div.biz-sec p{color:rgba(236,246,255,.90) !important}
+/* white pill buttons need dark ink */
+.btn-soft{background:#ffffff !important;color:#0b3d6b !important;border:1px solid rgba(255,255,255,.75) !important;font-weight:800 !important}
+.btn-soft:hover{background:#eaf4ff !important;color:#082c52 !important}
+.tile svg, .tile svg *{stroke:#ffd166 !important;color:#ffd166 !important}
+
+/* unprefixed legacy vars too (they are resolved at :root, not inherited) */
+section[data-c], .wrap > div.biz-sec{
+  --ink:#ffffff;
+  --mut:rgba(236,246,255,.90);
+  --deep:#d7ecff;
+  --pale:rgba(255,255,255,.16);
+  --soft:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.26);
+  --warm:#ffd889;
+}
+/* accordions stay light cards with dark ink */
+section[data-c] .acc details, .acc details{background:#ffffff !important;border:1px solid rgba(255,255,255,.6) !important}
+section[data-c] .acc summary, .acc summary{color:#0b1f33 !important}
+section[data-c] .acc details p, section[data-c] .acc details li, section[data-c] .acc details ol,
+section[data-c] .acc details span{color:#26405a !important}
+section[data-c] .acc details .src{color:#5a7288 !important}
+/* tasbeeh circle: darken the chosen colour so white text reads */
+.tcircle{box-shadow:inset 0 0 0 200px rgba(3,20,38,.30), 0 18px 36px -20px rgba(0,0,0,.9) !important}
+.tcircle b, .tcircle small{color:#ffffff !important;text-shadow:0 2px 8px rgba(0,0,0,.55) !important}
+/* white WhatsApp pill in the contact card needs dark ink */
+.wa-big{background:#ffffff !important;color:#0b3d6b !important;border:1px solid rgba(255,255,255,.8) !important}
+.wa-big svg{color:#1f9d55 !important;fill:currentColor}
+.wa-big span{color:#0b3d6b !important;font-weight:800 !important}
