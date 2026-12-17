@@ -196,6 +196,9 @@ body{font-weight:600}
 .vplay{position:absolute;inset:0;width:100%;height:100%;border:0;background-size:cover;background-position:center;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .vplay span{width:58px;height:58px;border-radius:50%;background:#000a;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;padding-inline-start:4px}
 .vt{display:block;margin-top:9px;font-size:15.5px;font-weight:900;color:var(--ink)}.vc{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}
+.fibro-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.fibro-stats>div{border:1px solid var(--line);border-radius:10px;background:var(--pale);padding:9px 5px;text-align:center}
+.fibro-stats dt{font-size:12px;color:var(--mut);margin-bottom:3px}.fibro-stats dd{font-size:14px;margin:0;font-weight:800}
 </style>
 </head>
 <body>
@@ -225,6 +228,7 @@ body{font-weight:600}
   var WA = '201060713242';
   var LS_S = 'nova.member.s.v1';
   var LS_T = 'nova.member.t.v1';
+  var FIBRO_LINK = new URLSearchParams(location.search).get('track') === 'fibro';
 
   var S = {
     view: 'gate', err: '', busy: false,
@@ -377,7 +381,7 @@ body{font-weight:600}
     var next = S.codeVerified;
     return '<section class="hero">' +
         '<span class="badge">قسم الأعضاء · متابعة أونلاين</span>' +
-        '<h1>متابعتك مع د. أمنية</h1>' +
+        '<h1>' + (FIBRO_LINK ? 'متابعة الفايبروميالجيا' : 'متابعتك مع د. أمنية') + '</h1>' +
         '<p>' + (next ? 'الكود اتأكد. اكتبي اسمك عشان تكمّلي.' : 'دخّلي الكود اللي د. أمنية بعتته لك على واتساب. مدة المتابعة ٣٠ يوم عند التفعيل.') + '</p></section>' +
       '<form class="card" id="join-form" novalidate>' +
         (next ? '<div class="meta"><span class="pill gold" role="status">تم التحقق من الكود</span></div>' +
@@ -387,7 +391,7 @@ body{font-weight:600}
         '<button class="cta" type="submit"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? (next ? 'بندخّلك…' : 'بنتأكد من الكود…') : (next ? 'كمّلي لمتابعتك' : 'تأكدي من الكود')) + '</button>' +
         (next ? '<button type="button" class="link-btn" data-act="change-code" style="width:100%;margin-top:6px">غيّري الكود</button>' : '<button type="button" class="link-btn" data-act="go:login" style="width:100%;margin-top:6px">عندي حساب بالفعل</button>') +
       '</form>' +
-      '<div class="card"><h3>إيه اللي هتلاقيه جوه</h3><p>اختاري سمنة أو نحافة، وشوفي خطتك وسجلّك اليومي. مفيش دفع جوه الصفحة.</p></div>' +
+      '<div class="card"><h3>إيه اللي هتلاقيه جوه</h3><p>' + (FIBRO_LINK ? 'ده سجل داخل نفس حساب المتابعة، وبنفس الكود. سجّلي الوجع والنوم والطاقة وشوفي ملخص آخر ٧ أيام.' : 'اختاري سمنة أو نحافة، وشوفي خطتك وسجلّك اليومي. مفيش دفع جوه الصفحة.') + '</p></div>' +
       '<p class="foot">للمتابعة فقط، ومش بديل عن زيارة الطبيب.<br>نوفا ويلنس · د. أمنية · متابعة أونلاين</p>';
   }
 
@@ -567,6 +571,7 @@ body{font-weight:600}
       '<button class="cta" style="margin-top:9px" data-act="go:followup">افتحي متابعة النهاردة</button></div>';
     out += '<div class="card"><h3>التمارين</h3><p>حركة عامة حسب هدفك والمنطقة اللي تختاريها، ومنها البطن والظهر.</p><button class="cta sm" data-act="go:exercise" style="margin-top:8px">اختاري تمرين</button></div>';
     out += reminderCard();
+    out += '<div class="card"><h3>سجل الفايبروميالجيا</h3><p>لو عايزة، سجّلي الوجع والنوم والطاقة وراجعي ملخص الأسبوع.</p><button class="cta sm ghost" data-act="go:fibro" style="margin-top:8px">افتحي سجل الفايبروميالجيا</button></div>';
     out += dayCard() + streakCard() + trackerCard();
     if (S.err) out += '<div class="alert">' + esc(S.err) + '</div>';
     if (tip) out += '<div class="tip"><span class="tip-label">نصيحة النهاردة</span><p>' + esc(tip) + '</p></div>';
@@ -773,6 +778,68 @@ body{font-weight:600}
     try { return JSON.parse(localStorage.getItem('nova.member.reminders.v1.' + fuUid()) || '{}') || {}; }
     catch (e) { return {}; }
   }
+  function fibroStorageKey() { return S.session && S.session.uid ? 'nova.member.fibro.v1.' + S.session.uid : ''; }
+  function fibroStorage() {
+    try { var key = fibroStorageKey(); return key ? JSON.parse(localStorage.getItem(key) || '{}') || {} : {}; }
+    catch (e) { return {}; }
+  }
+  function fibroDay(n) {
+    var d = new Date(); d.setDate(d.getDate() + n);
+    var pad = function (x) { return String(x).padStart(2, '0'); };
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+  }
+  function fibroScore(value) {
+    var html = '<option value="">اختاري من ٠ لـ١٠</option>';
+    for (var i = 0; i <= 10; i++) html += '<option value="' + i + '"' + (i === value ? ' selected' : '') + '>' + i + '</option>';
+    return html;
+  }
+  function fibroMean(records, k) {
+    if (!records.length) return '—';
+    var total = records.reduce(function (sum, row) { return sum + row[k]; }, 0);
+    return new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 1 }).format(total / records.length);
+  }
+  function fibroDateLabel(iso) {
+    return new Intl.DateTimeFormat('ar-EG', { weekday:'long', day:'numeric', month:'long' }).format(new Date(iso + 'T12:00:00'));
+  }
+  function fibroValid(e) {
+    return !!e && ['pain','sleep','energy'].every(function (k) { return typeof e[k] === 'number' && Number.isFinite(e[k]) && e[k] >= 0 && e[k] <= (k === 'sleep' ? 24 : 10); });
+  }
+  function viewFibro() {
+    if (!fibroStorageKey() || !S.plan || S.plan.expired || (S.plan.expires_at && daysLeft(S.plan.expires_at) < 1)) return viewExpired();
+    var log = fibroStorage(), today = fibroDay(0), saved = log[today] || {}, entries=[];
+    for (var i=0; i>-7; i--) { var date = fibroDay(i), item = log[date]; if (fibroValid(item)) entries.push({date:date, pain:item.pain, sleep:item.sleep, energy:item.energy}); }
+    var out = (FIBRO_LINK ? '<a href="./index.html#fibro-follow" class="link-btn" style="display:inline-block;margin-bottom:8px">رجوع لصفحة التوعية</a>' : back('رجوع لمتابعتي', 'go:home')) +
+      '<section class="hero"><span class="badge">تسجيل يومي · ' + esc(fibroDateLabel(today)) + '</span><h1>متابعة الفايبروميالجيا</h1><p>' + esc((S.plan.name ? 'يا ' + S.plan.name + '، ' : '') + 'سجّلي يومك علشان تراجعيه في آخر الأسبوع.') + '</p></section>' +
+      '<form class="card" id="fibro-form"><h3>سجّل النهاردة</h3><p>اكتبي اللي حسيتي بيه بنفسك. تقدري تعدّلي تسجيل النهاردة.</p>' +
+      '<label class="field"><span class="lbl">الوجع النهاردة: ٠ مفيش وجع، ١٠ أعلى وجع حسيتي بيه</span><select id="fibro-pain" class="input" required>' + fibroScore(saved.pain) + '</select></label>' +
+      '<label class="field"><span class="lbl">نِمتي كام ساعة؟</span><input id="fibro-sleep" type="number" min="0" max="24" step="0.1" dir="ltr" class="input" required placeholder="مثال: 7.5" value="' + esc(saved.sleep == null ? '' : String(saved.sleep)) + '"></label>' +
+      '<label class="field"><span class="lbl">طاقتك النهاردة: ٠ قليلة جدًا، ١٠ عالية جدًا</span><select id="fibro-energy" class="input" required>' + fibroScore(saved.energy) + '</select></label>' +
+      '<button class="cta" type="submit">احفظي تسجيل النهاردة</button>' +
+      (fibroValid(saved) ? '<button class="link-btn" type="button" data-act="fibro-delete" style="width:100%;margin-top:8px">امسحي تسجيل النهاردة</button>' : '') +
+      '<p role="status" id="fibro-message" style="margin-top:6px">' + esc(S.fibroMessage || '') + '</p></form>' +
+      '<section class="card"><h3>ملخص آخر ٧ أيام</h3><p>أيام مسجلة: ' + new Intl.NumberFormat('ar-EG').format(entries.length) + ' من ٧. الأيام اللي ما اتسجلتش مش داخلة في المتوسط.</p>';
+    if (entries.length) {
+      out += '<dl class="fibro-stats"><div><dt>الوجع</dt><dd>' + fibroMean(entries,'pain') + ' من ١٠</dd></div><div><dt>النوم</dt><dd>' + fibroMean(entries,'sleep') + ' ساعة</dd></div><div><dt>الطاقة</dt><dd>' + fibroMean(entries,'energy') + ' من ١٠</dd></div></dl><details><summary>تفاصيل الأيام المسجّلة</summary><ul class="list">' +
+        entries.map(function (e) { return '<li><b>' + esc(fibroDateLabel(e.date)) + '</b> · الوجع ' + e.pain + '/١٠ · النوم ' + e.sleep + ' ساعة · الطاقة ' + e.energy + '/١٠</li>'; }).join('') + '</ul></details>';
+    } else out += '<p>لسه مفيش تسجيل. أول ما تحفظي يوم، تفاصيله هتظهر هنا.</p>';
+    out += '</section><p class="foot">السجل على المتصفح ده بس، مش بيظهر لد. أمنية ومش بيتبعت تلقائيًا. استخدمي جهازك الشخصي. الأرقام وصف منك ليومك، مش تشخيص ولا خطة علاج.</p>';
+    if (FIBRO_LINK) out += '<button type="button" class="link-btn" data-act="logout" style="width:100%">خروج من الحساب</button>';
+    return out;
+  }
+  function writeFibro(remove) {
+    var key = fibroStorageKey(), today = fibroDay(0), log = fibroStorage();
+    if (!key || S.view !== 'fibro' || !S.plan || S.plan.expired || (S.plan.expires_at && daysLeft(S.plan.expires_at) < 1)) return;
+    if (remove) { if (!window.confirm('تمسحي تسجيل النهاردة من الجهاز ده؟')) return; delete log[today]; }
+    else {
+      var a = $('fibro-pain').value, b = $('fibro-sleep').value, c = $('fibro-energy').value;
+      var record = {pain:Number(a), sleep:Number(b), energy:Number(c)};
+      if (a === '' || b === '' || c === '' || !fibroValid(record)) { $('fibro-message').textContent = 'راجعي الأرقام وكمّلي التلات خانات.'; return; }
+      log[today] = record;
+    }
+    try { localStorage.setItem(key, JSON.stringify(log)); S.fibroMessage = remove ? 'اتمسح تسجيل النهاردة.' : 'اتحفظ تسجيل النهاردة على الجهاز ده.'; render(); }
+    catch (e) { $('fibro-message').textContent = 'المتصفح مقدرش يحفظ التغيير.'; }
+  }
+
   function reminderCard() {
     var r = readReminders();
     return '<form class="card" id="reminder-form"><h3>تذكير المية والالتزام</h3>' +
@@ -958,6 +1025,7 @@ body{font-weight:600}
     else if (v === 'system') el.innerHTML = viewSystem();
     else if (v === 'followup') el.innerHTML = viewFollowup();
     else if (v === 'exercise') el.innerHTML = viewExercise();
+    else if (v === 'fibro') el.innerHTML = viewFibro();
     else el.innerHTML = viewHome();
   }
 
@@ -1021,7 +1089,7 @@ body{font-weight:600}
     saveSession(sess);
     return loadAll(sess).then(function () {
       S.busy = false;
-      if (S.view !== 'expired') S.view = S.case ? 'home' : 'case';
+      if (S.view !== 'expired') S.view = FIBRO_LINK ? 'fibro' : S.case ? 'home' : 'case';
       render();
       window.scrollTo(0, 0);
     });
@@ -1152,7 +1220,7 @@ body{font-weight:600}
   function logout() {
     clearSession();
     S.session = null; S.plan = null; S.day = null; S.streak = null; S.hist = null;
-    S.name = ''; S.code = ''; S.un = ''; S.pin = ''; S.case = ''; S.fu = null; S.codeVerified = false; S.gateSeq++;
+    S.name = ''; S.code = ''; S.un = ''; S.pin = ''; S.case = ''; S.fu = null; S.fibroMessage = ''; S.codeVerified = false; S.gateSeq++;
     go('gate');
   }
 
@@ -1172,6 +1240,8 @@ body{font-weight:600}
     if (act === 'go:followup') { fuInit(); go('followup'); return; }
     if (act === 'go:exercise') { S.vArea = S.case === 'thinness' ? 'arms' : 'cardio'; S.vId = ''; go('exercise'); return; }
     if (act === 'reminder-dismiss') { dismissReminders(); return; }
+    if (act === 'go:fibro') { S.fibroMessage = ''; go('fibro'); return; }
+    if (act === 'fibro-delete') { writeFibro(true); return; }
     if (act === 'futick') {
       fuReadInputs();
       var it = FU_ITEMS.filter(function (x) { return x.k === val; })[0], mi = it && it.meal ? fuMealIdx(it) : -1;
@@ -1201,6 +1271,7 @@ body{font-weight:600}
   });
 
   document.addEventListener('submit', function (ev) {
+    if (ev.target && ev.target.id === 'fibro-form') { ev.preventDefault(); writeFibro(false); return; }
     if (ev.target && ev.target.id === 'reminder-form') { ev.preventDefault(); saveReminders(); return; }
     if (!ev.target || ev.target.id !== 'join-form') return;
     ev.preventDefault();
@@ -1229,7 +1300,7 @@ body{font-weight:600}
     S.view = 'loading'; S.busy = true; render();
     loadAll(sess).then(function () {
       S.busy = false;
-      if (S.view !== 'expired') S.view = S.case ? 'home' : 'case';
+      if (S.view !== 'expired') S.view = FIBRO_LINK ? 'fibro' : S.case ? 'home' : 'case';
       render();
     }).catch(function (e) {
       var msg = String((e && e.message) || '').toLowerCase();
