@@ -67,6 +67,24 @@
 #tiles [data-case="anemia"]{--case-fill:#ffcba0;--case-line:#e89350;--case-ink:#572c13}
 #tiles [data-case="member"]{--case-fill:#f3bcd8;--case-line:#d885b0;--case-ink:#4a1637;grid-column:1/-1}
 </style>
+<style id="nova-benefits-msg">
+#benmsg{margin:0 0 16px;text-align:start}
+#benmsg[hidden]{display:none}
+#benmsg .bn-in{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(165deg,#fffdf8,#eef7ff 62%,#fdeef5) !important;border:1px solid rgba(47,143,196,.3) !important;border-radius:20px;padding:13px 13px 12px;box-shadow:0 14px 30px -22px rgba(9,40,66,.6);animation:bnIn .45s ease both}
+@keyframes bnIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+#benmsg .bn-av{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#fff;display:block;object-fit:contain;padding:3px;box-shadow:0 0 0 1px rgba(47,143,196,.35)}
+#benmsg .bn-k{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5f86 !important;background:rgba(47,143,196,.12);border:1px solid rgba(47,143,196,.24);border-radius:999px;padding:2px 9px}
+#benmsg .bn-t{display:block;margin:7px 0 0;font-size:15px;font-weight:800;color:#0d3a63 !important;line-height:1.55}
+#benmsg .bn-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+#benmsg .bn-list li{position:relative;padding-inline-start:21px;font-size:13.5px;font-weight:700;color:#16394f !important;line-height:1.65}
+#benmsg .bn-list li::before{content:"\2713";position:absolute;inset-inline-start:0;top:0;color:#1f7a4d !important;font-weight:800}
+#benmsg .bn-f{display:flex;align-items:center;gap:8px;margin-top:11px;flex-wrap:wrap}
+#benmsg .bn-b{display:inline-block;text-decoration:none;font-size:13px;font-weight:800;color:#fff !important;background:#2f8fc4 !important;border-radius:999px;padding:9px 15px}
+#benmsg .bn-x{font:inherit;font-size:13px;font-weight:800;color:#0d3a63 !important;background:#fff !important;border:1.5px solid rgba(47,143,196,.42);border-radius:999px;padding:8px 15px;cursor:pointer}
+#benmsg .bn-x:focus-visible,#benmsg .bn-b:focus-visible{outline:3px solid #a26100;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#benmsg .bn-in{animation:none}}
+@media (max-width:420px){#benmsg .bn-av{flex-basis:32px;width:32px;height:32px}#benmsg .bn-t{font-size:14.5px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -88,6 +106,25 @@
   </div>
 </header>
 <section class="biz-hero" id="top" data-c="sky">
+<section class="benmsg" id="benmsg" hidden aria-labelledby="benmsg-t">
+  <div class="bn-in">
+    <img class="bn-av" src="./icon.svg" alt="" aria-hidden="true">
+    <div>
+      <span class="bn-k">رسالة من د. أمنية</span>
+      <b class="bn-t" id="benmsg-t">إيه اللي بيوصلك لما تختاري نوفا ويلنس؟</b>
+      <ul class="bn-list">
+        <li>متابعة شخصية مع د. أمنية</li>
+        <li>نظام على مقاس حالتك</li>
+        <li>دعم واتساب طول المتابعة</li>
+        <li>أي كورس معاه متابعة مجانًا</li>
+      </ul>
+      <div class="bn-f">
+        <a class="bn-b" id="benmsgGo" href="#services">شوفي الكورسات والمتابعة</a>
+        <button class="bn-x" id="benmsgX" type="button">تمام</button>
+      </div>
+    </div>
+  </div>
+</section>
   <img class="biz-hero-logo" src="./icon.svg" alt="نوفا ويلنس" />
   <h1>نوفا ويلنس</h1>
   <p class="tag">كورسات ومتابعة تغذية أونلاين</p>
@@ -97,6 +134,7 @@
     <a class="btn-wa" href="https://wa.me/201060713242" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4"/></svg><span>كلّميني على واتساب</span></a>
     <a class="btn-soft" href="#courses">شوفي الكورسات</a>
   </div>
+
 
   <div class="hero-sec">
     <a class="hsec-btn" href="#usage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5v-10Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5v-10Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>طريقة استخدام الكورس</span></a>
@@ -1457,6 +1495,23 @@ var NOVA_GAMES = {
   if (new URLSearchParams(location.search).get("install") === "1") {
     location.replace(new URL("./install.html", location.href).href);
   }
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById('benmsg');
+  if (!el) return;
+  var KEY = 'nova.benefits.msg.v1';
+  function alreadySeen(){ try { return localStorage.getItem(KEY) === '1'; } catch (e) { return true; } }
+  function close(){ el.hidden = true; try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  var x = document.getElementById('benmsgX'), go = document.getElementById('benmsgGo');
+  if (x) x.addEventListener('click', close);
+  if (go) go.addEventListener('click', close);
+  if (alreadySeen()) return;
+  window.setTimeout(function(){
+    el.hidden = false;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  }, 700);
 })();
 </script>
 </body>

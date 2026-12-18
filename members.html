@@ -199,6 +199,7 @@ body{font-weight:600}
 .fibro-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
 .fibro-stats>div{border:1px solid var(--line);border-radius:10px;background:var(--pale);padding:9px 5px;text-align:center}
 .fibro-stats dt{font-size:12px;color:var(--mut);margin-bottom:3px}.fibro-stats dd{font-size:14px;margin:0;font-weight:800}
+.bnm-k{display:inline-block;font-size:10.5px;font-weight:800;color:#1f5f86;background:rgba(47,143,196,.12);border:1px solid rgba(47,143,196,.24);border-radius:999px;padding:2px 9px}
 </style>
 </head>
 <body>
@@ -551,6 +552,29 @@ body{font-weight:600}
     return out;
   }
 
+  function benefitMsgCard() {
+    if (!S.session || !S.session.uid) return '';
+    if (!S.benMsgOn) {
+      try { if (localStorage.getItem('nova.member.benefits.v1.' + S.session.uid) === '1') return ''; } catch (e) { return ''; }
+      S.benMsgOn = true;
+      try { localStorage.setItem('nova.member.benefits.v1.' + S.session.uid, '1'); } catch (e) {}
+    }
+    return '<div class="card" id="benmsg2" style="border-color:rgba(88,182,230,.55)">' +
+      '<span class="bnm-k">رسالة من د. أمنية</span>' +
+      '<h3 style="margin:7px 0 0">إيه اللي بيوصلك مع متابعتك</h3>' +
+      '<ul class="list" style="margin-top:7px">' +
+        '<li>متابعة شخصية مع د. أمنية</li>' +
+        '<li>نظام على مقاس حالتك</li>' +
+        '<li>دعم واتساب طول المتابعة</li>' +
+        '<li>أي كورس معاه متابعة مجانًا</li>' +
+      '</ul>' +
+      '<button class="cta sm ghost" style="margin-top:9px" data-act="benmsg-ok">تمام، فهمت</button></div>';
+  }
+  function dismissBenefitMsg() {
+    S.benMsgOn = false;
+    render();
+  }
+
   function viewHome() {
     var p = S.plan || {}, s = S.session || {};
     var left = daysLeft(p.expires_at);
@@ -567,6 +591,7 @@ body{font-weight:600}
           (p.joined_at ? '<span class="pill">بدأنا ' + esc(fmt(p.joined_at)) + '</span>' : '') + '</div></div>' +
         ringSVG(left > 0 ? left : 0) +
       '</div></section>';
+    out += benefitMsgCard();
     out += '<div class="card" style="border-color:var(--gold,#d8a94b)"><h3>متابعة النهاردة</h3><p>علّمي على التزامك، وسجلي قياساتك وملاحظاتك، وابعتيها لد. أمنية.</p>' +
       '<button class="cta" style="margin-top:9px" data-act="go:followup">افتحي متابعة النهاردة</button></div>';
     out += '<div class="card"><h3>التمارين</h3><p>حركة عامة حسب هدفك والمنطقة اللي تختاريها، ومنها البطن والظهر.</p><button class="cta sm" data-act="go:exercise" style="margin-top:8px">اختاري تمرين</button></div>';
@@ -1220,7 +1245,7 @@ body{font-weight:600}
   function logout() {
     clearSession();
     S.session = null; S.plan = null; S.day = null; S.streak = null; S.hist = null;
-    S.name = ''; S.code = ''; S.un = ''; S.pin = ''; S.case = ''; S.fu = null; S.fibroMessage = ''; S.codeVerified = false; S.gateSeq++;
+    S.name = ''; S.code = ''; S.un = ''; S.pin = ''; S.case = ''; S.fu = null; S.fibroMessage = ''; S.benMsgOn = false; S.codeVerified = false; S.gateSeq++;
     go('gate');
   }
 
@@ -1240,6 +1265,7 @@ body{font-weight:600}
     if (act === 'go:followup') { fuInit(); go('followup'); return; }
     if (act === 'go:exercise') { S.vArea = S.case === 'thinness' ? 'arms' : 'cardio'; S.vId = ''; go('exercise'); return; }
     if (act === 'reminder-dismiss') { dismissReminders(); return; }
+    if (act === 'benmsg-ok') { dismissBenefitMsg(); return; }
     if (act === 'go:fibro') { S.fibroMessage = ''; go('fibro'); return; }
     if (act === 'fibro-delete') { writeFibro(true); return; }
     if (act === 'futick') {
