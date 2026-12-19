@@ -16,8 +16,6 @@
 
   /* الأقسام اللي بتتفتح بكود — المفاتيح دي هي نفسها اللي بتتظبط في لوحة نون */
   var GATE_MAP = [
-    { sel: '#courses', gate: 'courses' },
-    { sel: '#usage', gate: 'courses' },
     { sel: '#online', gate: 'followup' }
   ];
 
@@ -254,12 +252,13 @@
     var p = d.createElement('p');
     p.id = 'nwSeq';
     p.className = 'nwline';
-    p.textContent = 'اختاري كورسك وكلّمينا على واتساب، وبعد ما نتفق هيوصلك كود — والكود بيفتح الكورس والمحتوى على موبايلك.';
+    p.textContent = 'اختاري كورسك وكلّمينا على واتساب، وهنوضحلك كل حاجة عن الكورس والمتابعة قبل ما تحجزي.';
     courses.appendChild(p);
   }
 
   /* ---------------- التشغيل ---------------- */
   function boot() {
+    try { localStorage.removeItem('nw-course-unlock'); } catch (e) {}
     injectCss();
     addSequenceLine();
     check().then(function (r) {
