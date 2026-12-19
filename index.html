@@ -275,7 +275,7 @@
   <div class="biz-sec-head"><div>
     <span class="biz-kicker">لعملاء الكورسات</span>
     <h2>طريقة استخدام الكورسات</h2>
-    <p class="sub">النظام الغذائي وطريقة الاستخدام — مفتوح بكود بيوصلك مع كورسك</p>
+    <p class="sub">النظام الغذائي وطريقة الاستخدام — مفتوح للكل</p>
   </div></div>
   <div class="ugate" id="uGate">
     <label for="uCode">اكتبي الكود اللي وصلك مع الكورس</label>
@@ -296,7 +296,7 @@
       <div class="uimg uimg-how" role="img" aria-label="طريقة استخدام كورس السد الميني"></div>
       <button class="uopen" type="button" data-img="how">افتحيها بحجم كامل</button>
     </div>
-    <p class="unote">الكود بيفضل مفتوح على الجهاز ده. لو مسحتيه أو فتحتي من جهاز تاني، اكتبيه تاني.</p>
+    
   </div>
 </section>
 
@@ -1469,7 +1469,7 @@ var NOVA_GAMES = {
     if (norm(inp.value) === norm(COURSE_CODE)) { remember(); open(); }
     else { if(err) err.hidden = false; inp.value=""; inp.focus(); }
   }
-  if (saved()) open();
+  open();
   go.addEventListener("click", check);
   inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); check(); } });
   Array.prototype.forEach.call(document.querySelectorAll(".uopen"), function(b){
