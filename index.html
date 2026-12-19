@@ -280,7 +280,7 @@
   <div class="ugate" id="uGate">
     <label for="uCode">اكتبي الكود اللي وصلك مع الكورس</label>
     <div class="urow">
-      <input id="uCode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KORS-0000" aria-describedby="uErr" />
+      <input id="uCode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345" aria-describedby="uErr" />
       <button id="uGo" type="button">افتحي</button>
     </div>
     <p class="uerr" id="uErr" hidden>الكود مش مظبوط. راجعيه، ولو مش وصلك ابعتيلنا على واتساب.</p>
@@ -580,7 +580,6 @@
     <div class="payrow"><b>التوصيل</b><span>لحد باب البيت على العنوان اللي تكتبيه في استمارة الحجز</span></div>
     <div class="payrow"><b>اللي محتاجينه منك</b><span>الاسم، ورقم تليفونك، والعنوان بالتفصيل</span></div>
     <div class="payrow"><b>مدة التوصيل</b><span>يوم، أو يومين، أو أسبوع — انتي اللي تختاري</span></div>
-    <div class="payrow"><b>الدفع</b><span>فودافون كاش على <span class="paynum" dir="ltr">01008615980</span> قبل الشحن</span></div>
     <p class="note">بعد ما تبعتِ الطلب على واتساب، بنأكد معاكي العنوان والدفع، وبنشحن الطلب على العنوان. مصاريف الشحن بتتحدد حسب المكان وبتتقالك قبل ما تحوّلي أي حاجة.</p>
   </div>
 </section>
@@ -592,9 +591,7 @@
     <p class="sub">طرق الدفع، واللي بيحصل بعد التحويل</p>
   </div></div>
   <div class="ncard">
-    <div class="payrow"><b>فودافون كاش</b><span class="paynum" dir="ltr">01008615980</span></div>
-    <div class="payrow"><b>إنستاباي</b><span class="need">العنوان أو الرقم — ينقصها نص من د. أمنية</span></div>
-    <div class="payrow"><b>تحويل بنكي</b><span class="need">اسم الحساب والبنك — ينقصها نص من د. أمنية</span></div>
+    <div class="payrow"><b>طريقة الدفع</b><span>بتتفق معاكي على واتساب قبل أي تحويل — وتفاصيل المتابعة الأونلاين في قسم «المتابعات الأونلاين»</span></div>
     <p class="note">بعد التحويل بتبعتِ صورة الريسيت على واتساب على ٠١٠٦٠٧١٣٢٤٢، وهنأكدلك ونبدأ.</p>
     <h3 class="nsub">الاسترداد والإلغاء</h3>
     <div class="payrow"><b>قبل ما تبدأي</b><span class="need">سياسة الاسترداد — ينقصها نص من د. أمنية</span></div>
@@ -894,7 +891,7 @@
       + "رقم التليفون: " + ph + "\n"
       + "العنوان: " + ad + "\n"
       + "التوصيل: " + (fWhen.value || "خلال يومين") + "\n"
-      + "الدفع: فودافون كاش على 01008615980";
+      + "الدفع: نتفق عليه على واتساب";
     var link = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
     manualLink.setAttribute("href", link);
     done.classList.add("on");
@@ -932,7 +929,7 @@
       + "رقم التليفون: " + ph + "\n"
       + "العنوان: " + ad2 + "\n"
       + "التوصيل: " + (bWhen.value || "خلال يومين") + "\n"
-      + "الدفع: فودافون كاش على 01008615980";
+      + "الدفع: نتفق عليه على واتساب";
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
   });
 
@@ -1443,7 +1440,7 @@ var NOVA_GAMES = {
 <script>
 /* ===== طريقة استخدام الكورسات: الكود هنا في مكان واحد ===== */
 (function(){
-  var COURSE_CODE = "KORS-8471";
+  var COURSE_CODE = "";
   var KEY = "nw-course-unlock";
   var gate = document.getElementById("uGate"),
       body = document.getElementById("uBody"),
@@ -1458,6 +1455,17 @@ var NOVA_GAMES = {
   function remember(){ try { localStorage.setItem(KEY, "1"); } catch(e){} }
   function norm(v){ return (v||"").toUpperCase().replace(/\s+/g,"").replace(/[–—−]/g,"-"); }
   function check(){
+    var v = norm(inp.value);
+    if (!v) return;
+    if (window.BefitAuth && BefitAuth.activate) {
+      go.disabled = true;
+      BefitAuth.activate(v).then(function(r){
+        go.disabled = false;
+        if (r && r.ok) { remember(); open(); }
+        else { if(err) err.hidden = false; inp.value=""; inp.focus(); }
+      }).catch(function(){ go.disabled = false; if(err) err.hidden = false; });
+      return;
+    }
     if (norm(inp.value) === norm(COURSE_CODE)) { remember(); open(); }
     else { if(err) err.hidden = false; inp.value=""; inp.focus(); }
   }
@@ -1514,5 +1522,6 @@ var NOVA_GAMES = {
   }, 700);
 })();
 </script>
+<script src="./befit-auth.js?v=1"></script>
 </body>
   </html>
