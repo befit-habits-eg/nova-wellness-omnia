@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#58b6e6" />
+<title>تواصلي معانا — Nova Wellness</title>
+<meta name="description" content="فورم تواصل عام مع نوفا ويلنس: اسمك ورقمك وسؤالك، والرسالة بتوصلنا على واتساب." />
+<link rel="icon" href="https://befit-habits-eg.github.io/nova-wellness-omnia/icon.svg" />
+<link rel="apple-touch-icon" href="https://befit-habits-eg.github.io/nova-wellness-omnia/icon.svg" />
+<style>
+:root{
+  --sky:#58b6e6; --deep:#2f8fc4; --soft:#cdeeff; --pale:#eaf7ff;
+  --ink:#0d3a63; --mut:#5b7893; --line:rgba(88,182,230,.38);
+  --gold:#b8860b; --green:#2e9e5b;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+  background:linear-gradient(180deg,#e6f5ff,#eaf7ff 40%,#fff);
+  color:var(--ink); min-height:100vh; padding:14px 12px 40px;
+  display:flex; justify-content:center;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{width:100%;max-width:520px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 12px}
+.brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:700;letter-spacing:.04em}
+.brand img{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--sky)}
+.brand .bname{color:var(--ink)}
+.brand .bname span{color:var(--deep)}
+.back{border:1px solid var(--line);background:#ffffffb3;color:var(--ink);border-radius:999px;
+  padding:7px 14px;font-size:13px;text-decoration:none;font-weight:700}
+.card{background:#fff;border-radius:22px;box-shadow:0 12px 30px #1c5f8a22;padding:20px 18px}
+.bar{height:8px;border-radius:99px;background:var(--pale);overflow:hidden;margin:0 0 6px}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--soft),var(--sky));transition:width .25s ease}
+.count{font-size:12px;color:var(--mut);margin:0 0 14px;text-align:center}
+h1{font-size:20px;margin:0 0 6px;line-height:1.5}
+h2{font-size:18px;margin:0 0 4px;line-height:1.6}
+.sub{color:var(--mut);font-size:13px;line-height:1.9;margin:6px 0 0}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0;line-height:1.8}
+.field{margin-top:16px}
+.field>label{display:block;font-size:14px;font-weight:700;line-height:1.7;margin:0 0 8px}
+input[type=text],input[type=tel],input[type=number],textarea{
+  width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);
+  background:#fbfeff;color:var(--ink);font-size:16px;font-family:inherit;outline:none;min-height:52px;
+}
+input:focus,textarea:focus{border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px #58b6e622}
+textarea{min-height:90px;resize:vertical;line-height:1.8}
+.opts{display:grid;gap:10px;margin-top:2px}
+.opt{display:flex;align-items:center;gap:10px;text-align:right;padding:14px 16px;border-radius:14px;
+  border:1.5px solid var(--line);background:#fbfeff;color:var(--ink);font-size:15px;font-family:inherit;
+  cursor:pointer;min-height:54px;line-height:1.5;transition:background .15s,border-color .15s}
+.opt .tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto}
+.opt.sel{background:linear-gradient(135deg,var(--soft),var(--sky));border-color:var(--sky);font-weight:700}
+.opt.sel .tick{background:#fff;border-color:var(--deep);box-shadow:inset 0 0 0 4px var(--sky)}
+.consent{display:flex;gap:12px;align-items:flex-start;background:#f6fbff;border:1.5px solid var(--line);
+  border-radius:16px;padding:14px;cursor:pointer;line-height:1.9;font-size:14px}
+.consent .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:0 0 auto;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;background:#fff}
+.consent.on{border-color:var(--sky);background:#eef9ff}
+.consent.on .box{background:var(--sky);border-color:var(--sky)}
+.nav{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;min-height:52px;border-radius:14px;border:none;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.btn-main{background:linear-gradient(135deg,var(--soft),var(--sky));color:#08233d;box-shadow:0 8px 22px #58b6e64d}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);flex:0 0 38%}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;
+  border-radius:16px;background:linear-gradient(135deg,#3ec463,#25a34c);color:#fff;font-size:17px;
+  font-weight:700;text-decoration:none;box-shadow:0 10px 24px #25a34c3d;margin-top:16px}
+.price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0 2px}
+.price b{font-size:34px;color:var(--gold);letter-spacing:.02em}
+.price span{font-size:14px;color:var(--mut)}
+.steps{margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 40px 0 0;margin:0 0 14px;font-size:14px;line-height:1.9;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;right:0;top:0;width:26px;height:26px;border-radius:50%;
+  background:var(--pale);border:1.5px solid var(--line);color:var(--deep);font-weight:700;font-size:13px;
+  display:flex;align-items:center;justify-content:center}
+.paynum{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;
+  background:linear-gradient(160deg,#fff9e8,#fff3d4);border:1.5px dashed #e0b64a;border-radius:14px;padding:12px 14px}
+.paynum code{font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:19px;font-weight:700;color:#7a5a05;letter-spacing:.06em;direction:ltr}
+.copy{border:1px solid #e0b64a;background:#fff;color:#7a5a05;border-radius:10px;padding:8px 12px;font-size:12px;
+  font-weight:700;font-family:inherit;cursor:pointer;min-height:40px}
+.note{font-size:12px;color:var(--mut);line-height:1.9;margin:16px 0 0;background:#f6fbff;border-radius:14px;padding:12px}
+.mini{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.mini button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+  color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ok{text-align:center;padding:4px 0 0}
+.ok .big{font-size:44px;line-height:1}
+.err{color:#c0392b;font-size:13px;margin:12px 0 0;display:none}
+.foot{text-align:center;font-size:11px;color:#8aa5b8;line-height:1.9;margin-top:18px}
+.foot a{color:var(--deep);text-decoration:none}
+.bad{border-color:#e05a5a!important;background:#fff8f8!important;box-shadow:0 0 0 4px #e05a5a22!important}
+.opts.bad{border:1.5px solid #e05a5a;border-radius:16px;padding:6px}
+.consent.bad{border-color:#e05a5a!important;background:#fff8f8!important}
+.ferr{color:#c0392b;font-size:12.5px;line-height:1.7;margin:8px 0 0;display:none;font-weight:700}
+.btn-card{min-height:46px;font-size:14px;border-radius:12px;margin-top:10px;text-decoration:none}
+.reccard{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;background:linear-gradient(160deg,#ffffff,#f4fbff)}
+.recname{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:700;font-size:15px}
+.recprice{color:var(--gold);font-weight:700;font-size:15px;white-space:nowrap}
+.reccont{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.8}
+.recwhy{font-size:13px;margin-top:8px;line-height:1.8;color:var(--ink);background:#eef9ff;border-radius:10px;padding:8px 10px}
+.fnote{color:#7a5a05;font-size:12.5px;line-height:1.7;margin:8px 0 0;background:#fff9e8;border:1px dashed #e0b64a;border-radius:10px;padding:8px 10px;display:none}
+@media (max-width:360px){ .price b{font-size:29px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img src="https://befit-habits-eg.github.io/nova-wellness-omnia/icon.svg" alt="Nova Wellness" /><span class="bname" dir="ltr">Nova <span>Wellness</span></span></div>
+    <a class="back" href="./">← الموقع</a>
+  </div>
+
+  <div class="card">
+    <h1>تواصلي معانا 🌿</h1>
+    <p class="sub">اكتبي اسمك ورقمك وسؤالك، والرسالة بتوصلنا على واتساب ونرد عليكي في أقرب وقت.</p>
+
+    <div class="field">
+      <label for="cName">الاسم</label>
+      <input id="cName" type="text" autocomplete="name" placeholder="اسمك زي ما تحبي ننادي بيه" />
+      <p class="ferr" id="eName"></p>
+    </div>
+
+    <div class="field">
+      <label for="cPhone">رقم التواصل (واتساب)</label>
+      <input id="cPhone" type="tel" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" />
+      <p class="ferr" id="ePhone"></p>
+    </div>
+
+    <div class="field">
+      <label for="cMsg">سؤالك</label>
+      <textarea id="cMsg" rows="4" placeholder="اكتبي سؤالك أو استفسارك هنا"></textarea>
+      <p class="ferr" id="eMsg"></p>
+    </div>
+
+    <p class="err" id="err">محتاجين الاسم والرقم والسؤال الأول 🙂</p>
+
+    <a class="btn-wa" id="waBtn" href="https://wa.me/201060713242" target="_blank" rel="noopener">💬 ابعتي على واتساب</a>
+
+    <p class="hint">لما تدوسي، الرسالة بتفتح على واتساب على ٠١٠٦٠٧١٣٢٤٢ وتبعتيهالنا.</p>
+    <p class="note">الفورم ده للتواصل والاستفسار بس، ومش بيطلب أي بيانات صحية. لو عندك سؤال طبي، اسألي طبيبك.</p>
+    <p class="foot">المحتوى توعوي ومش بديل عن تشخيص أو علاج طبي.<br><a href="https://befit-habits-eg.github.io/nova-wellness-omnia/">← شوفي الكورسات والأدوات</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "201060713242";
+  var name=document.getElementById("cName"), phone=document.getElementById("cPhone"),
+      msg=document.getElementById("cMsg"), btn=document.getElementById("waBtn"),
+      err=document.getElementById("err");
+
+  function val(el){ return String(el.value||"").trim(); }
+  function msgText(){
+    return "السلام عليكم 🌿\n"
+      + "الاسم: " + (val(name)||"—") + "\n"
+      + "واتساب: " + (val(phone)||"—") + "\n"
+      + "سؤالي: " + (val(msg)||"—");
+  }
+  function link(){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msgText()); }
+
+  function setErr(id,text){
+    var e=document.getElementById(id);
+    if(!e) return;
+    e.textContent=text||"";
+    e.style.display=text?"block":"none";
+    if(text) e.previousElementSibling && e.previousElementSibling.classList.add("bad");
+  }
+  function clearErr(id){
+    var e=document.getElementById(id);
+    if(e){ e.textContent=""; e.style.display="none"; }
+    if(e && e.previousElementSibling) e.previousElementSibling.classList.remove("bad");
+  }
+
+  function check(){
+    var ok=true;
+    if(val(name).length<2){ setErr("eName","اكتبي اسمك الأول."); ok=false; } else clearErr("eName");
+    if(!/^[0-9+\s\-]{8,20}$/.test(val(phone))){ setErr("ePhone","رقم التواصل يكون أرقام بس (٨ أرقام على الأقل)."); ok=false; } else clearErr("ePhone");
+    if(val(msg).length<3){ setErr("eMsg","اكتبي سؤالك أو استفسارك."); ok=false; } else clearErr("eMsg");
+    err.style.display = ok ? "none" : "block";
+    return ok;
+  }
+
+  function refresh(){ btn.setAttribute("href", link()); }
+  [name,phone,msg].forEach(function(el){ el.addEventListener("input", function(){ clearErr("e"+el.id.slice(1)); refresh(); }); });
+  btn.addEventListener("click", function(ev){
+    if(!check()){ ev.preventDefault(); return; }
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
